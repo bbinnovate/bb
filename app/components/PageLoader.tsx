@@ -25,7 +25,7 @@ export default function PageLoader({ children }: PageLoaderProps) {
       {children}
       {loading && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center min-h-screen bg-white"
+          className="fixed inset-0 z-[100003] flex items-center justify-center min-h-screen bg-white"
           aria-hidden="true"
         >
           <Image

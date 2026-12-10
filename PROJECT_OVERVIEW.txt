@@ -1,0 +1,36 @@
+PROJECT OVERVIEW
+
+Project: Bombay Blokes website
+Website: https://bombayblokes.com
+
+WHAT IT DOES
+This is the public website for Bombay Blokes. It includes agency and service pages, client work/case studies, blogs, careers, contact and enquiry forms, and an investment estimate calculator. The site also connects to Firebase for data, authentication and file storage, and has server API routes for form submissions and related workflows.
+
+TECH STACK
+- Next.js 15 with the App Router
+- React 19 and TypeScript
+- Tailwind CSS for styling
+- Firebase / Firestore, Firebase Authentication and Storage; Firebase Admin for server-side operations
+- Next.js API routes for backend endpoints
+- Animation and interactive UI libraries including GSAP, Framer Motion, Three.js and React Three Fiber
+- Deployment target is not confirmed from the source files
+
+ADMIN PANEL
+The admin panel is maintained as a separate project from this public website.
+Admin panel URL: [Add admin project URL here]
+
+MY SUGGESTIONS
+1. Improve page speed: audit with Lighthouse on mobile, especially pages with large hero videos, animations and image galleries. Compress and resize media, lazy-load below-the-fold content, and use lighter mobile video versions or static posters where practical.
+2. Measure Core Web Vitals (LCP, INP and CLS) on real devices and address the slowest pages first. Existing image formats and caching settings are a good starting point, but should be validated with real measurements.
+3. Review SEO basics across all pages: unique titles and descriptions, canonical URLs, sitemap and robots rules, structured data, and descriptive image alt text.
+4. Check accessibility and responsive behavior: keyboard navigation, visible focus, contrast, form labels and errors, reduced-motion support, and layouts on small screens.
+5. Review forms and integrations end to end: validation, spam protection, clear success/error states, and confirmation that enquiries reliably reach the intended database/email/notification destinations.
+6. Add ongoing monitoring: uptime and error reporting, analytics events for key enquiries, and a regular check of broken links and outdated content.
+
+SUGGESTED PROJECT TODO
+- Run a page-by-page performance audit and prioritize the largest mobile bottlenecks.
+- Verify all important pages, redirects, forms, calculator flows, and blog content before release.
+- Confirm production deployment, environment variables, domain/SSL, backups, and Firebase access rules.
+- Keep the admin project URL and its access/contact details documented for the team.
+
+Note: This overview is based on the source files currently in the repository. The admin deployment URL and hosting provider were not identifiable in those files.
