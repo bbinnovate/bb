@@ -64,7 +64,9 @@ const nextConfig: NextConfig = {
       // 3️⃣ HTML should NOT be long-cached (IMPORTANT!)
       // ---------------------------------------------------
       {
-        source: "/(.*)",
+        // Public pages only — never cache admin/auth/API responses, or a
+        // logged-out "/admin -> /login" redirect gets stuck in the browser
+        source: "/((?!admin|login|signup|unauthorized|api).*)",
         headers: [
           {
             key: "Cache-Control",
@@ -72,6 +74,19 @@ const nextConfig: NextConfig = {
               ? "public, max-age=3600" // 1 hour for dynamic pages
               : "no-cache, no-store, must-revalidate",
           },
+        ],
+      },
+      {
+        source: "/:path(admin|login|signup|unauthorized|api)/:rest*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
+        source: "/:path(admin|login|signup|unauthorized)",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
+        source: "/(.*)",
+        headers: [
           { key: "Vary", value: "Accept-Encoding" },
 
           // ----------------------
