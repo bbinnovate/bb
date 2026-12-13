@@ -35,10 +35,8 @@ export default function LoginPage() {
       if (!role) throw new Error("No role found in Firestore for this user.");
 
       if (role === "admin") {
-        alert("Welcome Admin!");
         router.push("/admin");
       } else if (role === "user") {
-        alert("Welcome User!");
         router.push("/");
       } else {
         throw new Error("Invalid role.");
