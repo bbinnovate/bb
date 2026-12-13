@@ -19,7 +19,7 @@ export default function AdminLayout({
     <ProtectedRoute>
       <div className="flex">
         <Sidebar />
-        <div className="flex-1 ml-64 min-h-screen">
+        <div className="flex-1 min-w-0 ml-64 min-h-screen">
           <main className="p-6">
             <PageLoader>
               {/* <FallingFlowers /> */}

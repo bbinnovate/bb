@@ -8,6 +8,42 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { ChevronDown } from "lucide-react"; // 🔹 for dropdown arrows
 
+// One CSV cell: no "undefined", quotes escaped, line breaks flattened,
+// and a leading = + - @ neutralised so Excel won't run it as a formula
+const csvCell = (value: unknown): string => {
+  let text = value === undefined || value === null ? "" : String(value);
+  text = text.replace(/\r\n|\r|\n/g, " ").trim();
+  const plainNumber = /^[+-]?[\d\s().-]+$/.test(text); // e.g. +91 98765 43210
+  if (!plainNumber && /^[=+\-@\t]/.test(text)) text = "'" + text;
+  return `"${text.replace(/"/g, '""')}"`;
+};
+
+// Unambiguous date (2026-12-09) for the Date column and file name
+const formatDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+// Range far in the past: the picker shows nothing selected in the current month
+// (kept as one constant array so the calendar doesn't re-jump on every render)
+const EMPTY_PICKER_RANGES = [{ startDate: new Date(0), endDate: new Date(0), key: "selection" }];
+
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const endOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
+
+// Compact page list: 1 … 4 5 [6] 7 8 … 172
+function getPageItems(current: number, total: number): (number | "…")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, total, current - 1, current, current + 1]);
+  if (current <= 3) [2, 3, 4].forEach((p) => pages.add(p));
+  if (current >= total - 2) [total - 3, total - 2, total - 1].forEach((p) => pages.add(p));
+  const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const items: (number | "…")[] = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) items.push("…");
+    items.push(p);
+  });
+  return items;
+}
+
 type CareerApp = {
   id: string;
   name: string;
@@ -32,22 +68,29 @@ export default function CareerApplications() {
   const [open, setOpen] = useState(false);
 
   const [currentPage, setCurrentPage] = useState(1);
-const appsPerPage = 10;
-
-const indexOfLast = currentPage * appsPerPage;
-const indexOfFirst = indexOfLast - appsPerPage;
-const currentApps = filteredApps.slice(indexOfFirst, indexOfLast);
-
-const totalPages = Math.ceil(filteredApps.length / appsPerPage);
-
-const handlePageChange = (page: number) => {
-  if (page >= 1 && page <= totalPages) setCurrentPage(page);
-};
-
 
   const [dateRange, setDateRange] = useState<Range[]>([
     { startDate: undefined, endDate: undefined, key: "selection" },
   ]);
+
+  // A date filter shows every matching application in one list (no paging)
+  const isDateFiltered = Boolean(dateRange[0].startDate && dateRange[0].endDate);
+  const appsPerPage = isDateFiltered ? Math.max(filteredApps.length, 1) : 10;
+
+  const indexOfLast = currentPage * appsPerPage;
+  const indexOfFirst = indexOfLast - appsPerPage;
+  const currentApps = filteredApps.slice(indexOfFirst, indexOfLast);
+
+  const totalPages = Math.ceil(filteredApps.length / appsPerPage);
+
+  const handlePageChange = (page: number) => {
+    if (page >= 1 && page <= totalPages) setCurrentPage(page);
+  };
+
+  const clearDateFilter = () => {
+    setDateRange([{ startDate: undefined, endDate: undefined, key: "selection" }]);
+    setOpen(false);
+  };
  const today = new Date();
     const [exportRange, setExportRange] = useState([
     {
@@ -60,6 +103,12 @@ const handlePageChange = (page: number) => {
   const [showExportRange, setShowExportRange] = useState(false);
   const [viewApp, setViewApp] = useState<CareerApp | null>(null); // 🔹 for View popup
   const dateRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLDivElement>(null);
+
+  // Jump back to the top of the table when the page changes
+  useEffect(() => {
+    tableRef.current?.scrollTo({ top: 0 });
+  }, [currentPage]);
 
   // Close date picker on outside click
   useEffect(() => {
@@ -116,7 +165,7 @@ const handlePageChange = (page: number) => {
       filtered = filtered.filter((app) => {
         if (!app.createdAt) return false;
         const appDate = new Date(app.createdAt.seconds * 1000);
-        return appDate >= startDate && appDate <= endDate;
+        return appDate >= startOfDay(startDate) && appDate <= endOfDay(endDate);
       });
     }
 
@@ -125,11 +174,14 @@ const handlePageChange = (page: number) => {
     }
 
     setFilteredApps(filtered);
+    setCurrentPage(1);
   }, [applications, searchTerm, selectedJob, dateRange]);
 
   const jobTitles = [...new Set(applications.map((app) => app.jobTitle))];
 
   // 🔹 Export CSV by inline date range
+  // Export dialog (used when no date filter is set on the page).
+  // Respects the search box and job filter, plus the dialog's date range.
   const handleExportCSV = () => {
     const { startDate, endDate } = exportRange[0];
     if (!startDate || !endDate) {
@@ -137,10 +189,10 @@ const handlePageChange = (page: number) => {
       return;
     }
 
-    const filtered = applications.filter((app) => {
+    const filtered = filteredApps.filter((app) => {
       if (!app.createdAt) return false;
       const appDate = new Date(app.createdAt.seconds * 1000);
-      return appDate >= startDate && appDate <= endDate;
+      return appDate >= startOfDay(startDate) && appDate <= endOfDay(endDate);
     });
 
     if (filtered.length === 0) {
@@ -148,45 +200,59 @@ const handlePageChange = (page: number) => {
       return;
     }
 
-    const csvContent =
-      "data:text/csv;charset=utf-8," +
-      [
-        [
-          "Name",
-          "Email",
-          "Phone",
-          "Job Title",
-          "Availability",
-          "CV URL",
-          "Portfolio",
-          "Message",
-          "Date",
-        ].join(","),
-        ...filtered.map((app) =>
-          [
-            `"${app.name}"`,
-            `"${app.email}"`,
-            `"${app.phone}"`,
-            `"${app.jobTitle}"`,
-            `"${app.availability}"`,
-            `"${app.cvUrl}"`,
-            `"${app.portfolio}"`,
-            `"${app.message?.replace(/\n/g, " ")}"`,
-            `"${app.createdAt ? new Date(app.createdAt.seconds * 1000).toLocaleDateString() : "—"}"`,
-          ].join(",")
-        ),
-      ].join("\n");
+    downloadCSV(filtered, startDate, endDate);
+    setShowExportRange(false);
+  };
 
-    const encodedUri = encodeURI(csvContent);
+  // Export button: with dates already picked on the page, download exactly
+  // the list on screen; otherwise ask for a range first.
+  const handleExportClick = () => {
+    const { startDate, endDate } = dateRange[0];
+    if (isDateFiltered && startDate && endDate) {
+      downloadCSV(filteredApps, startDate, endDate);
+    } else {
+      setShowExportRange(true);
+    }
+  };
+
+  const downloadCSV = (filtered: CareerApp[], startDate: Date, endDate: Date) => {
+    const header = [
+      "Sr No",
+      "Name",
+      "Email",
+      "Phone",
+      "Job Title",
+      "Availability",
+      "CV URL",
+      "Portfolio",
+      "Message",
+      "Date",
+    ];
+    const rows = filtered.map((app, i) => [
+      i + 1,
+      app.name,
+      app.email,
+      app.phone,
+      app.jobTitle,
+      app.availability,
+      app.cvUrl,
+      app.portfolio,
+      app.message,
+      app.createdAt ? formatDate(new Date(app.createdAt.seconds * 1000)) : "",
+    ]);
+    const csv = [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
+
+    // Blob instead of a data: URI — a data URI is cut off at the first "#"
+    // BOM so Excel reads UTF-8 (names, ₹, emoji) correctly
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute(
-      "download",
-      `career_applications_${startDate.toLocaleDateString()}_to_${endDate.toLocaleDateString()}.csv`
-    );
+    link.href = url;
+    link.download = `career_applications_${formatDate(startDate)}_to_${formatDate(endDate)}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -194,38 +260,64 @@ const handlePageChange = (page: number) => {
       <h3 className="text-2xl font-semibold mb-6">Career Applications</h3>
 
       {/* Filters */}
-      <div className="flex flex-col md:flex-row justify-between items-center mb-5 gap-4">
+      <div className="flex flex-wrap justify-between items-center mb-5 gap-4">
         <input
           type="text"
           placeholder="Search by name, position, phone or availability..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="border border-gray-300 rounded-lg px-3 py-2 w-full md:w-[500px] focus:outline-none focus:ring-2 focus:ring-gray-800"
+          className="border border-gray-300 rounded-lg px-3 py-2 w-full lg:w-[420px] focus:outline-none focus:ring-2 focus:ring-gray-800"
         />
 
-        <div className="flex flex-col md:flex-row gap-3 items-start md:items-center">
+        <div className="flex flex-wrap gap-3 items-center">
           {/* 📅 Date Filter */}
           <div className="relative" ref={dateRef}>
             <div
-              className="appearance-none w-52 border border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none cursor-pointer flex justify-between items-center"
+              className="relative w-60 border border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none cursor-pointer flex items-center"
               onClick={() => setOpen(!open)}
             >
-              <span>
+              <span className="truncate">
                 {dateRange[0].startDate
                   ? dateRange[0].endDate
                     ? `${dateRange[0].startDate.toDateString()} → ${dateRange[0].endDate.toDateString()}`
                     : dateRange[0].startDate.toDateString()
                   : "Filter by Date"}
               </span>
-              <ChevronDown className="absolute right-3 top-3 w-4 h-4 text-gray-600 pointer-events-none" />
+              {isDateFiltered ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    clearDateFilter();
+                  }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-900 text-lg leading-none"
+                  aria-label="Clear date filter"
+                  title="Clear date filter"
+                >
+                  ×
+                </button>
+              ) : (
+                <ChevronDown className="absolute right-3 top-3 w-4 h-4 text-gray-600 pointer-events-none" />
+              )}
             </div>
 
             {open && (
-              <div className="absolute z-50 mt-1 bg-white shadow-lg rounded-lg">
+              <div className="absolute right-0 z-50 mt-1 bg-white shadow-lg rounded-lg">
+                {!isDateFiltered && (
+                  <p className="px-4 pt-3 text-sm text-gray-600">
+                    Click a start date, then an end date
+                  </p>
+                )}
                 <DateRange
                   editableDateInputs
                   moveRangeOnFirstSelection={false}
-                  ranges={dateRange}
+                  // Empty range would highlight every day, so show a harmless
+                  // off-screen range and today's month until dates are picked
+                  ranges={isDateFiltered ? dateRange : EMPTY_PICKER_RANGES}
+                  shownDate={new Date()}
+                  showDateDisplay={isDateFiltered}
+                  startDatePlaceholder="Start date"
+                  endDatePlaceholder="End date"
                   onChange={(item) => {
                     if (item.selection) {
                       const { startDate, endDate } = item.selection;
@@ -265,10 +357,12 @@ const handlePageChange = (page: number) => {
           {/* 📤 Export CSV Inline */}
           <div className="flex flex-col gap-2">
             <button
-              onClick={() => setShowExportRange(!showExportRange)}
-              className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700"
+              onClick={handleExportClick}
+              disabled={isDateFiltered && filteredApps.length === 0}
+              title={isDateFiltered ? "Download the applications shown below" : "Choose a date range to export"}
+              className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
             >
-              Export CSV
+              {isDateFiltered ? `Export ${filteredApps.length} to CSV` : "Export CSV"}
             </button>
 
             {showExportRange && (
@@ -333,30 +427,33 @@ const handlePageChange = (page: number) => {
       ) : filteredApps.length === 0 ? (
         <p>No matching applications found.</p>
       ) : (
-<div className="overflow-x-auto overflow-y-auto max-h-[75vh] border rounded-lg shadow">
-          <table className="min-w-full border border-gray-200 text-sm">
-            <thead className="bg-gray-100 text-gray-700 font-semibold">
+<div>
+<div ref={tableRef} data-lenis-prevent className="overflow-auto max-h-[70vh] border rounded-lg shadow">
+          <table className="min-w-full text-sm">
+            <thead className="bg-gray-100 text-gray-700 font-semibold sticky top-0 z-10">
               <tr>
-                <th className="p-3 text-left">Name</th>
-                <th className="p-3 text-left">Contact</th>
-                <th className="p-3 text-left">Job Title</th>
-                <th className="p-3 text-left">Availability</th>
-                <th className="p-3 text-left">CV</th>
-                <th className="p-3 text-left">Portfolio</th>
-                <th className="p-3 text-left">Date</th>
-                <th className="p-3 text-left">Message</th>
-                <th className="p-3 text-left">Action</th>
+                <th className="p-3 text-left whitespace-nowrap w-16">Sr No</th>
+                <th className="p-3 text-left whitespace-nowrap">Name</th>
+                <th className="p-3 text-left whitespace-nowrap">Contact</th>
+                <th className="p-3 text-left whitespace-nowrap">Job Title</th>
+                <th className="p-3 text-left whitespace-nowrap">Availability</th>
+                <th className="p-3 text-left whitespace-nowrap">CV</th>
+                <th className="p-3 text-left whitespace-nowrap">Portfolio</th>
+                <th className="p-3 text-left whitespace-nowrap">Date</th>
+                <th className="p-3 text-left whitespace-nowrap">Message</th>
+                <th className="p-3 text-left whitespace-nowrap sticky right-0 bg-gray-100">Action</th>
               </tr>
             </thead>
             <tbody >
-              {currentApps.map((app) => (
-                <tr key={app.id} className="border-t ">
-                  <td className="p-3 capitalize">{app.name}</td>
-                  <td className="p-3 capitalize">
-  <div className="flex flex-col">
+              {currentApps.map((app, i) => (
+                <tr key={app.id} className="border-t align-top hover:bg-gray-50">
+                  <td className="p-3 text-gray-500 tabular-nums">{indexOfFirst + i + 1}</td>
+                  <td className="p-3 capitalize whitespace-nowrap font-medium">{app.name}</td>
+                  <td className="p-3">
+  <div className="flex flex-col whitespace-nowrap">
     <a
       href={`mailto:${app.email}`}
-      className="underline text-blue-500 hover:text-blue-700"
+      className="underline text-blue-500 hover:text-blue-700 lowercase"
     >
       {app.email}
     </a>
@@ -370,8 +467,8 @@ const handlePageChange = (page: number) => {
   </div>
 </td>
 
-                  <td className="p-3 capitalize">{app.jobTitle}</td>
-                  <td className="p-3 capitalize">{app.availability}</td>
+                  <td className="p-3 capitalize whitespace-nowrap">{app.jobTitle}</td>
+                  <td className="p-3 capitalize whitespace-nowrap">{app.availability}</td>
                   <td className="p-3">
                     {app.cvUrl ? (
                       <a href={app.cvUrl} target="_blank" className="text-blue-500 underline">
@@ -390,13 +487,13 @@ const handlePageChange = (page: number) => {
                       "—"
                     )}
                   </td>
-                  <td className="p-3 capitalize">
+                  <td className="p-3 whitespace-nowrap">
                     {app.createdAt
-                      ? new Date(app.createdAt.seconds * 1000).toLocaleDateString()
+                      ? formatDate(new Date(app.createdAt.seconds * 1000))
                       : "—"}
                   </td>
-                  <td className="p-3 max-w-[200px] truncate capitalize">{app.message}</td>
-                  <td className="p-3">
+                  <td className="p-3"><div className="w-[220px] truncate" title={app.message}>{app.message || "—"}</div></td>
+                  <td className="p-3 sticky right-0 bg-white">
                     <button
                       onClick={() => setViewApp(app)}
                       className="bg-gray-800 text-white px-3 py-1 rounded hover:bg-gray-700 capitalize"
@@ -408,36 +505,50 @@ const handlePageChange = (page: number) => {
               ))}
             </tbody>
           </table>
+</div>
+          {isDateFiltered && (
+            <p className="text-sm text-gray-600 mt-4">
+              Showing all {filteredApps.length} applications for the selected dates
+            </p>
+          )}
           {/* Pagination Controls */}
 {totalPages > 1 && (
-  <div className="flex justify-center items-center mt-4 gap-2 py-4">
-    <button
-      onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-      disabled={currentPage === 1}
-      className="px-3 py-1 border rounded disabled:opacity-50"
-    >
-      Prev
-    </button>
-
-    {[...Array(totalPages)].map((_, i) => (
+  <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
+    <p className="text-sm text-gray-600">
+      Showing {indexOfFirst + 1}–{Math.min(indexOfLast, filteredApps.length)} of{" "}
+      {filteredApps.length} applications
+    </p>
+    <div className="flex items-center gap-1">
       <button
-        key={i}
-        onClick={() => setCurrentPage(i + 1)}
-        className={`px-3 py-1 border rounded ${
-          currentPage === i + 1 ? "bg-gray-800 text-white" : ""
-        }`}
+        onClick={() => handlePageChange(currentPage - 1)}
+        disabled={currentPage === 1}
+        className="px-3 py-1 border rounded disabled:opacity-40 hover:bg-gray-100"
       >
-        {i + 1}
+        Prev
       </button>
-    ))}
-
-    <button
-      onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-      disabled={currentPage === totalPages}
-      className="px-3 py-1 border rounded disabled:opacity-50"
-    >
-      Next
-    </button>
+      {getPageItems(currentPage, totalPages).map((item, i) =>
+        item === "…" ? (
+          <span key={`gap-${i}`} className="px-2 text-gray-500">…</span>
+        ) : (
+          <button
+            key={item}
+            onClick={() => handlePageChange(item)}
+            className={`min-w-9 px-3 py-1 border rounded ${
+              currentPage === item ? "bg-gray-800 text-white border-gray-800" : "hover:bg-gray-100"
+            }`}
+          >
+            {item}
+          </button>
+        )
+      )}
+      <button
+        onClick={() => handlePageChange(currentPage + 1)}
+        disabled={currentPage === totalPages}
+        className="px-3 py-1 border rounded disabled:opacity-40 hover:bg-gray-100"
+      >
+        Next
+      </button>
+    </div>
   </div>
 )}
 
@@ -451,12 +562,12 @@ const handlePageChange = (page: number) => {
           onClick={() => setViewApp(null)}
         >
           <div
-            className="bg-white rounded-lg shadow-xl w-[50%] h-auto max-h-[90%]  p-6 relative overflow-hidden"
+            data-lenis-prevent className="bg-white rounded-lg shadow-xl w-[90%] max-w-2xl max-h-[90vh] p-6 relative overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-xl font-semibold mb-4 text-center">Application Details</h2>
 
-            <div className="space-y-2 text-sm ">
+            <div className="space-y-2 text-sm break-words">
               <p className="capitalize"><strong>Name:</strong> {viewApp.name}</p>
               <p >
   <strong>Email:</strong>{" "}
@@ -480,7 +591,7 @@ const handlePageChange = (page: number) => {
 
               <p className="capitalize"><strong>Job Title:</strong> {viewApp.jobTitle}</p>
               <p className="capitalize"><strong>Availability:</strong> {viewApp.availability}</p>
-              <p className="capitalize"><strong>Date:</strong> {viewApp.createdAt ? new Date(viewApp.createdAt.seconds * 1000).toLocaleDateString() : "—"}</p>
+              <p className="capitalize"><strong>Date:</strong> {viewApp.createdAt ? formatDate(new Date(viewApp.createdAt.seconds * 1000)) : "—"}</p>
               <p>
                 <strong>CV:</strong>{" "}
                 {viewApp.cvUrl ? (
@@ -501,7 +612,7 @@ const handlePageChange = (page: number) => {
                   "—"
                 )}
               </p>
-              <p className="capitalize"><strong>Message:</strong> {viewApp.message || "—"}</p>
+              <p className="whitespace-pre-wrap"><strong>Message:</strong> {viewApp.message || "—"}</p>
             </div>
 
             <button
