@@ -451,6 +451,10 @@ export default function CareerApplications() {
                 <th className="p-3 text-left whitespace-nowrap">Contact</th>
                 <th className="p-3 text-left whitespace-nowrap">Job Title</th>
                 <th className="p-3 text-left whitespace-nowrap">Availability</th>
+                <th className="p-3 text-left whitespace-nowrap">Experience</th>
+                <th className="p-3 text-left whitespace-nowrap">Platforms</th>
+                <th className="p-3 text-left whitespace-nowrap">Objectives</th>
+                <th className="p-3 text-left whitespace-nowrap">Ad Budget</th>
                 <th className="p-3 text-left whitespace-nowrap">CV</th>
                 <th className="p-3 text-left whitespace-nowrap">Portfolio</th>
                 <th className="p-3 text-left whitespace-nowrap">Date</th>
@@ -483,6 +487,18 @@ export default function CareerApplications() {
 
                   <td className="p-3 capitalize whitespace-nowrap">{app.jobTitle}</td>
                   <td className="p-3 capitalize whitespace-nowrap">{app.availability}</td>
+                  <td className="p-3 whitespace-nowrap">{app.performanceMarketing?.experience || "—"}</td>
+                  <td className="p-3">
+                    <div className="w-[160px] truncate" title={app.performanceMarketing?.platforms?.join(", ")}>
+                      {app.performanceMarketing?.platforms?.join(", ") || "—"}
+                    </div>
+                  </td>
+                  <td className="p-3">
+                    <div className="w-[200px] truncate" title={app.performanceMarketing?.objectives?.join(", ")}>
+                      {app.performanceMarketing?.objectives?.join(", ") || "—"}
+                    </div>
+                  </td>
+                  <td className="p-3 whitespace-nowrap">{app.performanceMarketing?.adBudget || "—"}</td>
                   <td className="p-3">
                     {app.cvUrl ? (
                       <a href={app.cvUrl} target="_blank" className="text-blue-500 underline">
