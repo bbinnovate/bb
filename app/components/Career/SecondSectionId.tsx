@@ -5,6 +5,14 @@ import { useRouter ,useSearchParams} from "next/navigation";
 import { db } from "@/lib/firebase";
 import ContactButton from "@/app/components/ContactButton";
 import Button from "@/app/components/Button";
+import PerformanceMarketingQuestions, {
+  emptyPMAnswers,
+  isPerformanceMarketingJob,
+  toPMPayload,
+  validatePMAnswers,
+  type PMAnswers,
+  type PMErrors,
+} from "./PerformanceMarketingQuestions";
 import type { ServerCareer, ServerCareerCategory } from "@/lib/server-data";
 type CareerCategoryType =
   | "performance"
@@ -196,6 +204,8 @@ const [activeJob, setActiveJob] = useState<Career | null>(
     message: "",
     availability: "",
   });
+  const [pmAnswers, setPmAnswers] = useState<PMAnswers>(emptyPMAnswers);
+  const [pmErrors, setPmErrors] = useState<PMErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
@@ -491,7 +501,16 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
 
   setErrors(newErrors);
-  if (Object.values(newErrors).some(Boolean)) return;
+
+  const isPMJob = isPerformanceMarketingJob(activeJob);
+  const newPmErrors = isPMJob ? validatePMAnswers(pmAnswers) : {};
+  setPmErrors(newPmErrors);
+
+  if (
+    Object.values(newErrors).some(Boolean) ||
+    Object.values(newPmErrors).some(Boolean)
+  )
+    return;
 
   setIsSubmitting(true);
 
@@ -520,6 +539,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         message: inputValues.message,
         jobTitle: activeJob?.title ?? "",
         availability: selected,
+        ...(isPMJob ? { performanceMarketing: toPMPayload(pmAnswers) } : {}),
       }),
     });
 
@@ -1190,6 +1210,18 @@ const categorizeJobs = (): CareerCategoryMap => {
       
 
 
+
+        {isPerformanceMarketingJob(activeJob) && (
+          <PerformanceMarketingQuestions
+            value={pmAnswers}
+            onChange={setPmAnswers}
+            errors={pmErrors}
+            onClearError={(field) =>
+              setPmErrors((prev) => ({ ...prev, [field]: "" }))
+            }
+            heading={<h3 className="text-white mb-6">4. Your Experience</h3>}
+          />
+        )}
 
         {/* NAV */}
 {/* NAV – hidden on thank you */}

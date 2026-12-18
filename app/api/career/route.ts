@@ -17,7 +17,27 @@ export async function POST(request: NextRequest) {
       message,
       jobTitle,
       availability,
+      performanceMarketing,
     } = body;
+
+    // Optional extra answers sent only for Performance Marketing roles
+    const escapeHtml = (v: unknown) =>
+      String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    const asList = (v: unknown) =>
+      Array.isArray(v) ? v.map((x) => String(x).slice(0, 300)).slice(0, 10) : [];
+    const pm =
+      performanceMarketing && typeof performanceMarketing === "object"
+        ? {
+            experience: String(performanceMarketing.experience ?? "").slice(0, 100),
+            platforms: asList(performanceMarketing.platforms),
+            objectives: asList(performanceMarketing.objectives),
+            adBudget: String(performanceMarketing.adBudget ?? "").slice(0, 100),
+          }
+        : null;
 
     const formatName = (name: string) =>
   name
@@ -406,6 +426,15 @@ export async function POST(request: NextRequest) {
 <p><b>Availability:</b> ${availability ? availability.charAt(0).toUpperCase() + availability.slice(1) : availability}</p>
 <p><b>Message:</b> ${message ? message.charAt(0).toUpperCase() + message.slice(1) : message}</p>
       ${
+        pm
+          ? `<h4>Performance Marketing</h4>
+<p><b>Experience:</b> ${escapeHtml(pm.experience)}</p>
+<p><b>Platforms:</b> ${escapeHtml(pm.platforms.join(", "))}</p>
+<p><b>Campaign Objectives:</b> ${escapeHtml(pm.objectives.join(", "))}</p>
+<p><b>Highest Monthly Ad Budget:</b> ${escapeHtml(pm.adBudget)}</p>`
+          : ""
+      }
+      ${
         cvUrl
           ? `<p><b>CV:</b> <a href="${cvUrl}" target="_blank">${cvFilename}</a></p>`
           : "<p><b>CV:</b> Not provided</p>"
@@ -431,6 +460,7 @@ subject: `Job Application - ${ticketName ? formatName(ticketName) : ticketName} 
       message,
       portfolio,
       availability,
+      ...(pm ? { performanceMarketing: pm } : {}),
       cvUrl,
       cvFilename,
       cvSize,

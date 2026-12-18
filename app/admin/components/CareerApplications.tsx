@@ -54,6 +54,12 @@ type CareerApp = {
   portfolio: string;
   message: string;
   availability: string;
+  performanceMarketing?: {
+    experience?: string;
+    platforms?: string[];
+    objectives?: string[];
+    adBudget?: string;
+  };
   createdAt?: { seconds: number };
   role?: string; // Added optional role field
 };
@@ -226,6 +232,10 @@ export default function CareerApplications() {
       "CV URL",
       "Portfolio",
       "Message",
+      "PM Experience",
+      "PM Platforms",
+      "PM Campaign Objectives",
+      "PM Highest Monthly Budget",
       "Date",
     ];
     const rows = filtered.map((app, i) => [
@@ -238,6 +248,10 @@ export default function CareerApplications() {
       app.cvUrl,
       app.portfolio,
       app.message,
+      app.performanceMarketing?.experience ?? "",
+      (app.performanceMarketing?.platforms ?? []).join("; "),
+      (app.performanceMarketing?.objectives ?? []).join("; "),
+      app.performanceMarketing?.adBudget ?? "",
       app.createdAt ? formatDate(new Date(app.createdAt.seconds * 1000)) : "",
     ]);
     const csv = [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
@@ -613,6 +627,15 @@ export default function CareerApplications() {
                 )}
               </p>
               <p className="whitespace-pre-wrap"><strong>Message:</strong> {viewApp.message || "—"}</p>
+              {viewApp.performanceMarketing && (
+                <div className="mt-3 pt-3 border-t space-y-1">
+                  <p className="font-semibold">Performance Marketing</p>
+                  <p><strong>Experience:</strong> {viewApp.performanceMarketing.experience || "—"}</p>
+                  <p><strong>Platforms:</strong> {viewApp.performanceMarketing.platforms?.join(", ") || "—"}</p>
+                  <p><strong>Campaign Objectives:</strong> {viewApp.performanceMarketing.objectives?.join(", ") || "—"}</p>
+                  <p><strong>Highest Monthly Ad Budget:</strong> {viewApp.performanceMarketing.adBudget || "—"}</p>
+                </div>
+              )}
             </div>
 
             <button
