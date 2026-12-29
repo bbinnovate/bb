@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import '@/legacy/legacy.css';
 
-// Login, signup and the admin panel, unchanged from the previous site.
+// Login and the admin panel, unchanged from the previous site.
 const miso = localFont({ src: [{ path: '../../legacy/VAG-Regular2.otf', weight: '400' }], variable: '--font-miso' });
 export const metadata: Metadata = { title: 'Login | Bombay Blokes', icons: '/images/favicon.png', robots: { index: false, follow: false } };
 

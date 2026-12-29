@@ -13,7 +13,7 @@ export default {
     return [
       { source: '/lp/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
       // signed-in pages: a cached redirect to /login would stick after signing in
-      ...['/admin', '/admin/:path*', '/login', '/signup'].map(source => ({ source, headers: noStore })),
+      ...['/admin', '/admin/:path*', '/login'].map(source => ({ source, headers: noStore })),
       // the same security headers as before the redesign
       { source: '/:path*', headers: Object.entries({ 'X-Frame-Options': 'SAMEORIGIN', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload' }).map(([key, value]) => ({ key, value })) }
     ];

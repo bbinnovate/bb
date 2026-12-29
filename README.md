@@ -30,7 +30,7 @@ Google Tag Manager, Google Analytics, the Meta pixel and the LinkedIn tag are th
 | --- | --- | --- |
 | `app/(site)` | The new site | `app/(site)/globals.css` |
 | `app/(ads)` | `/paid-marketing`, `/social-media-marketing`, as they were | `legacy/` |
-| `app/(admin)` | `/admin`, `/login`, `/signup`, as they were | `legacy/` |
+| `app/(admin)` | `/admin`, `/login`, as they were. There is no public signup: to add an admin, create the login in Firebase Authentication, then a `users` document named with its user ID and `role: admin` | `legacy/` |
 
 Each has its own root layout, so neither design's CSS reaches the other.
 

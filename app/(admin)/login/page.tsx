@@ -86,13 +86,6 @@ export default function LoginPage() {
       className=" white-text "
        text= {loading ? "Logging in..." : "Login"}
    />
-
-   <p className="text-center text-white text-sm mt-2">
-  Don’t have an account?{" "}
-  <a href="/signup" className="text-[#FAB31E] underline">
-    Signup
-  </a>
-</p>
     
   </form>
 </div>
