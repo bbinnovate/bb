@@ -12,7 +12,7 @@ npm run dev
 1. Add the environment variables in `.env.example`. The names match your current site, so copy the values from its Vercel project. Without them the site still builds, and every form shows "This didn't send" with an email fallback. The homepage form opens an email by design.
 2. Import the repo in Vercel. No build settings to change.
 
-Google Tag Manager (GTM-KXDJ77M) loads only on the production deployment. Your current site also loads Meta and LinkedIn pixels. If those are not inside Tag Manager, add them to `app/layout.tsx`.
+Google Tag Manager, Google Analytics, the Meta pixel and the LinkedIn tag are the ones from the old site. They load only on the production deployment, from `components/site/analytics.tsx`.
 
 ## Forms
 
@@ -24,13 +24,21 @@ Google Tag Manager (GTM-KXDJ77M) loads only on the production deployment. Your c
 - `createAdmin` is left out.
 - Firebase connects on the first request, so a build works without keys. Refused emails are logged.
 
-Not in this repo, still in `bb`: `/admin`, `/login`, `/signup`, `/paid-marketing`, `/social-media-marketing`, `/tools`.
+## Three sections
+
+| Folder | Pages | Styles |
+| --- | --- | --- |
+| `app/(site)` | The new site | `app/(site)/globals.css` |
+| `app/(ads)` | `/paid-marketing`, `/social-media-marketing`, as they were | `legacy/` |
+| `app/(admin)` | `/admin`, `/login`, `/signup`, as they were | `legacy/` |
+
+Each has its own root layout, so neither design's CSS reaches the other.
 
 ## Content
 
 | What | Where |
 | --- | --- |
-| Jobs, posts, estimator questions | `lib/cms.ts`. It returns a December 2026 snapshot in your Firestore shapes. Swap each function body for your query to go live. |
+| Jobs, blog posts, estimator questions and prices | Firestore, read by `lib/cms.ts`. Changes show within five minutes. Without `FIREBASE_SERVICE_ACCOUNT` the site uses the December 2026 copy in `content/`. |
 | Case studies, services, clients, legal | `content/*.json` |
 | Station names, day or night, platform props | `content/stations.ts` |
 | Homepage | `components/landing/` |

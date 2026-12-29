@@ -18,6 +18,7 @@ export const STATIONS = {
   privacy: { href: '/privacy', name: 'Privacy policy', mr: 'गोपनीयता धोरण', hi: 'गोपनीयता नीति', light: 'day', props: ['bench'] },
   terms: { href: '/terms', name: 'Terms', mr: 'अटी व शर्ती', hi: 'नियम व शर्तें', light: 'day', props: ['bench'] },
   thanks: { href: '/thank-you', name: 'Thank you', mr: 'धन्यवाद', hi: 'धन्यवाद', light: 'dusk', props: ['stall'] },
+  tools: { href: '/tools', name: 'Free tools', mr: 'टूल्स', hi: 'टूल्स', light: 'day', props: ['bench', 'dabba'] },
   lost: { href: '/', name: 'Wrong platform', mr: 'चुकीचा प्लॅटफॉर्म', hi: 'गलत प्लेटफ़ॉर्म', light: 'night', props: ['bench', 'dabba'] },
   'website-development': { href: '/services/website-development', name: 'Web development', mr: 'वेब डेव्हलपमेंट', hi: 'वेब डेवलपमेंट', light: 'day', props: ['bench'] },
   'design-branding': { href: '/services/design-branding', name: 'Design & branding', mr: 'डिझाइन व ब्रँडिंग', hi: 'डिज़ाइन व ब्रांडिंग', light: 'dusk', props: ['stall'] },
