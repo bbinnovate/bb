@@ -1,6 +1,6 @@
 # Bombay Blokes website
 
-Next.js 15 (App Router), Tailwind CSS 4, shadcn/ui, Lenis, GSAP, three.js. Node 22 or newer.
+Next.js 15 (App Router), Tailwind CSS 4, shadcn/ui, Lenis, GSAP, three.js. Node 24.
 
 ```bash
 npm install
