@@ -395,14 +395,14 @@ export const ADS = {
   },
   /** Parts both pages show */
   adsShared: {
-    header: { logo: pic('/images/bblogo.webp', 'Bombay Blokes Logo'), revenueLabel: 'Revenue:', revenueStart: 1000, menuButton: 'Toggle menu' },
+    header: { logo: pic('/lp/logo-ink.svg', 'Bombay Blokes Logo'), revenueLabel: 'Revenue:', revenueStart: 1000, menuButton: 'Toggle menu' },
     logos: {
       title: 'Brands That Trust Our Work',
       firstRow: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(logo),
       secondRow: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(logo)
     },
     footer: {
-      logo: pic('/images/bblogo.webp', 'Bombay Blokes Logo'),
+      logo: pic('/lp/logo-ink.svg', 'Bombay Blokes Logo'),
       instagram: link('Instagram', 'https://www.instagram.com/bombay_blokes'),
       linkedin: link('LinkedIn', 'https://in.linkedin.com/company/bombay-blokes-digital-solutions-llp'),
       copyright: 'Copyright ©{year} Bombay Blokes. All rights reserved.'
