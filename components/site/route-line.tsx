@@ -2,7 +2,7 @@
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export type Stop = { title: string; text: string; plate?: string; tags?: string[] };
@@ -30,7 +30,7 @@ export default function RouteLine({ stops, dark }: { stops: Stop[]; dark?: boole
             <span aria-hidden="true" className={cn('absolute top-1 left-0 size-7.5 rounded-full border-8 lg:static lg:mt-[9px] lg:block', dark ? 'border-paper bg-ink' : 'border-ink bg-paper')} />
             <h3 className="text-[1.6rem] leading-none font-extrabold condensed lg:mt-7 lg:text-[clamp(1.25rem,1.75vw,1.7rem)]">{s.title}</h3>
             <p className="mt-2 max-w-[26em] leading-[1.38]">{s.text}</p>
-            {s.tags && <p className="mt-3 font-bold condensed">{s.tags.join(', ')}</p>}
+            {s.tags && <p className="mt-3 font-bold condensed">{s.tags.map((t, k) => <Fragment key={k}>{k > 0 && ', '}{t}</Fragment>)}</p>}
           </li>
         ))}
       </ol>

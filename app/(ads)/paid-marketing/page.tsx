@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SiteNav } from "@/legacy/ads/components/landing/SiteNav";
 import { Hero } from "@/legacy/ads/components/landing/Hero";
 import  LogoMarquee  from "@/legacy/ads/components/landing/LogoMarquee";
@@ -13,28 +14,41 @@ import { FinalCTA , Footer} from "@/legacy/ads/components/landing/FinalCTA";
 import Mobilecta from "@/legacy/ads/components/landing/Mobilecta";
 import SectionPopup from "@/legacy/ads/components/landing/SectionPopup";
 import ShopifyNotification from "@/legacy/ads/components/landing/ShopifyNotification";
+import { AdsText } from "@/legacy/ads/text";
+import { content } from "@/lib/cms";
 
 import "@/legacy/ads/compiled.css";
 
-export default function PaidMarketingPage() {
+export const revalidate = 300;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description, image } = (await content()).page.adsPaid.seo;
+  return { title, description, openGraph: { title: "Bombay Blokes", siteName: "Bombay Blokes", locale: "en_IN", type: "website", images: image.src ? [image.src] : [] } };
+}
+
+export default async function PaidMarketingPage() {
+  const { page } = await content();
+
   return (
-    <main className="lovable-page">
-      <SiteNav />
-      <Hero />
-      <LogoMarquee />
-      <WhyUs />
-      <CaseStudies />
-      <Problems />
-      <Creativeproblem/>
-      <Services />
-      <Process />
-      <Testimonials />
-      <FAQ />
-      <FinalCTA />
-      <Footer />
-      <Mobilecta/>
-      <SectionPopup />
-      <ShopifyNotification />
-    </main>
+    <AdsText page={page.adsPaid} shared={page.adsShared}>
+      <main className="lovable-page">
+        <SiteNav />
+        <Hero />
+        <LogoMarquee />
+        <WhyUs />
+        <CaseStudies />
+        <Problems />
+        <Creativeproblem/>
+        <Services />
+        <Process />
+        <Testimonials />
+        <FAQ />
+        <FinalCTA />
+        <Footer />
+        <Mobilecta/>
+        <SectionPopup />
+        <ShopifyNotification />
+      </main>
+    </AdsText>
   );
 }

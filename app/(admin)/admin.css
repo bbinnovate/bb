@@ -1,0 +1,23 @@
+/* The admin panel's own stylesheet. Nothing here reaches the site, and nothing there reaches this. */
+@import "tailwindcss" source(none);
+@source "../../components/admin";
+@source "./";
+
+@theme inline {
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --color-gold: #fab31e;
+  --color-ink: #12100c;
+  --color-dim: #5f5b54;
+  --color-line: #d9d7d2;
+  --color-wash: #f1f0ed;
+  --color-blue: #1769ff;
+  --color-alert: #a3170c;
+}
+@layer base {
+  body { font-size: 16px; line-height: 1.4; color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased }
+  button, a, summary { cursor: pointer }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px }
+}
+.hit { animation: hit 1.4s ease-out }
+@keyframes hit { 0%, 40% { box-shadow: 0 0 0 4px #fab31e } to { box-shadow: 0 0 0 4px #fab31e00 } }
+@media (prefers-reduced-motion: reduce) { .hit { animation-duration: .01s } }

@@ -4,45 +4,10 @@ import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
 import { Reveal } from "@/legacy/ads/components/Reveal";
-
-const testimonials = [
-  {
-    quote:
-      "From day one, it felt like they were as invested in our success as we were. Great communication, great results, highly recommend.",
-    name: "Super Sox",
-    role: "Client",
-  },
-
- {
-  quote:
-    "Had a great experience working with Bombay Blokes. The team was professional, supportive, and easy to work with throughout the process. Their understanding of our requirements and approach to marketing made the overall experience smooth and effective. Would definitely recommend working with them.",
-  name: "Beco",
-  role: "Client",
-},
-
-  {
-    quote:
-      "We've been working with this team for quite some time now, and they've always catered to all our needs on time. They're a solid team and they handle our marketing for us. Always cooperative and genuinely in tune with what's trending. Hoping to go a long way with them!",
-    name: "Pavitra Gandhi",
-    role: "Ekatra",
-  },
-
-  {
-    quote:
-      "It's been a pleasure being associated with Bombay Blokes. Their marketing work for our brand has been outstanding, and their creativity combined with prompt execution really sets them apart. We also share an easy, collaborative relationship with their team — communication has never been a hassle. Highly recommend working with them.",
-    name: "Gaurav Bagaria",
-    role: "Chatterbox Labels",
-  },
-
-  {
-    quote:
-      "As a brand owner, what I look for in an agency is honesty and results, not just promises. Bombay Blokes delivered both. They understood our business, communicated clearly, and the growth we've seen has been real and consistent.",
-    name: "Pranav Bhimbat",
-    role: "Firstedge",
-  },
-];
+import { usePaid } from "@/legacy/ads/text";
 
 export function Testimonials() {
+  const t = usePaid().testimonials;
 
   const autoplay = useRef(
   Autoplay({
@@ -87,15 +52,15 @@ const scrollNext = useCallback(() => {
       <div className="container">
         <Reveal className="grid gap-6 sm:flex sm:items-end sm:justify-between">
           <div className="mx-auto text-center">
-            <span className="eyebrow subtitle">Social proof</span>
+            <span className="eyebrow subtitle">{t.eyebrow}</span>
                      <a className="mt-3 heading block">
-What our clients say
+{t.title}
 </a>
           </div>
           <div className="flex gap-2">
             <button
               type="button"
-              aria-label="Previous testimonial"
+              aria-label={t.previousButton}
               onClick={scrollPrev}
               className="border-border grid size-11 place-items-center rounded-full border transition-colors hover:bg-secondary"
             >
@@ -103,7 +68,7 @@ What our clients say
             </button>
             <button
               type="button"
-              aria-label="Next testimonial"
+              aria-label={t.nextButton}
               onClick={scrollNext}
               className="border-border grid size-11 place-items-center rounded-full border transition-colors hover:bg-secondary"
             >
@@ -114,21 +79,21 @@ What our clients say
 
         <div className="mt-10 overflow-hidden " ref={emblaRef}>
          <div className="flex lg:-ml-4 ml-0">
-             {testimonials.map((t) => (
+             {t.items.map((item, i) => (
               <figure
-                key={t.name}
+                key={i}
 className="card-soft min-w-0 mr-5 flex-[0_0_calc(100%-1px)] p-7 sm:flex-[0_0_calc(60%-20px)] lg:flex-[0_0_calc(38%-20px)]">
                 <div className="flex items-center justify-between">
                   <Quote className="size-7 text-secondary" />
                   <div className="flex items-center gap-1 subtitle font-bold">
-                    5.0
+                    {t.rating}
                     <Star className="size-4 fill-secondary text-secondary" />
                   </div>
                 </div>
-                <blockquote className="mt-5 subtitle">“{t.quote}”</blockquote>
+                <blockquote className="mt-5 subtitle">“{item.quote}”</blockquote>
                 <figcaption className="border-border mt-6 border-t pt-5">
-                  <div className="font-bold subtitle">{t.name}</div>
-                  <div className="text-muted-foreground subtitle">{t.role}</div>
+                  <div className="font-bold subtitle">{item.name}</div>
+                  <div className="text-muted-foreground subtitle">{item.role}</div>
                 </figcaption>
               </figure>
             ))}
@@ -136,11 +101,11 @@ className="card-soft min-w-0 mr-5 flex-[0_0_calc(100%-1px)] p-7 sm:flex-[0_0_cal
         </div>
 
         <div className="mt-7 flex justify-center gap-2">
-          {testimonials.map((t, i) => (
+          {t.items.map((_, i) => (
             <button
-              key={t.name}
+              key={i}
               type="button"
-              aria-label={`Go to testimonial ${i + 1}`}
+              aria-label={t.dotButton.replace("{number}", String(i + 1))}
               onClick={() => {
   emblaApi?.scrollTo(i);
   autoplay.current.reset();

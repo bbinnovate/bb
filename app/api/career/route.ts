@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Bombay Blokes — Thanks for reaching out</title>
+    <title>Bombay Blokes | Thanks for reaching out</title>
 
     
   </head>

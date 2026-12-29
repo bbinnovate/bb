@@ -1,5 +1,6 @@
 import Legal from '@/components/site/legal';
-import legal from '@/content/legal.json';
+import { content } from '@/lib/cms';
+import { pageMeta } from '@/lib/content';
 
-export const metadata = { title: legal.privacy.metaTitle, description: legal.privacy.metaDescription, alternates: { canonical: '/privacy' } };
-export default function Privacy() { return <Legal kind="privacy" title="Privacy policy" lead="How we protect your information." /> }
+export const generateMetadata = async () => pageMeta((await content()).page.privacy.seo, '/privacy');
+export default function Page() { return <Legal kind="privacy" /> }

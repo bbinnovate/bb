@@ -1,14 +1,17 @@
 
 "use client"
+import { post } from "@/legacy/ads/send";
 import { useState } from "react";
 import { ArrowRight, Check, Star, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
-import heroDashboard from "@/legacy/ads/assets/hero-dashboard.jpg";
 import { ChevronDown } from "lucide-react";
 import { getUtmParams } from "@/legacy/lib/utm";
+import { plain } from "@/lib/cms/marks";
+import { usePaid } from "@/legacy/ads/text";
 
 
 export function Hero() {
+  const { hero: t, form: f } = usePaid();
   const [sending, setSending] = useState(false);
   const [hasDoneAds, setHasDoneAds] = useState<string>("");
 
@@ -20,9 +23,15 @@ export function Hero() {
     const hasDoneAdsVal = (hasDoneAds || String(formData.get("hasDoneAds") || "")).trim();
     const last3MonthsSpendVal = String(formData.get("last3MonthsSpend") || "").trim();
 
+    // the options' words come from the CMS, whose preview adds invisible characters to them
+    const option = (name: string) => {
+      const value = formData.get(name);
+      return typeof value === "string" ? plain(value) : value;
+    };
+
     setSending(true);
     try {
-      const response = await fetch("/api/ads-enquiry", {
+      const response = await post("/api/ads-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -36,8 +45,8 @@ export function Hero() {
           last_3_months_spend: last3MonthsSpendVal,
           "Have you done ADS before?": hasDoneAdsVal,
           "Last 3 Months Spend": last3MonthsSpendVal,
-          budget: formData.get("budget"),
-          challenge: formData.get("challenge"),
+          budget: option("budget"),
+          challenge: option("challenge"),
           goals: formData.get("goals"),
           source: "paid-marketing-hero",
           ...getUtmParams(),
@@ -45,13 +54,13 @@ export function Hero() {
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Unable to send your request.");
+      if (!response.ok) throw new Error(result.error || f.messages.errorText);
 
        // Redirect only after successful submission
   window.location.href = "/thank-you";
     } catch (error) {
-      toast.error("Could not send your request", {
-        description: error instanceof Error ? error.message : "Please try again shortly.",
+      toast.error(f.messages.errorTitle, {
+        description: error instanceof Error ? error.message : f.messages.errorUnknown,
       });
     } finally {
       setSending(false);
@@ -76,7 +85,7 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-70" />
               <span className="relative inline-flex size-2 rounded-full bg-secondary" />
             </span>
-            Mumbai · Google &amp; Meta Ads specialists
+            {t.eyebrow}
           </div>
 
        <span
@@ -87,21 +96,16 @@ export function Hero() {
     lineHeight: 1.1,
   }}
 >
-  The performance marketing agency in Mumbai that{" "}
-  <span className="highlight-amber">engineers revenue</span>, not just reach.
+  {t.title}{" "}
+  <span className="highlight-amber">{t.titleHighlight}</span>{t.titleEnd}
 </span>
           <p className=" subtitle text-black mt-6 max-w-xl">
-           ₹20Cr+ ad spend managed, 4X average ROAS
+           {t.text}
           </p>
 
           <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
-            {[
-              "Free account audit in 48 hours",
-              "Google Ads and Meta Ads experts",
-              "Creative + media under one roof",
-              "No lock-in, monthly rolling",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5 subtitle font-medium">
+            {t.items.map((item, i) => (
+              <li key={i} className="flex items-start gap-2.5 subtitle font-medium">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
                   <Check className="size-3 text-secondary-foreground" strokeWidth={3} />
                 </span>
@@ -118,19 +122,21 @@ export function Hero() {
                 ))}
               </div>
               <span className="text-muted-foreground subtitle">
-                <strong className="text-foreground">4.8</strong> from 250+ clients
+                <strong className="text-foreground">{t.rating}</strong> {t.ratingText}
               </span>
             </div>
             <div className="flex items-center gap-2 subtitle">
               <TrendingUp className="size-4 text-secondary" />
               <span className="text-muted-foreground">
-                <strong className="text-foreground">1000+</strong> projects delivered
+                <strong className="text-foreground">{t.projects}</strong> {t.projectsText}
               </span>
             </div>
           </div>
 
 <div className="lg:flex hidden gap-4 sm:gap-5 mt-10">
+  {t.badges.map((badge, i) => (
   <div
+    key={i}
     className="
       flex
       flex-shrink-0
@@ -156,50 +162,19 @@ export function Hero() {
     "
   >
     <img
-      src="/images/Google-Ads-Certified.png"
-      alt="Google Ads Certified Partner"
+      src={badge.src}
+      alt={badge.alt}
       className="h-full w-full object-contain"
     />
   </div>
-
-  <div
-    className="
-      flex
-      flex-shrink-0
-      items-center
-      justify-center
-      overflow-hidden
-      rounded-[20px]
-      border
-      border-[#e8e8e8]
-      bg-white
-
-      w-[120px]
-      h-[70px]
-
-      sm:w-[150px]
-      sm:h-[80px]
-
-      md:w-[170px]
-      md:h-[90px]
-
-      lg:w-[190px]
-      lg:h-[100px]
-    "
-  >
-    <img
-      src="/images/meta-partner.webp"
-      alt="Meta Business Partner"
-      className="h-full w-full object-contain"
-    />
-  </div>
+  ))}
 </div>
 
 <a
-  href="#audit"
+  href={t.button.href}
   className="lg:hidden group bg-ink text-background mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-bold transition-transform hover:-translate-y-0.5"
 >
-  Get free audit
+  {t.button.label}
   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
 </a>
 
@@ -215,63 +190,55 @@ export function Hero() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-               <h6>Get your free ads audit in 48 hrs</h6>
-                {/* <p className="text-muted-foreground mt-1.5 subtitle">
-                  One page. No sales script. Real numbers.
-                </p> */}
-
-
-
-
-                
+               <h6>{f.title}</h6>
               </div>
               <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-[0.65rem] font-bold tracking-wide text-secondary-foreground uppercase">
-                Free
+                {f.badge}
               </span>
             </div>
 
             <div className="mt-6 grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Full name">
+                <Field label={f.nameLabel}>
   <input
     required
     name="name"
-    placeholder="Your name"
+    placeholder={f.namePlaceholder}
     className={`${inputCls} `}
   />
 </Field>
 
-<Field label="Phone / WhatsApp">
+<Field label={f.phoneLabel}>
   <input
     required
     name="phone"
     type="tel"
-    placeholder="+91 98XXXXXXXX"
+    placeholder={f.phonePlaceholder}
     className={`${inputCls} `}
   />
 </Field>
               </div>
 
-              <Field label="Work email">
+              <Field label={f.emailLabel}>
                 <input
                   required
                   name="email"
                   type="email"
-                  placeholder="you@company.com"
+                  placeholder={f.emailPlaceholder}
  className={`${inputCls} `}                />
               </Field>
 
-              <Field label="Brand name, website or Instagram link">
+              <Field label={f.brandLabel}>
                 <input
                   required
                   name="brand"
-                  placeholder="Your brand, website or @instagram"
+                  placeholder={f.brandPlaceholder}
                   className={`${inputCls} `}
                 />
               </Field>
 
               <div className={`grid gap-4 ${hasDoneAds === "Yes" ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}>
-                <Field label="Have you done ADS before?">
+                <Field label={f.adsBeforeLabel}>
                   <div className="relative">
                     <select
                       required
@@ -281,10 +248,10 @@ export function Hero() {
                       className={`${inputCls} appearance-none pr-11`}
                     >
                       <option value="" disabled>
-                        Select option
+                        {f.adsBeforePlaceholder}
                       </option>
-                      <option value="Yes">Yes</option>
-                      <option value="No">No</option>
+                      <option value="Yes">{f.adsBeforeYes}</option>
+                      <option value="No">{f.adsBeforeNo}</option>
                     </select>
 
                     <ChevronDown
@@ -295,11 +262,11 @@ export function Hero() {
                 </Field>
 
                 {hasDoneAds === "Yes" && (
-                  <Field label="What's your last 3 months spend?">
+                  <Field label={f.spendLabel}>
                     <input
                       required
                       name="last3MonthsSpend"
-                      placeholder="e.g. ₹50,000 / ₹2 Lakhs"
+                      placeholder={f.spendPlaceholder}
                       className={`${inputCls} `}
                     />
                   </Field>
@@ -307,7 +274,7 @@ export function Hero() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-  <Field label="Monthly ad budget">
+  <Field label={f.budgetLabel}>
     <div className="relative">
       <select
         required
@@ -316,13 +283,11 @@ export function Hero() {
         className={`${inputCls} appearance-none pr-11`}
       >
         <option value="" disabled>
-          Select budget
+          {f.budgetPlaceholder}
         </option>
-        <option>Above ₹1 lakh</option>
-        <option>₹1 lakh – ₹3 lakh</option>
-        <option>₹3 lakh – ₹5 lakh</option>
-        <option>₹5 lakh – ₹15 lakh</option>
-        <option>₹15 lakh+</option>
+        {f.budgetOptions.map((o, i) => (
+          <option key={i}>{o}</option>
+        ))}
       </select>
 
       <ChevronDown
@@ -332,7 +297,7 @@ export function Hero() {
     </div>
   </Field>
 
-  <Field label="Biggest marketing challenge">
+  <Field label={f.challengeLabel}>
     <div className="relative">
       <select
         required
@@ -341,13 +306,11 @@ export function Hero() {
         className={`${inputCls} appearance-none pr-11`}
       >
         <option value="" disabled>
-          Select challenge
+          {f.challengePlaceholder}
         </option>
-        <option>Not getting enough leads</option>
-        <option>High cost per lead</option>
-        <option>Low ROAS</option>
-        <option>Scaling campaigns</option>
-        <option>Not sure where to start</option>
+        {f.challengeOptions.map((o, i) => (
+          <option key={i}>{o}</option>
+        ))}
       </select>
 
       <ChevronDown
@@ -358,11 +321,11 @@ export function Hero() {
   </Field>
 </div>
 
-              <Field label="Anything about your growth goals (optional)">
+              <Field label={f.goalsLabel}>
                 <textarea
                   name="goals"
                   rows={3}
-                  placeholder="Tell us about your business and targets…"
+                  placeholder={f.goalsPlaceholder}
                   className={`${inputCls} resize-none`}
                 />
               </Field>
@@ -374,12 +337,12 @@ export function Hero() {
               disabled={sending}
               className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-4 text-sm font-bold text-secondary-foreground transition-all hover:-translate-y-0.5 hover:shadow-amber disabled:opacity-70"
             >
-              {sending ? "Sending…" : "Get my free audit"}
+              {sending ? f.buttonSending : f.button}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </button>
 
             <p className="text-muted-foreground mt-4 text-center subtitle">
-              We reply within 48 working hours. Your details stay private.
+              {f.note}
             </p>
           </form>
         </div>

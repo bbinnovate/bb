@@ -3,10 +3,11 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { lay } from '@/lib/board';
 import { cn } from '@/lib/utils';
-import type { Station } from '@/content/stations';
+import { keyOf, plain } from '@/lib/cms/marks';
+import type { Board as Station } from '@/lib/cms/types';
 
 type Props = {
-  station: Pick<Station, 'name' | 'mr' | 'hi' | 'light' | 'props'>;
+  station: Station;
   next?: string; // what the front of the train says
   image?: { src: string; width: number; height: number; alt: string }; // a hoarding with work on it, instead of the board
   title?: string; // page heading, when it says more than the board
@@ -18,20 +19,20 @@ type Props = {
 export default function Hero({ station, next, image, title, turn = 0, short, children }: Props) {
   const host = useRef<HTMLDivElement>(null), face = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState<'' | 'on' | 'swap'>('');
-  const { lines, size, lift } = lay(station.name), dark = station.light == 'night';
+  const shown = { name: plain(station.name), mr: plain(station.mr), hi: plain(station.hi), light: station.light, props: station.props, next: plain(next ?? '') };
+  const { lines, size, lift } = lay(shown.name), dark = station.light == 'night';
   useEffect(() => {
     let stop: (() => void) | null = null, gone = false;
     import('./scene').then(({ mountStation }) => {
       if (gone || !host.current || !face.current) return;
       stop = mountStation(host.current, face.current, {
-        ...station, lines, size, lift, turn, short, next, image: image?.src, ratio: image && image.height / image.width,
+        ...shown, lines, size, lift, turn, short, image: image?.src, ratio: image && image.height / image.width,
         ready: () => setLive('on'), swap: () => setLive('swap'), fail: () => setLive('')
       });
     }).catch(() => { });
     return () => { gone = true; stop?.(); setLive('') };
-    // the scene is rebuilt only when the page changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [station.name, image?.src]);
+  }, [JSON.stringify(shown), image?.src]); // the scene is rebuilt only when what it shows changes
 
   const Board = title ? 'div' : 'h1';
   return (
@@ -47,7 +48,7 @@ export default function Hero({ station, next, image, title, turn = 0, short, chi
             <Board className="@container relative flex size-full flex-col items-center justify-between overflow-hidden bg-gold p-[.6em] text-center text-ink" style={{ fontSize: 'inherit' }}>
               <span className="absolute inset-[1.2cqw] border-[.9cqw] border-ink" aria-hidden="true" />
               <span lang="mr" aria-hidden="true" className="absolute inset-x-0 top-[7.6cqw] -translate-y-1/2 font-deva text-[6.4cqw] leading-none">{station.mr}</span>
-              <span className="absolute inset-x-0 -translate-y-1/2 font-extrabold tracking-[-.02em]" style={{ top: `calc(50% - ${lift}cqw)`, fontSize: `${size}cqw`, lineHeight: .88, fontStretch: '75%' }}>{lines.map((l, i) => <span key={l} className="block whitespace-nowrap">{l}{i < lines.length - 1 && ' '}</span>)}</span>
+              <span data-cms={keyOf(station.name)} className="absolute inset-x-0 -translate-y-1/2 font-extrabold tracking-[-.02em]" style={{ top: `calc(50% - ${lift}cqw)`, fontSize: `${size}cqw`, lineHeight: .88, fontStretch: '75%' }}>{lines.map((l, i) => <span key={l} className="block whitespace-nowrap">{l}{i < lines.length - 1 && ' '}</span>)}</span>
               <span lang="hi" aria-hidden="true" className="absolute inset-x-0 bottom-[6.6cqw] translate-y-1/2 font-deva text-[6.4cqw] leading-none">{station.hi}</span>
             </Board>
           </div>}

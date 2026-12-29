@@ -5,30 +5,27 @@ import { NextStation } from '@/components/site/footer';
 import Hero from '@/components/site/hero';
 import Page from '@/components/site/page';
 import ServiceMap from '@/components/site/service-map';
-import { after, STATIONS } from '@/content/stations';
-import { pageMeta, SERVICE_NAME, services, size } from '@/lib/content';
+import { content } from '@/lib/cms';
+import { beside, plain, quiet } from '@/lib/cms/marks';
+import { after } from '@/lib/cms/paths';
+import { pageMeta, size } from '@/lib/content';
 
-export const metadata = pageMeta('services', '/services');
-const PICS: Record<string, string[]> = { 'website-development': ['webdev-supersoxnew', 'webdev-blancoranew'], 'design-branding': ['branding-padel-park2', 'branding-bombay-artisan-co2'], 'performance-marketing': ['pm-dancingleaf1', 'pm-scs1'], 'social-media-marketing': ['sm-ricrac2', 'sm-damania'], 'seo-services': ['seo-cs-manbaaa', 'seo-cs-scs1'], 'geo-services': [] };
-const HOUSE = [
-  { name: 'BB Studios', text: 'Our in-house production arm, where we create campaign-ready photos and videos that bring your brand’s story to life.', tags: 'Shoot, lighting, VFX, motion graphics', href: 'https://bbstudios.bombayblokes.com', cta: 'Visit BB Studios', img: '/site/servicespage-bb-studios.webp', alt: 'Model in a grey gown on a marble staircase' },
-  { name: 'Bomb.AI', text: 'We use artificial intelligence to generate unique, compelling visuals at scale, moving at the speed of culture.', tags: 'Generative media, AI motion, prompt engineering', href: 'https://bbstudios.bombayblokes.com/bomb.ai', cta: 'Open Bomb.AI', img: '/site/servicespage-bomb-ai.webp', alt: 'White running shoes frozen inside a block of ice' }
-];
-
-export default function Services() {
+export const generateMetadata = async () => pageMeta((await content()).page.services.seo, '/services');
+export default async function Services() {
+  const { page, services } = await content(), t = page.services;
   return (
     <Page>
-      <Hero station={STATIONS.services} next="Our work">
-        <div className="flex flex-wrap items-center justify-between gap-6"><p className="mid max-w-[15em]">Empowering creative brands to thrive in the digital world</p><Button asChild><Link href="/investment-estimate-guide">Get estimates</Link></Button></div>
+      <Hero station={t.board} next={t.train}>
+        <div className="flex flex-wrap items-center justify-between gap-6"><p className="mid max-w-[15em]">{t.intro.title}</p><Button asChild><Link href={t.intro.button.href}>{t.intro.button.label}</Link></Button></div>
       </Hero>
       <section data-tone="light" aria-label="Services" className="border-t-3 border-ink bg-paper">
-        <ServiceMap items={services.map(s => ({ href: `/services/${s.slug}`, name: SERVICE_NAME[s.slug], text: s.intro, tags: s.stops.map(x => x.title).slice(0, 3).join(', '), images: PICS[s.slug].map(f => size(`/site/${f}.webp`)) }))} />
+        <ServiceMap button={t.buttonStart} ai={page.servicePage.aiAnswer} items={services.map(s => ({ href: `/services/${s.slug}`, name: s.name, inSentence: s.inSentence, text: s.intro, at: beside(s.name, 'stops'), tags: s.stops.map(x => plain(x.title)).slice(0, 3).join(', '), images: s.listImages.slice(0, 2).map(i => quiet(size(i))) }))} />
       </section>
       <section data-tone="dark" className="grid bg-ink text-paper md:grid-cols-2">
-        {HOUSE.map(h => (
-          <article key={h.name} className="flex flex-col">
-            <Image {...size(h.img)} alt={h.alt} sizes="(max-width:767px) 100vw, 50vw" className="aspect-square w-full object-cover md:aspect-[4/3]" />
-            <div className="flex grow flex-col items-start gap-4 px-pad py-10"><h2 className="mid">{h.name}</h2><p className="lede max-w-[24em]">{h.text}</p><p className="font-bold condensed">{h.tags}</p><Button asChild className="mt-auto"><a href={h.href}>{h.cta}</a></Button></div>
+        {t.house.map((h, i) => (
+          <article key={i} className="flex flex-col">
+            <Image {...size(h.image)} sizes="(max-width:767px) 100vw, 50vw" className="aspect-square w-full object-cover md:aspect-[4/3]" />
+            <div className="flex grow flex-col items-start gap-4 px-pad py-10"><h2 className="mid">{h.name}</h2><p className="lede max-w-[24em]">{h.text}</p><p className="font-bold condensed">{h.did}</p><Button asChild className="mt-auto"><a href={h.button.href}>{h.button.label}</a></Button></div>
           </article>
         ))}
       </section>

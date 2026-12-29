@@ -1,20 +1,15 @@
-import casesJson from '@/content/cases.json';
 import dims from '@/content/dims.json';
-import meta from '@/content/meta.json';
-import servicesJson from '@/content/services.json';
+import { MARKS } from '@/lib/cms/marks';
+import type { Case, Img, Seo, Service } from '@/lib/cms/types';
 
-export type Case = { service: string; slug: string; client: string; line: string; title: string; metaTitle: string; metaDescription: string; hero: string; challenge: string[]; steps: { title: string; text: string }[]; result: string[]; gallery: string[]; growth?: { label: string; value: number }[] };
-export type Service = { slug: string; metaTitle: string; metaDescription: string; headline: string; intro: string; statement: { title: string; text: string }; stops: { title: string; text: string; tags: string[] }[]; images: string[] };
-
-export const cases = casesJson as Case[];
-export const services = servicesJson as Service[];
-export const SERVICE_NAME: Record<string, string> = {
-  'website-development': 'Web development', 'design-branding': 'Design & branding', 'performance-marketing': 'Performance marketing',
-  'social-media-marketing': 'Social media', 'seo-services': 'SEO', 'geo-services': 'GEO'
-};
-export const ESTIMATE_FOR: Record<string, string> = { 'website-development': '/website-development-services', 'performance-marketing': '/performance-marketing-services', 'social-media-marketing': '/social-media-management', 'seo-services': '/seo', 'geo-services': '/seo' };
-/** Printed under the total on each estimator, unless it is on request. Blank prints nothing. */
-export const PRICE_NOTE: Record<string, string> = { seo: 'Per month, plus GST', 'performance-marketing-services': 'Per month, plus GST', 'social-media-management': 'Per month, plus GST', 'website-development-services': 'One-time, plus GST' };
 export const caseHref = (c: Pick<Case, 'service' | 'slug'>) => `/work/${c.service}/${c.slug}`;
-export const size = (src: string) => { const [width, height] = (dims as Record<string, number[]>)[src] || [1600, 900]; return { src, width, height } };
-export const pageMeta = (key: keyof typeof meta, path: string) => ({ title: meta[key].title, description: meta[key].description, alternates: { canonical: path }, openGraph: { title: meta[key].title, description: meta[key].description, url: path, images: ['/lp/poster-d.webp'] } });
+export const serviceOf = (services: Pick<Service, 'slug' | 'name' | 'inSentence'>[], slug: string) => services.find(s => s.slug == slug) ?? { slug, name: '', inSentence: '' };
+/** Job titles are saved as "SEO - Senior", and read better with a comma. */
+export const neat = (s: string) => s.replace(' - ', ', ');
+/** Puts words into the {gaps} of a text from the CMS. */
+export const fit = (s: string, words: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (all, k: string) => k in words ? String(words[k]) : all);
+/** A picture with its size, ready for next/image. Files in public/ are measured already; uploads carry their own size. */
+export const size = (i: Img) => { const [w, h] = (dims as Record<string, number[]>)[i.src] || [i.w || 1600, i.h || 900]; return { src: i.src || '/site/empty.svg', alt: i.alt ?? '', width: w || 1600, height: h || 900 } };
+export const wide = (i: Img) => size(i).width;
+const bare = (s: string) => s.replace(MARKS, '');
+export const pageMeta = (seo: Seo, path: string) => { const title = bare(seo.title), description = bare(seo.description); return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: seo.image?.src ? [seo.image.src] : [] } } };

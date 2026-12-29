@@ -4,19 +4,14 @@ import { Menu, X, Banknote } from "lucide-react";
 import { cn } from "@/legacy/ads/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-
-const links = [
-  { label: "Services", href: "#services" },
-  { label: "Case Studies", href: "#case-studies" },
-  { label: "Process", href: "#process" },
-  { label: "Results", href: "#results" },
-  { label: "FAQs", href: "#faq" },
-];
+import { usePaid, useShared } from "@/legacy/ads/text";
 
 export function SiteNav() {
+  const { links, button } = usePaid().header;
+  const { logo, revenueLabel, revenueStart, menuButton } = useShared().header;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [revenue, setRevenue] = useState(1000); // Start count from 1000
+  const [revenue, setRevenue] = useState(revenueStart); // Start count from here
   const [isFlashing, setIsFlashing] = useState(false);
   const [addedBadge, setAddedBadge] = useState<string | null>(null);
 
@@ -67,8 +62,8 @@ export function SiteNav() {
       <nav className="container flex h-16 items-center justify-between gap-3 md:h-20">
          <Link href="/paid-marketing">
                 <Image
-                  src="/images/bblogo.webp"
-                  alt="Bombay Blokes Logo"
+                  src={logo.src}
+                  alt={logo.alt}
                   width={210}
                   height={80}
                   className="object-cover transition-opacity duration-300"
@@ -76,9 +71,9 @@ export function SiteNav() {
               </Link>
 
         <div className="hidden items-center gap-8 lg:flex">
-          {links.map((l) => (
+          {links.map((l, i) => (
             <a
-              key={l.href}
+              key={i}
               href={l.href}
               className="text-black hover:text-foreground relative subtitle font-medium transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-bottom-right after:scale-x-0 after:bg-secondary after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100"
             >
@@ -98,7 +93,7 @@ export function SiteNav() {
           >
             <Banknote className="w-4 h-4 text-black shrink-0" strokeWidth={2.5} />
             <span className="text-black/80 font-bold hidden xs:inline text-[11px] uppercase tracking-wider">
-              Revenue:
+              {revenueLabel}
             </span>
             <span className="font-extrabold text-black tracking-tight font-mono text-xs sm:text-sm">
               ₹{revenue.toLocaleString("en-IN")}
@@ -113,14 +108,14 @@ export function SiteNav() {
           </div>
 
           <a
-            href="#audit"
+            href={button.href}
             className="bg-ink text-background hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:shadow-lift sm:inline-flex hover:-translate-y-0.5"
           >
-            Get Free Audit
+            {button.label}
           </a>
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={menuButton}
             onClick={() => setOpen((v) => !v)}
             className="grid size-10 shrink-0 place-items-center rounded-full border border-black lg:hidden"
           >
@@ -132,9 +127,9 @@ export function SiteNav() {
       {open && (
         <div className="bg-background border-b lg:hidden">
           <div className="container flex flex-col gap-1 py-4">
-            {links.map((l) => (
+            {links.map((l, i) => (
               <a
-                key={l.href}
+                key={i}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="hover:bg-muted rounded-lg px-3 py-3 text-sm font-medium"
@@ -143,11 +138,11 @@ export function SiteNav() {
               </a>
             ))}
             <a
-              href="#audit"
+              href={button.href}
               onClick={() => setOpen(false)}
               className="bg-ink text-background mt-2 rounded-full px-5 py-3 text-center text-sm font-semibold"
             >
-              Get Free Audit
+              {button.label}
             </a>
           </div>
         </div>

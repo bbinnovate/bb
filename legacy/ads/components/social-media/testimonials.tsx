@@ -3,40 +3,11 @@
 import { useEffect, useState } from "react";
 import { Reveal } from "@/legacy/ads/hooks/use-reveal";
 import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
-
-const quotes = [
-  {
-    text: "Working with Bombay Blokes has been seamless from day one. Their understanding of content and their ability to execute consistently has completely changed how our brand shows up on social.",
-    name: "Kaushik Shah",
-    role: "Founder, D2C beauty brand",
-  },
-
-  {
-    text: "They took over strategy, shoots and community management and gave us back our week. The feed finally has a personality and our DMs are full of real buyers.",
-    name: "Alex Kriplani",
-    role: "Marketing Head, home & living",
-  },
-
-  {
-    text: "From social media marketing to creative direction, they consistently deliver work we're proud to publish. Genuinely one of the best social media agencies in Mumbai.",
-    name: "Tilika Vispute",
-    role: "Co-founder, fashion label",
-  },
-
-  {
-    text: "The team understood our brand from the start and brought a clear strategy to our social presence. The content feels sharper, more consistent and much more aligned with the business.",
-    name: "Rohan Mehta",
-    role: "Founder, consumer brand",
-  },
-
-  {
-    text: "What stood out was how hands-on and consistent the team was. From creative ideas to execution and reporting, everything felt organised and purposeful.",
-    name: "Ananya Kapoor",
-    role: "Brand Manager, lifestyle brand",
-  },
-];
+import { useSocial } from "@/legacy/ads/text";
 
 export function Testimonials() {
+  const t = useSocial().testimonials;
+  const quotes = t.items;
   const [i, setI] = useState(0);
 
   const go = (d: number) =>
@@ -48,21 +19,22 @@ export function Testimonials() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [quotes.length]);
 
-  const q = quotes[i]!;
+  const q = quotes[i] ?? quotes[0];
+  if (!q) return null;
 
   return (
     <section className="border-y bg-card py-8 sm:py-8 lg:py-8">
       <div className="mx-auto max-w-5xl px-5 text-center lg:px-8">
         <Reveal>
-          <p className="text-eyebrow">Client words</p>
+          <p className="text-eyebrow">{t.eyebrow}</p>
           <Quote className="mx-auto mt-6 h-8 w-8 text-accent" />
           <h6
             key={i}
             className="animate-fade-in mt-6 font-display text-2xl leading-[1.25] font-medium sm:text-[2.1rem]"
           >
-            “{q.text}”
+            “{q.quote}”
           </h6>
           <div className="mt-8 flex items-center justify-center gap-1 text-accent">
             {Array.from({ length: 5 }).map((_, s) => (
@@ -74,7 +46,7 @@ export function Testimonials() {
 
           <div className="mt-10 flex items-center justify-center gap-3">
             <button
-              aria-label="Previous testimonial"
+              aria-label={t.previousButton}
               onClick={() => go(-1)}
               className="grid h-11 w-11 place-items-center rounded-full border transition-colors hover:bg-secondary"
             >
@@ -84,7 +56,7 @@ export function Testimonials() {
               {quotes.map((_, d) => (
                 <button
                   key={d}
-                  aria-label={`Go to testimonial ${d + 1}`}
+                  aria-label={t.dotButton.replace("{number}", String(d + 1))}
                   onClick={() => setI(d)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     d === i ? "w-6 bg-accent" : "w-1.5 bg-border"
@@ -93,7 +65,7 @@ export function Testimonials() {
               ))}
             </div>
             <button
-              aria-label="Next testimonial"
+              aria-label={t.nextButton}
               onClick={() => go(1)}
               className="grid h-11 w-11 place-items-center rounded-full border transition-colors hover:bg-secondary"
             >

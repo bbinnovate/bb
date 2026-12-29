@@ -1,345 +1,581 @@
 [
-  {
-    "slug": "website-development",
-    "metaTitle": "Website Development Company in Mumbai | Custom, Shopify, WordPress, and more.",
-    "metaDescription": "Transform your online presence with Bombay Blokes, Mumbai’s best website development company. We design fast, responsive, and conversion-focused designs that leave an impact. Book Your Free Consultation Now.",
-    "headline": "We don’t just code, we deliver",
-    "intro": "Your digital presence should work 24/7. We turn websites into growth engines that perform as hard as your business does.",
-    "statement": {
-      "title": "A site that works as hard as you do",
-      "text": "Shopify, WordPress or custom code, whichever suits the job. We test every site across devices and browsers, and look after it once it’s live."
-    },
-    "stops": [
-      {
-        "title": "Ideation",
-        "text": "We brainstorm concepts aligned with your brand vision and user needs, setting the foundation for growth.",
-        "tags": [
-          "Strategy",
-          "Concept",
-          "Vision"
-        ]
-      },
-      {
-        "title": "UI/UX",
-        "text": "Designing intuitive, user-friendly interfaces that ensure smooth navigation and engaging experiences.",
-        "tags": [
-          "UI",
-          "UX",
-          "User Journey"
-        ]
-      },
-      {
-        "title": "Prototyping",
-        "text": "Creating clickable mockups to visualize the flow and gather feedback before full development.",
-        "tags": [
-          "Wireframes",
-          "Mockups",
-          "Validation"
-        ]
-      },
-      {
-        "title": "Development",
-        "text": "Turning designs into responsive, functional, and high-performing websites built for scalability.",
-        "tags": [
-          "Code",
-          "Responsive",
-          "Performance"
-        ]
-      },
-      {
-        "title": "Testing",
-        "text": "Rigorous quality checks across devices and browsers to ensure speed, security, and flawless usability.",
-        "tags": [
-          "QA",
-          "Speed",
-          "Security"
-        ]
-      },
-      {
-        "title": "Maintenance",
-        "text": "Regular updates, performance monitoring, and security checks to keep your website running smoothly, fast, and error-free.",
-        "tags": [
-          "Maintenance",
-          "Updates",
-          "Security"
-        ]
-      }
-    ],
-    "images": [
-      "/site/webdev-jk-diamonds.webp",
-      "/site/webdev-mst.webp",
-      "/site/webdev-foundation.webp"
-    ]
+ {
+  "_id": "service__website-development",
+  "slug": "website-development",
+  "name": "Web development",
+  "inSentence": "web development",
+  "board": {
+   "name": "Web development",
+   "mr": "वेब डेव्हलपमेंट",
+   "hi": "वेब डेवलपमेंट",
+   "light": "day",
+   "props": [
+    "bench"
+   ]
   },
-  {
-    "slug": "design-branding",
-    "metaTitle": "Branding & Design Agency in Mumbai | Bombay Blokes",
-    "metaDescription": "Build a brand that stands out. Bombay Blokes offers creative design & branding services in Mumbai — from logo design to full brand identity strategy that drives recognition & trust.",
-    "headline": "From vision to value, we connect it all",
-    "intro": "From strategy to storytelling, identity to impact, we craft everything your brand needs to stand out and grow.",
-    "statement": {
-      "title": "Know who you are, then look like it",
-      "text": "We start with your mission, your values and the people you’re for. Then we build the voice, the look and the guidelines that keep every touchpoint consistent."
-    },
-    "stops": [
-      {
-        "title": "Define core identity",
-        "text": "Set your mission, values, and audience to shape your brand’s foundation.",
-        "tags": [
-          "Mission",
-          "Values",
-          "Audience"
-        ]
-      },
-      {
-        "title": "Craft unified messaging",
-        "text": "Build a clear, unique voice that stays consistent across all platforms.",
-        "tags": [
-          "Voice",
-          "Tone",
-          "Consistency"
-        ]
-      },
-      {
-        "title": "Ensure experience consistency",
-        "text": "Match every touchpoint with your brand promise to build trust and loyalty.",
-        "tags": [
-          "Touchpoints",
-          "Trust",
-          "Loyalty"
-        ]
-      },
-      {
-        "title": "Measure and evolve",
-        "text": "Track perception and adapt to stay relevant and competitive over time.",
-        "tags": [
-          "Perception",
-          "Relevance",
-          "Growth"
-        ]
-      }
-    ],
-    "images": [
-      "/site/branding-cs-barnd1.webp",
-      "/site/branding-cs-barnd2.webp",
-      "/site/branding-cs-barnd3.webp",
-      "/site/branding-cs-barnd4.webp"
-    ]
+  "headline": "We don’t just code, we deliver",
+  "intro": "Your digital presence should work 24/7. We turn websites into growth engines that perform as hard as your business does.",
+  "statement": {
+   "title": "A site that works as hard as you do",
+   "text": "Shopify, WordPress or custom code, whichever suits the job. We test every site across devices and browsers, and look after it once it’s live."
   },
-  {
-    "slug": "performance-marketing",
-    "metaTitle": "Best Performance Marketing Agency in Mumbai | Bombay Blokes",
-    "metaDescription": "A trusted digital agency for ROI-focused performance marketing. Our tailored strategies are designed to maximize your ROI by boosting clicks, generating leads, and driving sales through data-backed campaigns. Start growing your business today!",
-    "headline": "From clicks to customers, we build both",
-    "intro": "Anyone can get you clicks. We get you conversions, turning ad spend into real revenue, not vanity metrics.",
-    "statement": {
-      "title": "Every rupee tracked",
-      "text": "We plan the campaigns, make the creatives and buy the media. That took SCS Sports from no online sales to ₹40L+ a month in 8 months."
-    },
-    "stops": [
-      {
-        "title": "Targets precisely",
-        "text": "With data-driven insights, we reach the right audience at the right time with the right message.",
-        "tags": [
-          "Targeting",
-          "Audience",
-          "Personalization"
-        ]
-      },
-      {
-        "title": "Optimizes continuously",
-        "text": "Through A/B testing and real-time adjustments, campaigns get smarter and perform better every day.",
-        "tags": [
-          "A/B Testing",
-          "Optimization",
-          "Scaling"
-        ]
-      },
-      {
-        "title": "Delivers measurable growth",
-        "text": "Every rupee spent is tracked, ensuring transparent performance, measurable ROI, and sustainable results.",
-        "tags": [
-          "ROI",
-          "Analytics",
-          "Transparency"
-        ]
-      },
-      {
-        "title": "Strengthens brand recall",
-        "text": "By maintaining consistent visuals and messaging across channels, we create lasting impressions that drive loyalty.",
-        "tags": [
-          "Branding",
-          "Consistency",
-          "Engagement"
-        ]
-      }
-    ],
-    "images": [
-      "/site/pm-chaterbox.webp",
-      "/site/pm-dancingleaf.webp",
-      "/site/pm-jk-diamonds.webp",
-      "/site/pm-scs.webp"
+  "stops": [
+   {
+    "title": "Ideation",
+    "text": "We brainstorm concepts aligned with your brand vision and user needs, setting the foundation for growth.",
+    "tags": [
+     "Strategy",
+     "Concept",
+     "Vision"
     ]
-  },
-  {
-    "slug": "social-media-marketing",
-    "metaTitle": "Dominate Social Media with Strategies That Spark Engagement",
-    "metaDescription": "Elevate your brand with social media marketing that captivates and converts. Explore creative campaigns that get noticed!",
-    "headline": "We turn attention into obsession",
-    "intro": "We craft strategies that cut through the noise, build real community, and turn your audience into loyal customers.",
-    "statement": {
-      "title": "If you’re not on their feed, you’re not in their world",
-      "text": "We plan the content, make the reels and keep the community talking. Our reels for SCS Sports have reached about 2M views."
-    },
-    "stops": [
-      {
-        "title": "Strategy first",
-        "text": "We map content and campaigns, that align with your brand goals.",
-        "tags": [
-          "Strategy",
-          "Campaigns",
-          "Planning"
-        ]
-      },
-      {
-        "title": "Create & captivate",
-        "text": "Scroll-stopping posts, reels, and stories designed to spark engagement.",
-        "tags": [
-          "Content",
-          "Creatives",
-          "Engagement"
-        ]
-      },
-      {
-        "title": "Loyal community building",
-        "text": "We don’t just grow followers, we nurture a community that engages, advocates, and stays loyal to your brand.",
-        "tags": [
-          "Community",
-          "Loyalty",
-          "Advocacy"
-        ]
-      },
-      {
-        "title": "Track engagement",
-        "text": "From likes to clicks, we measure every interaction to refine strategies and boost results where it matters most.",
-        "tags": [
-          "Analytics",
-          "Engagement",
-          "Insights"
-        ]
-      }
-    ],
-    "images": [
-      "/site/sm-ric-rac.webp",
-      "/site/sm-scs.webp",
-      "/site/sm-super-sox.webp"
+   },
+   {
+    "title": "UI/UX",
+    "text": "Designing intuitive, user-friendly interfaces that ensure smooth navigation and engaging experiences.",
+    "tags": [
+     "UI",
+     "UX",
+     "User Journey"
     ]
-  },
-  {
-    "slug": "seo-services",
-    "metaTitle": "Best SEO Agency in Mumbai | Bombay Blokes",
-    "metaDescription": "Looking to elevate your website traffic organically? Bombay Blokes, a leading SEO agency in Mumbai, offers comprehensive SEO services to help your business rank higher and grow faster.",
-    "headline": "From crawlability to credibility, we cover it all",
-    "intro": "Search isn’t about being everywhere, it’s about being in the right place at the right time. We make sure every query leads customers straight to you.",
-    "statement": {
-      "title": "Get found by people already looking",
-      "text": "We fix how search engines read your site, write the pages people search for and earn the links that back them up. Most businesses start to see results in 3 to 6 months."
-    },
-    "stops": [
-      {
-        "title": "Improves visibility",
-        "text": "SEO helps search engine crawlers easily find and index your site so it appears higher in search results.",
-        "tags": [
-          "Crawlers",
-          "Indexing",
-          "Search Results"
-        ]
-      },
-      {
-        "title": "Targets the right audience",
-        "text": "SEO uses optimized keywords to help your site reach people actively searching for your services.",
-        "tags": [
-          "Keywords",
-          "User Intent",
-          "Relevance"
-        ]
-      },
-      {
-        "title": "Optimizes user experience",
-        "text": "SEO ensures your site is fast, mobile-friendly, and easy to navigate.",
-        "tags": [
-          "Speed",
-          "Mobile-Friendly",
-          "Site Structure"
-        ]
-      },
-      {
-        "title": "Builds authority & trust",
-        "text": "High-quality backlinks and content make your site more credible to search engines.",
-        "tags": [
-          "Backlinks",
-          "Content Quality",
-          "Authority"
-        ]
-      }
-    ],
-    "images": [
-      "/site/seo-cs-seo1.webp",
-      "/site/seo-cs-seo2.webp",
-      "/site/seo-cs-seo3.webp",
-      "/site/seo-cs-seo4.webp"
+   },
+   {
+    "title": "Prototyping",
+    "text": "Creating clickable mockups to visualize the flow and gather feedback before full development.",
+    "tags": [
+     "Wireframes",
+     "Mockups",
+     "Validation"
     ]
-  },
-  {
-    "slug": "geo-services",
-    "metaTitle": "Generative Engine Optimization (GEO) Services in Mumbai | Bombay Blokes",
-    "metaDescription": "Get your brand cited in AI answers. Bombay Blokes offers Generative Engine Optimization (GEO) in Mumbai: intent research, structured content, schema and AI visibility tracking.",
-    "headline": "Get your brand into AI answers",
-    "intro": "More people now ask an AI tool before they open a search page. We help it find you, understand you and cite you.",
-    "statement": {
-      "title": "People ask AI now. Be the answer",
-      "text": "Generative Engine Optimization, or GEO, makes your pages easy for AI tools to read, trust and quote. When someone asks for a recommendation, your name can come up."
-    },
-    "stops": [
-      {
-        "title": "Targeted research & intent mapping",
-        "text": "Find long-tail, conversational queries from AI and competitor insights.",
-        "tags": [
-          "Long-tail",
-          "Conversational Queries",
-          "AI Landscape"
-        ]
-      },
-      {
-        "title": "Content structuring for synthesis",
-        "text": "Use Schema and clear answers for better AI understanding.",
-        "tags": [
-          "Direct Answers",
-          "Schema Markup",
-          "Structured Data"
-        ]
-      },
-      {
-        "title": "Establish trust and authority",
-        "text": "Add expert quotes and data to boost credibility.",
-        "tags": [
-          "Original Statistics",
-          "Expert Quotes",
-          "Credibility"
-        ]
-      },
-      {
-        "title": "Technical access and agility",
-        "text": "Improve crawlability and track AI visibility score.",
-        "tags": [
-          "Generative Appearance Score",
-          "AI Crawlers",
-          "Crawlability"
-        ]
-      }
-    ],
-    "images": [
-      "/site/geo-cs-geo-2.webp"
+   },
+   {
+    "title": "Development",
+    "text": "Turning designs into responsive, functional, and high-performing websites built for scalability.",
+    "tags": [
+     "Code",
+     "Responsive",
+     "Performance"
     ]
+   },
+   {
+    "title": "Testing",
+    "text": "Rigorous quality checks across devices and browsers to ensure speed, security, and flawless usability.",
+    "tags": [
+     "QA",
+     "Speed",
+     "Security"
+    ]
+   },
+   {
+    "title": "Maintenance",
+    "text": "Regular updates, performance monitoring, and security checks to keep your website running smoothly, fast, and error-free.",
+    "tags": [
+     "Maintenance",
+     "Updates",
+     "Security"
+    ]
+   }
+  ],
+  "dark": false,
+  "images": [
+   {
+    "src": "/site/webdev-jk-diamonds.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/webdev-mst.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/webdev-foundation.webp",
+    "alt": ""
+   }
+  ],
+  "listImages": [
+   {
+    "src": "/site/webdev-supersoxnew.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/webdev-blancoranew.webp",
+    "alt": ""
+   }
+  ],
+  "ask": "Got a site to build?",
+  "estimate": "/website-development-services",
+  "seo": {
+   "title": "Website Development Company in Mumbai | Custom, Shopify, WordPress, and more.",
+   "description": "Transform your online presence with Bombay Blokes, Mumbai’s best website development company. We design fast, responsive, and conversion-focused designs that leave an impact. Book Your Free Consultation Now.",
+   "image": {
+    "src": "/site/webdev-jk-diamonds.webp",
+    "alt": ""
+   }
   }
+ },
+ {
+  "_id": "service__design-branding",
+  "slug": "design-branding",
+  "name": "Design & branding",
+  "inSentence": "design & branding",
+  "board": {
+   "name": "Design & branding",
+   "mr": "डिझाइन व ब्रँडिंग",
+   "hi": "डिज़ाइन व ब्रांडिंग",
+   "light": "dusk",
+   "props": [
+    "stall"
+   ]
+  },
+  "headline": "From vision to value, we connect it all",
+  "intro": "From strategy to storytelling, identity to impact, we craft everything your brand needs to stand out and grow.",
+  "statement": {
+   "title": "Know who you are, then look like it",
+   "text": "We start with your mission, your values and the people you’re for. Then we build the voice, the look and the guidelines that keep every touchpoint consistent."
+  },
+  "stops": [
+   {
+    "title": "Define core identity",
+    "text": "Set your mission, values, and audience to shape your brand’s foundation.",
+    "tags": [
+     "Mission",
+     "Values",
+     "Audience"
+    ]
+   },
+   {
+    "title": "Craft unified messaging",
+    "text": "Build a clear, unique voice that stays consistent across all platforms.",
+    "tags": [
+     "Voice",
+     "Tone",
+     "Consistency"
+    ]
+   },
+   {
+    "title": "Ensure experience consistency",
+    "text": "Match every touchpoint with your brand promise to build trust and loyalty.",
+    "tags": [
+     "Touchpoints",
+     "Trust",
+     "Loyalty"
+    ]
+   },
+   {
+    "title": "Measure and evolve",
+    "text": "Track perception and adapt to stay relevant and competitive over time.",
+    "tags": [
+     "Perception",
+     "Relevance",
+     "Growth"
+    ]
+   }
+  ],
+  "dark": false,
+  "images": [
+   {
+    "src": "/site/branding-cs-barnd1.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/branding-cs-barnd2.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/branding-cs-barnd3.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/branding-cs-barnd4.webp",
+    "alt": ""
+   }
+  ],
+  "listImages": [
+   {
+    "src": "/site/branding-padel-park2.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/branding-bombay-artisan-co2.webp",
+    "alt": ""
+   }
+  ],
+  "ask": "Got a brand to build?",
+  "estimate": "",
+  "seo": {
+   "title": "Branding & Design Agency in Mumbai | Bombay Blokes",
+   "description": "Build a brand that stands out. Bombay Blokes offers creative design & branding services in Mumbai, from logo design to full brand identity strategy that drives recognition & trust.",
+   "image": {
+    "src": "/site/branding-cs-barnd1.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "service__performance-marketing",
+  "slug": "performance-marketing",
+  "name": "Performance marketing",
+  "inSentence": "performance marketing",
+  "board": {
+   "name": "Performance marketing",
+   "mr": "परफॉर्मन्स मार्केटिंग",
+   "hi": "परफ़ॉर्मेंस मार्केटिंग",
+   "light": "night",
+   "props": [
+    "indicator"
+   ]
+  },
+  "headline": "From clicks to customers, we build both",
+  "intro": "Anyone can get you clicks. We get you conversions, turning ad spend into real revenue, not vanity metrics.",
+  "statement": {
+   "title": "Every rupee tracked",
+   "text": "We plan the campaigns, make the creatives and buy the media. That took SCS Sports from no online sales to ₹40L+ a month in 8 months."
+  },
+  "stops": [
+   {
+    "title": "Targets precisely",
+    "text": "With data-driven insights, we reach the right audience at the right time with the right message.",
+    "tags": [
+     "Targeting",
+     "Audience",
+     "Personalization"
+    ]
+   },
+   {
+    "title": "Optimizes continuously",
+    "text": "Through A/B testing and real-time adjustments, campaigns get smarter and perform better every day.",
+    "tags": [
+     "A/B Testing",
+     "Optimization",
+     "Scaling"
+    ]
+   },
+   {
+    "title": "Delivers measurable growth",
+    "text": "Every rupee spent is tracked, ensuring transparent performance, measurable ROI, and sustainable results.",
+    "tags": [
+     "ROI",
+     "Analytics",
+     "Transparency"
+    ]
+   },
+   {
+    "title": "Strengthens brand recall",
+    "text": "By maintaining consistent visuals and messaging across channels, we create lasting impressions that drive loyalty.",
+    "tags": [
+     "Branding",
+     "Consistency",
+     "Engagement"
+    ]
+   }
+  ],
+  "dark": true,
+  "images": [
+   {
+    "src": "/site/pm-chaterbox.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/pm-dancingleaf.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/pm-jk-diamonds.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/pm-scs.webp",
+    "alt": ""
+   }
+  ],
+  "listImages": [
+   {
+    "src": "/site/pm-dancingleaf1.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/pm-scs1.webp",
+    "alt": ""
+   }
+  ],
+  "ask": "Want ads that pay for themselves?",
+  "estimate": "/performance-marketing-services",
+  "seo": {
+   "title": "Best Performance Marketing Agency in Mumbai | Bombay Blokes",
+   "description": "A trusted digital agency for ROI-focused performance marketing. Our tailored strategies are designed to maximize your ROI by boosting clicks, generating leads, and driving sales through data-backed campaigns. Start growing your business today!",
+   "image": {
+    "src": "/site/pm-chaterbox.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "service__social-media-marketing",
+  "slug": "social-media-marketing",
+  "name": "Social media",
+  "inSentence": "social media",
+  "board": {
+   "name": "Social media",
+   "mr": "सोशल मीडिया",
+   "hi": "सोशल मीडिया",
+   "light": "dusk",
+   "props": [
+    "bench",
+    "dabba"
+   ]
+  },
+  "headline": "We turn attention into obsession",
+  "intro": "We craft strategies that cut through the noise, build real community, and turn your audience into loyal customers.",
+  "statement": {
+   "title": "If you’re not on their feed, you’re not in their world",
+   "text": "We plan the content, make the reels and keep the community talking. Our reels for SCS Sports have reached about 2M views."
+  },
+  "stops": [
+   {
+    "title": "Strategy first",
+    "text": "We map content and campaigns, that align with your brand goals.",
+    "tags": [
+     "Strategy",
+     "Campaigns",
+     "Planning"
+    ]
+   },
+   {
+    "title": "Create & captivate",
+    "text": "Scroll-stopping posts, reels, and stories designed to spark engagement.",
+    "tags": [
+     "Content",
+     "Creatives",
+     "Engagement"
+    ]
+   },
+   {
+    "title": "Loyal community building",
+    "text": "We don’t just grow followers, we nurture a community that engages, advocates, and stays loyal to your brand.",
+    "tags": [
+     "Community",
+     "Loyalty",
+     "Advocacy"
+    ]
+   },
+   {
+    "title": "Track engagement",
+    "text": "From likes to clicks, we measure every interaction to refine strategies and boost results where it matters most.",
+    "tags": [
+     "Analytics",
+     "Engagement",
+     "Insights"
+    ]
+   }
+  ],
+  "dark": true,
+  "images": [
+   {
+    "src": "/site/sm-ric-rac.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/sm-scs.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/sm-super-sox.webp",
+    "alt": ""
+   }
+  ],
+  "listImages": [
+   {
+    "src": "/site/sm-ricrac2.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/sm-damania.webp",
+    "alt": ""
+   }
+  ],
+  "ask": "Ready to be on their feed?",
+  "estimate": "/social-media-management",
+  "seo": {
+   "title": "Dominate Social Media with Strategies That Spark Engagement",
+   "description": "Elevate your brand with social media marketing that captivates and converts. Explore creative campaigns that get noticed!",
+   "image": {
+    "src": "/site/sm-ric-rac.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "service__seo-services",
+  "slug": "seo-services",
+  "name": "SEO",
+  "inSentence": "SEO",
+  "board": {
+   "name": "SEO",
+   "mr": "एसईओ",
+   "hi": "एसईओ",
+   "light": "day",
+   "props": [
+    "indicator",
+    "bench"
+   ]
+  },
+  "headline": "From crawlability to credibility, we cover it all",
+  "intro": "Search isn’t about being everywhere, it’s about being in the right place at the right time. We make sure every query leads customers straight to you.",
+  "statement": {
+   "title": "Get found by people already looking",
+   "text": "We fix how search engines read your site, write the pages people search for and earn the links that back them up. Most businesses start to see results in 3 to 6 months."
+  },
+  "stops": [
+   {
+    "title": "Improves visibility",
+    "text": "SEO helps search engine crawlers easily find and index your site so it appears higher in search results.",
+    "tags": [
+     "Crawlers",
+     "Indexing",
+     "Search Results"
+    ]
+   },
+   {
+    "title": "Targets the right audience",
+    "text": "SEO uses optimized keywords to help your site reach people actively searching for your services.",
+    "tags": [
+     "Keywords",
+     "User Intent",
+     "Relevance"
+    ]
+   },
+   {
+    "title": "Optimizes user experience",
+    "text": "SEO ensures your site is fast, mobile-friendly, and easy to navigate.",
+    "tags": [
+     "Speed",
+     "Mobile-Friendly",
+     "Site Structure"
+    ]
+   },
+   {
+    "title": "Builds authority & trust",
+    "text": "High-quality backlinks and content make your site more credible to search engines.",
+    "tags": [
+     "Backlinks",
+     "Content Quality",
+     "Authority"
+    ]
+   }
+  ],
+  "dark": false,
+  "images": [
+   {
+    "src": "/site/seo-cs-seo1.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/seo-cs-seo2.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/seo-cs-seo3.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/seo-cs-seo4.webp",
+    "alt": ""
+   }
+  ],
+  "listImages": [
+   {
+    "src": "/site/seo-cs-manbaaa.webp",
+    "alt": ""
+   },
+   {
+    "src": "/site/seo-cs-scs1.webp",
+    "alt": ""
+   }
+  ],
+  "ask": "Want to be found first?",
+  "estimate": "/seo",
+  "seo": {
+   "title": "Best SEO Agency in Mumbai | Bombay Blokes",
+   "description": "Looking to elevate your website traffic organically? Bombay Blokes, a leading SEO agency in Mumbai, offers comprehensive SEO services to help your business rank higher and grow faster.",
+   "image": {
+    "src": "/site/seo-cs-seo1.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "service__geo-services",
+  "slug": "geo-services",
+  "name": "GEO",
+  "inSentence": "GEO",
+  "board": {
+   "name": "GEO",
+   "mr": "जीईओ",
+   "hi": "जीईओ",
+   "light": "night",
+   "props": [
+    "bench"
+   ]
+  },
+  "headline": "Get your brand into AI answers",
+  "intro": "More people now ask an AI tool before they open a search page. We help it find you, understand you and cite you.",
+  "statement": {
+   "title": "People ask AI now. Be the answer",
+   "text": "Generative Engine Optimization, or GEO, makes your pages easy for AI tools to read, trust and quote. When someone asks for a recommendation, your name can come up."
+  },
+  "stops": [
+   {
+    "title": "Targeted research & intent mapping",
+    "text": "Find long-tail, conversational queries from AI and competitor insights.",
+    "tags": [
+     "Long-tail",
+     "Conversational Queries",
+     "AI Landscape"
+    ]
+   },
+   {
+    "title": "Content structuring for synthesis",
+    "text": "Use Schema and clear answers for better AI understanding.",
+    "tags": [
+     "Direct Answers",
+     "Schema Markup",
+     "Structured Data"
+    ]
+   },
+   {
+    "title": "Establish trust and authority",
+    "text": "Add expert quotes and data to boost credibility.",
+    "tags": [
+     "Original Statistics",
+     "Expert Quotes",
+     "Credibility"
+    ]
+   },
+   {
+    "title": "Technical access and agility",
+    "text": "Improve crawlability and track AI visibility score.",
+    "tags": [
+     "Generative Appearance Score",
+     "AI Crawlers",
+     "Crawlability"
+    ]
+   }
+  ],
+  "dark": true,
+  "images": [
+   {
+    "src": "/site/geo-cs-geo-2.webp",
+    "alt": ""
+   }
+  ],
+  "listImages": [],
+  "ask": "Want to be the answer?",
+  "estimate": "/seo",
+  "seo": {
+   "title": "Generative Engine Optimization (GEO) Services in Mumbai | Bombay Blokes",
+   "description": "Get your brand cited in AI answers. Bombay Blokes offers Generative Engine Optimization (GEO) in Mumbai: intent research, structured content, schema and AI visibility tracking.",
+   "image": {
+    "src": "/site/geo-cs-geo-2.webp",
+    "alt": ""
+   }
+  }
+ }
 ]

@@ -1,383 +1,397 @@
 {
- "privacy": {
-  "metaTitle": "Privacy Policy | Bombay Blokes Digital Solutions LLP",
-  "metaDescription": "Read the Privacy Policy of Bombay Blokes Digital Solutions LLP to understand how we collect, use, store, and protect your personal information in compliance with applicable data protection laws.",
-  "lead": "Your Privacy Matters.How We Protect Your Information.",
-  "sections": [
-   {
-    "title": "Introduction",
-    "blocks": [
-     "Welcome to Bombay Blokes Digital Solutions LLP (\"Bombay Blokes\", \"we\", \"us\", or \"our\"). We are a digital solutions agency offering services including Digital Marketing, Web Design & Development, SEO & Content, and Social Media Management to clients across India and internationally.",
-     "We are committed to protecting your privacy and handling your personal information with transparency and care. This Privacy Policy explains how we collect, use, store, disclose, and protect information about you when you:",
-     "Visit our website or digital platforms;",
-     "Engage us for any of our services;",
-     "Contact us through any communication channel; or",
-     "Otherwise interact with us in a professional or commercial capacity.",
-     "By using our services, you acknowledge that you have read and understood this Privacy Policy."
-    ]
-   },
-   {
-    "title": "Who We Are",
-    "blocks": [
-     "Legal Name: Bombay Blokes Digital Solutions LLP",
-     "Nature of Entity: Limited Liability Partnership registered in India",
-     "Services: Digital Marketing | Web Design & Development | SEO & Content | Social Media Management",
-     "Operating Jurisdictions: India and International",
-     "Contact: hello@bombayblokes.com"
-    ]
-   },
-   {
-    "title": "Information We Collect",
-    "blocks": [
-     "We collect and process the following categories of personal information:",
-     "Full name and contact details (email address, phone number);",
-     "Business name, designation, and professional details;",
-     "Project briefs, requirements, and creative inputs;",
-     "IP address, browser type, device information;",
-     "Pages visited, time spent, referral URLs;",
-     "Cookie data and tracking technologies;",
-     "Information received from third-party platforms such as LinkedIn, Google, Meta."
-    ]
-   },
-   {
-    "title": "How We Use Your Information",
-    "blocks": [
-     "To provide and manage our services;",
-     "To communicate regarding projects and support;",
-     "To draft proposals, agreements, and invoices;",
-     "To improve our internal processes and website performance;",
-     "To send marketing communications (with consent);",
-     "To comply with legal obligations including the Digital Personal Data Protection Act, 2023 (DPDPA)."
-    ]
-   },
-   {
-    "title": "Legal Basis for Processing",
-    "blocks": [
-     "Consent;",
-     "Contractual Necessity;",
-     "Legitimate Business Interests;",
-     "Legal Obligations under applicable laws;",
-     "Compliance with GDPR / UK GDPR where applicable."
-    ]
-   },
-   {
-    "title": "Sharing and Disclosure of Information",
-    "blocks": [
-     "We do not sell, rent, or trade your personal information.",
-     "We may share your data only in the following circumstances:",
-     "With trusted service providers (cloud hosting, analytics, communication tools);",
-     "When required by law or regulatory authorities;",
-     "In the event of business transfers such as mergers or acquisitions;",
-     "With your explicit consent."
-    ]
-   },
-   {
-    "title": "Cookies and Tracking Technologies",
-    "blocks": [
-     "Our website uses cookies and similar technologies to enhance your browsing experience.",
-     "Essential Cookies;",
-     "Analytics Cookies;",
-     "Preference Cookies;",
-     "Marketing Cookies;",
-     "You may control cookie settings through your browser at any time."
-    ]
-   },
-   {
-    "title": "Data Retention",
-    "blocks": [
-     "We retain personal data only as long as necessary for business and legal purposes.",
-     "Duration of professional engagement;",
-     "Legal and regulatory requirements;",
-     "Dispute resolution and enforcement of agreements;",
-     "Secure deletion or anonymisation after retention period."
-    ]
-   },
-   {
-    "title": "International Data Transfers",
-    "blocks": [
-     "As an agency serving international clients, your data may be transferred outside India.",
-     "Use of contractual safeguards;",
-     "Compliance with DPDPA and GDPR mechanisms;",
-     "Standard contractual clauses where required."
-    ]
-   },
-   {
-    "title": "Data Security",
-    "blocks": [
-     "Encryption of data in transit and at rest;",
-     "Restricted access to personal data;",
-     "Secure cloud infrastructure;",
-     "Regular security reviews and audits;",
-     "Notification in case of data breaches as required by law."
-    ]
-   },
-   {
-    "title": "Your Rights",
-    "blocks": [
-     "Depending on your jurisdiction, you may have the following rights:",
-     "Right to access your personal data;",
-     "Right to correction;",
-     "Right to erasure (subject to legal limits);",
-     "Right to grievance redressal;",
-     "Right to data portability (under GDPR);",
-     "Right to withdraw consent;",
-     "Right to lodge complaints with supervisory authorities."
-    ]
-   },
-   {
-    "title": "Third-Party Websites",
-    "blocks": [
-     "We are not responsible for the privacy practices of third-party platforms linked from our website. Please review their privacy policies before sharing information."
-    ]
-   },
-   {
-    "title": "Children’s Privacy",
-    "blocks": [
-     "Our services are intended for adults aged 18 and above. We do not knowingly collect personal data from minors."
-    ]
-   },
-   {
-    "title": "Contact & Grievance Redressal",
-    "blocks": [
-     "For any privacy-related queries, please contact:",
-     "Bombay Blokes Digital Solutions LLP",
-     "Grievance Officer / Data Protection Contact",
-     "Name: Bombay Blokes",
-     "Email: hello@bombayblokes.com",
-     "Phone: +91 98330 37816",
-     "Address: 21 B, Madhu Estate, 1st Floor, Pandurang Budhkar Marg, next to IKEA Worli City Store, Lower Parel, Mumbai, Maharashtra 400013",
-     "We aim to acknowledge requests within 48 hours and resolve within 30 days."
-    ]
-   },
-   {
-    "title": "Updates to This Privacy Policy",
-    "blocks": [
-     "We may update this Privacy Policy from time to time to reflect changes in legal or operational requirements. Your continued use of our services constitutes acceptance of the updated Policy"
-    ]
-   }
-  ]
- },
- "terms": {
-  "metaTitle": "Terms & Conditions | Bombay Blokes Digital Solutions LLP",
-  "metaDescription": "Read the Terms & Conditions of Bombay Blokes Digital Solutions LLP to understand the rules, responsibilities, and legal obligations governing the use of our services and website.",
-  "lead": "Terms & Conditions.Please Review the Rules and Guidelines.",
-  "sections": [
-   {
-    "title": "Introduction and Acceptance",
-    "blocks": [
-     "These Terms and Conditions (\"Terms\") constitute a legally binding agreement between Bombay Blokes Digital Solutions LLP (\"Bombay Blokes\", \"we\", \"us\", or \"our\") and any individual, business, or entity (\"Client\", \"you\", or \"your\").",
-     "By engaging our services, signing a proposal, making a payment, or accepting deliverables, you confirm that you agree to be bound by these Terms.",
-     "These Terms apply to all services including Digital Marketing, Web Design & Development, SEO & Content, and Social Media Management, delivered in India or internationally."
-    ]
-   },
-   {
-    "title": "About Bombay Blokes Digital Solutions LLP",
-    "blocks": [
-     "Legal Name: Bombay Blokes Digital Solutions LLP",
-     "Entity Type: Limited Liability Partnership registered under Indian law",
-     "Services: Digital Marketing | Web Design & Development | SEO & Content | Social Media Management",
-     "Jurisdiction: India (services offered internationally)",
-     "Registered Address: Mumbai, Maharashtra, India"
-    ]
-   },
-   {
-    "title": "Services",
-    "blocks": [
-     "Services, deliverables, timelines, and fees shall be defined in a separate Proposal, Statement of Work (SOW), or Service Agreement ('Project Agreement').",
-     "Any scope changes must be requested and approved in writing and may result in revised timelines or additional fees.",
-     "Use of third-party platforms (Google, Meta, LinkedIn etc.) is subject to their policies and availability, which are outside our control."
-    ]
-   },
-   {
-    "title": "Client Obligations",
-    "blocks": [
-     "Provide necessary materials, information, and approvals in a timely manner;",
-     "Designate an authorised point of contact;",
-     "Review deliverables within agreed timelines;",
-     "Ensure provided materials do not infringe third-party rights;",
-     "Maintain confidentiality of login credentials;",
-     "Pay invoices within agreed payment terms."
-    ]
-   },
-   {
-    "title": "Fees, Invoicing, and Payment",
-    "blocks": [
-     "Fees are defined in the applicable Project Agreement.",
-     "Invoices are payable within 7 days unless otherwise agreed.",
-     "Late payments may result in suspension of services and interest charges.",
-     "Fees are exclusive of applicable taxes including GST.",
-     "Fees for completed work are non-refundable unless stated otherwise."
-    ]
-   },
-   {
-    "title": "Intellectual Property",
-    "blocks": [
-     "Client-owned materials remain the property of the Client.",
-     "Upon full payment, final deliverables created specifically for the Client are assigned to the Client.",
-     "Bombay Blokes retains ownership of its proprietary tools, frameworks, templates, and methodologies.",
-     "We reserve the right to reference completed work in our portfolio unless otherwise agreed in writing."
-    ]
-   },
-   {
-    "title": "Confidentiality",
-    "blocks": [
-     "Both parties agree to keep confidential all proprietary and sensitive information shared during the engagement.",
-     "Confidentiality obligations survive termination for three (3) years."
-    ]
-   },
-   {
-    "title": "Term and Termination",
-    "blocks": [
-     "Either party may terminate with written notice as defined in the Project Agreement.",
-     "Upon termination, the Client must pay for services rendered up to the termination date.",
-     "Bombay Blokes may terminate immediately for material breach, non-payment, unlawful conduct, or legal non-compliance."
-    ]
-   },
-   {
-    "title": "Limitation of Liability",
-    "blocks": [
-     "We do not guarantee specific rankings, leads, revenues, or performance results.",
-     "Total liability shall not exceed fees paid in the three (3) months preceding the claim.",
-     "We are not liable for indirect, incidental, or consequential damages.",
-     "The Client agrees to indemnify Bombay Blokes against third-party claims arising from Client-provided materials or misuse of deliverables."
-    ]
-   },
-   {
-    "title": "Representations and Warranties",
-    "blocks": [
-     "Each party confirms it has authority to enter into these Terms.",
-     "The Client warrants that all materials provided are lawful and do not infringe third-party rights."
-    ]
-   },
-   {
-    "title": "Force Majeure",
-    "blocks": [
-     "Neither party shall be liable for delays caused by events beyond reasonable control, including natural disasters, pandemics, government actions, cyberattacks, or platform outages."
-    ]
-   },
-   {
-    "title": "Governing Law and Dispute Resolution",
-    "blocks": [
-     "These Terms are governed by the laws of India.",
-     "Courts of Mumbai, Maharashtra shall have exclusive jurisdiction.",
-     "Disputes shall first be resolved through negotiation, failing which arbitration shall be conducted in Mumbai under the Arbitration and Conciliation Act, 1996."
-    ]
-   },
-   {
-    "title": "General Provisions",
-    "blocks": [
-     "These Terms constitute the entire agreement between the parties;",
-     "We may amend these Terms with notice;",
-     "Invalid provisions shall not affect remaining clauses;",
-     "No waiver of rights unless expressly stated;",
-     "The Client may not assign rights without written consent;",
-     "Bombay Blokes operates as an independent contractor;",
-     "All notices must be delivered in writing."
-    ]
-   },
-   {
-    "title": "Contact Us",
-    "blocks": [
-     "For any questions regarding these Terms & Conditions, please contact:",
-     "Bombay Blokes Digital Solutions LLP",
-     "Email: hello@bombayblokes.com",
-     "Phone: +91 98330 37816",
-     "Registered Address: 21 B, Madhu Estate, 1st Floor, Pandurang Budhkar Marg, Lower Parel, Mumbai, Maharashtra 400013"
-    ]
-   }
-  ]
- },
- "engagement": {
-  "metaTitle": "Terms of Engagement | Bombay Blokes Digital Solutions LLP",
-  "metaDescription": "The Terms of Engagement that apply to every project with Bombay Blokes Digital Solutions LLP: scope, payment, ownership, confidentiality, termination and liability.",
-  "lead": "",
-  "sections": [
-   {
-    "title": "Scope of Work",
-    "blocks": [
-     "Your proposal or scope of work document is the single source of truth for what we are delivering, by when, and for how much. If it is not written there, it is not in scope.",
-     "That is not us being rigid. It protects both sides. When something new comes up mid-engagement, we will scope it, price it, and get your approval before it becomes billable. Nothing lands on your invoice as a surprise.",
-     "Unless your proposal states otherwise, every deliverable includes up to two rounds of revisions. A revision refines the agreed direction. A completely new direction is treated as a new brief and quoted separately."
-    ],
-    "list": []
-   },
-   {
-    "title": "Payment Terms",
-    "blocks": [],
-    "list": [
-     "Projects: 50% advance to begin, balance before final handover unless milestones are defined in the proposal.",
-     "Retainers: Invoiced at the start of each month and payable within 7 days.",
-     "Invoices overdue by 15 days may pause work. Beyond 30 days, the engagement may be suspended until dues are cleared.",
-     "All fees are exclusive of GST and applicable taxes.",
-     "Third-party costs such as ad spend, hosting, stock assets, plugins, software licenses and printing are billed separately at actual cost.",
-     "Advance payments are non-refundable once work has commenced."
-    ]
-   },
-   {
-    "title": "Ownership & Rights",
-    "blocks": [
-     "Once invoices for a deliverable are paid in full, the final approved work belongs entirely to you."
-    ],
-    "list": [
-     "Working files such as layered design files, raw footage or source code are not included unless specifically agreed.",
-     "Bombay Blokes retains ownership of its internal frameworks, reusable code libraries and proprietary processes.",
-     "Third-party assets remain subject to their respective licenses.",
-     "We may showcase completed work in our portfolio unless restricted by an NDA or written agreement."
-    ]
-   },
-   {
-    "title": "Working Together",
-    "blocks": [
-     "Great work requires collaboration from both sides."
-    ],
-    "list": [
-     "Provide one authorised point of contact.",
-     "Share feedback within 3 working days.",
-     "Provide brand assets, approvals and required access on time.",
-     "Approvals must be provided in writing (Email or WhatsApp).",
-     "You are responsible for the legality and accuracy of all materials supplied to us."
-    ]
-   },
-   {
-    "title": "Confidentiality",
-    "blocks": [
-     "Both parties agree to keep all non-public information confidential during and after the engagement. This includes pricing, strategies, customer information, performance data and unreleased work. Public information or disclosures required by law are excluded."
-    ],
-    "list": []
-   },
-   {
-    "title": "Termination",
-    "blocks": [
-     "Either party may terminate the engagement by providing 30 days written notice."
-    ],
-    "list": [
-     "The Client must pay for all completed and in-progress work up to the termination date.",
-     "Retainer engagements remain billable during the notice period.",
-     "Final files and handover documents are released after all outstanding payments are cleared.",
-     "Bombay Blokes may immediately terminate an engagement for unpaid invoices beyond 30 days or unlawful use of our work."
-    ]
-   },
-   {
-    "title": "Liability & Legal Framework",
-    "blocks": [
-     "We commit to delivering quality work, strategy and execution. However, we do not guarantee rankings, reach, leads, revenue or advertising performance because external platforms and market conditions remain outside our control.",
-     "Our total liability under any engagement is limited to the fees paid during the previous three months (or the project fee for one-time engagements).",
-     "Neither party is liable for delays caused by circumstances beyond reasonable control.",
-     "These Terms, together with your signed proposal, form the complete agreement. Where both documents differ, the signed proposal takes precedence.",
-     "These Terms are governed by the laws of India under the jurisdiction of the courts of Mumbai.",
-     "We may update these Terms from time to time. The version accepted during onboarding will continue to govern your engagement."
-    ],
-    "list": []
-   },
-   {
-    "title": "Questions?",
-    "blocks": [
-     "If you have any questions about these Terms of Engagement, please contact us before signing.",
-     "Email: hello@bombayblokes.com",
-     "We would rather explain a clause than have you agree to something you skimmed."
-    ],
-    "list": []
-   }
-  ]
- }
+ "privacy": [
+  {
+   "title": "Introduction",
+   "blocks": [
+    "Welcome to Bombay Blokes Digital Solutions LLP (\"Bombay Blokes\", \"we\", \"us\", or \"our\"). We are a digital solutions agency offering services including Digital Marketing, Web Design & Development, SEO & Content, and Social Media Management to clients across India and internationally.",
+    "We are committed to protecting your privacy and handling your personal information with transparency and care. This Privacy Policy explains how we collect, use, store, disclose, and protect information about you when you:",
+    "Visit our website or digital platforms;",
+    "Engage us for any of our services;",
+    "Contact us through any communication channel; or",
+    "Otherwise interact with us in a professional or commercial capacity.",
+    "By using our services, you acknowledge that you have read and understood this Privacy Policy."
+   ],
+   "list": []
+  },
+  {
+   "title": "Who We Are",
+   "blocks": [
+    "Legal Name: Bombay Blokes Digital Solutions LLP",
+    "Nature of Entity: Limited Liability Partnership registered in India",
+    "Services: Digital Marketing | Web Design & Development | SEO & Content | Social Media Management",
+    "Operating Jurisdictions: India and International",
+    "Contact: hello@bombayblokes.com"
+   ],
+   "list": []
+  },
+  {
+   "title": "Information We Collect",
+   "blocks": [
+    "We collect and process the following categories of personal information:",
+    "Full name and contact details (email address, phone number);",
+    "Business name, designation, and professional details;",
+    "Project briefs, requirements, and creative inputs;",
+    "IP address, browser type, device information;",
+    "Pages visited, time spent, referral URLs;",
+    "Cookie data and tracking technologies;",
+    "Information received from third-party platforms such as LinkedIn, Google, Meta."
+   ],
+   "list": []
+  },
+  {
+   "title": "How We Use Your Information",
+   "blocks": [
+    "To provide and manage our services;",
+    "To communicate regarding projects and support;",
+    "To draft proposals, agreements, and invoices;",
+    "To improve our internal processes and website performance;",
+    "To send marketing communications (with consent);",
+    "To comply with legal obligations including the Digital Personal Data Protection Act, 2023 (DPDPA)."
+   ],
+   "list": []
+  },
+  {
+   "title": "Legal Basis for Processing",
+   "blocks": [
+    "Consent;",
+    "Contractual Necessity;",
+    "Legitimate Business Interests;",
+    "Legal Obligations under applicable laws;",
+    "Compliance with GDPR / UK GDPR where applicable."
+   ],
+   "list": []
+  },
+  {
+   "title": "Sharing and Disclosure of Information",
+   "blocks": [
+    "We do not sell, rent, or trade your personal information.",
+    "We may share your data only in the following circumstances:",
+    "With trusted service providers (cloud hosting, analytics, communication tools);",
+    "When required by law or regulatory authorities;",
+    "In the event of business transfers such as mergers or acquisitions;",
+    "With your explicit consent."
+   ],
+   "list": []
+  },
+  {
+   "title": "Cookies and Tracking Technologies",
+   "blocks": [
+    "Our website uses cookies and similar technologies to enhance your browsing experience.",
+    "Essential Cookies;",
+    "Analytics Cookies;",
+    "Preference Cookies;",
+    "Marketing Cookies;",
+    "You may control cookie settings through your browser at any time."
+   ],
+   "list": []
+  },
+  {
+   "title": "Data Retention",
+   "blocks": [
+    "We retain personal data only as long as necessary for business and legal purposes.",
+    "Duration of professional engagement;",
+    "Legal and regulatory requirements;",
+    "Dispute resolution and enforcement of agreements;",
+    "Secure deletion or anonymisation after retention period."
+   ],
+   "list": []
+  },
+  {
+   "title": "International Data Transfers",
+   "blocks": [
+    "As an agency serving international clients, your data may be transferred outside India.",
+    "Use of contractual safeguards;",
+    "Compliance with DPDPA and GDPR mechanisms;",
+    "Standard contractual clauses where required."
+   ],
+   "list": []
+  },
+  {
+   "title": "Data Security",
+   "blocks": [
+    "Encryption of data in transit and at rest;",
+    "Restricted access to personal data;",
+    "Secure cloud infrastructure;",
+    "Regular security reviews and audits;",
+    "Notification in case of data breaches as required by law."
+   ],
+   "list": []
+  },
+  {
+   "title": "Your Rights",
+   "blocks": [
+    "Depending on your jurisdiction, you may have the following rights:",
+    "Right to access your personal data;",
+    "Right to correction;",
+    "Right to erasure (subject to legal limits);",
+    "Right to grievance redressal;",
+    "Right to data portability (under GDPR);",
+    "Right to withdraw consent;",
+    "Right to lodge complaints with supervisory authorities."
+   ],
+   "list": []
+  },
+  {
+   "title": "Third-Party Websites",
+   "blocks": [
+    "We are not responsible for the privacy practices of third-party platforms linked from our website. Please review their privacy policies before sharing information."
+   ],
+   "list": []
+  },
+  {
+   "title": "Children’s Privacy",
+   "blocks": [
+    "Our services are intended for adults aged 18 and above. We do not knowingly collect personal data from minors."
+   ],
+   "list": []
+  },
+  {
+   "title": "Contact & Grievance Redressal",
+   "blocks": [
+    "For any privacy-related queries, please contact:",
+    "Bombay Blokes Digital Solutions LLP",
+    "Grievance Officer / Data Protection Contact",
+    "Name: Bombay Blokes",
+    "Email: hello@bombayblokes.com",
+    "Phone: +91 98330 37816",
+    "Address: 21 B, Madhu Estate, 1st Floor, Pandurang Budhkar Marg, next to IKEA Worli City Store, Lower Parel, Mumbai, Maharashtra 400013",
+    "We aim to acknowledge requests within 48 hours and resolve within 30 days."
+   ],
+   "list": []
+  },
+  {
+   "title": "Updates to This Privacy Policy",
+   "blocks": [
+    "We may update this Privacy Policy from time to time to reflect changes in legal or operational requirements. Your continued use of our services constitutes acceptance of the updated Policy"
+   ],
+   "list": []
+  }
+ ],
+ "terms": [
+  {
+   "title": "Introduction and Acceptance",
+   "blocks": [
+    "These Terms and Conditions (\"Terms\") constitute a legally binding agreement between Bombay Blokes Digital Solutions LLP (\"Bombay Blokes\", \"we\", \"us\", or \"our\") and any individual, business, or entity (\"Client\", \"you\", or \"your\").",
+    "By engaging our services, signing a proposal, making a payment, or accepting deliverables, you confirm that you agree to be bound by these Terms.",
+    "These Terms apply to all services including Digital Marketing, Web Design & Development, SEO & Content, and Social Media Management, delivered in India or internationally."
+   ],
+   "list": []
+  },
+  {
+   "title": "About Bombay Blokes Digital Solutions LLP",
+   "blocks": [
+    "Legal Name: Bombay Blokes Digital Solutions LLP",
+    "Entity Type: Limited Liability Partnership registered under Indian law",
+    "Services: Digital Marketing | Web Design & Development | SEO & Content | Social Media Management",
+    "Jurisdiction: India (services offered internationally)",
+    "Registered Address: Mumbai, Maharashtra, India"
+   ],
+   "list": []
+  },
+  {
+   "title": "Services",
+   "blocks": [
+    "Services, deliverables, timelines, and fees shall be defined in a separate Proposal, Statement of Work (SOW), or Service Agreement ('Project Agreement').",
+    "Any scope changes must be requested and approved in writing and may result in revised timelines or additional fees.",
+    "Use of third-party platforms (Google, Meta, LinkedIn etc.) is subject to their policies and availability, which are outside our control."
+   ],
+   "list": []
+  },
+  {
+   "title": "Client Obligations",
+   "blocks": [
+    "Provide necessary materials, information, and approvals in a timely manner;",
+    "Designate an authorised point of contact;",
+    "Review deliverables within agreed timelines;",
+    "Ensure provided materials do not infringe third-party rights;",
+    "Maintain confidentiality of login credentials;",
+    "Pay invoices within agreed payment terms."
+   ],
+   "list": []
+  },
+  {
+   "title": "Fees, Invoicing, and Payment",
+   "blocks": [
+    "Fees are defined in the applicable Project Agreement.",
+    "Invoices are payable within 7 days unless otherwise agreed.",
+    "Late payments may result in suspension of services and interest charges.",
+    "Fees are exclusive of applicable taxes including GST.",
+    "Fees for completed work are non-refundable unless stated otherwise."
+   ],
+   "list": []
+  },
+  {
+   "title": "Intellectual Property",
+   "blocks": [
+    "Client-owned materials remain the property of the Client.",
+    "Upon full payment, final deliverables created specifically for the Client are assigned to the Client.",
+    "Bombay Blokes retains ownership of its proprietary tools, frameworks, templates, and methodologies.",
+    "We reserve the right to reference completed work in our portfolio unless otherwise agreed in writing."
+   ],
+   "list": []
+  },
+  {
+   "title": "Confidentiality",
+   "blocks": [
+    "Both parties agree to keep confidential all proprietary and sensitive information shared during the engagement.",
+    "Confidentiality obligations survive termination for three (3) years."
+   ],
+   "list": []
+  },
+  {
+   "title": "Term and Termination",
+   "blocks": [
+    "Either party may terminate with written notice as defined in the Project Agreement.",
+    "Upon termination, the Client must pay for services rendered up to the termination date.",
+    "Bombay Blokes may terminate immediately for material breach, non-payment, unlawful conduct, or legal non-compliance."
+   ],
+   "list": []
+  },
+  {
+   "title": "Limitation of Liability",
+   "blocks": [
+    "We do not guarantee specific rankings, leads, revenues, or performance results.",
+    "Total liability shall not exceed fees paid in the three (3) months preceding the claim.",
+    "We are not liable for indirect, incidental, or consequential damages.",
+    "The Client agrees to indemnify Bombay Blokes against third-party claims arising from Client-provided materials or misuse of deliverables."
+   ],
+   "list": []
+  },
+  {
+   "title": "Representations and Warranties",
+   "blocks": [
+    "Each party confirms it has authority to enter into these Terms.",
+    "The Client warrants that all materials provided are lawful and do not infringe third-party rights."
+   ],
+   "list": []
+  },
+  {
+   "title": "Force Majeure",
+   "blocks": [
+    "Neither party shall be liable for delays caused by events beyond reasonable control, including natural disasters, pandemics, government actions, cyberattacks, or platform outages."
+   ],
+   "list": []
+  },
+  {
+   "title": "Governing Law and Dispute Resolution",
+   "blocks": [
+    "These Terms are governed by the laws of India.",
+    "Courts of Mumbai, Maharashtra shall have exclusive jurisdiction.",
+    "Disputes shall first be resolved through negotiation, failing which arbitration shall be conducted in Mumbai under the Arbitration and Conciliation Act, 1996."
+   ],
+   "list": []
+  },
+  {
+   "title": "General Provisions",
+   "blocks": [
+    "These Terms constitute the entire agreement between the parties;",
+    "We may amend these Terms with notice;",
+    "Invalid provisions shall not affect remaining clauses;",
+    "No waiver of rights unless expressly stated;",
+    "The Client may not assign rights without written consent;",
+    "Bombay Blokes operates as an independent contractor;",
+    "All notices must be delivered in writing."
+   ],
+   "list": []
+  },
+  {
+   "title": "Contact Us",
+   "blocks": [
+    "For any questions regarding these Terms & Conditions, please contact:",
+    "Bombay Blokes Digital Solutions LLP",
+    "Email: hello@bombayblokes.com",
+    "Phone: +91 98330 37816",
+    "Registered Address: 21 B, Madhu Estate, 1st Floor, Pandurang Budhkar Marg, Lower Parel, Mumbai, Maharashtra 400013"
+   ],
+   "list": []
+  }
+ ],
+ "engagement": [
+  {
+   "title": "Scope of Work",
+   "blocks": [
+    "Your proposal or scope of work document is the single source of truth for what we are delivering, by when, and for how much. If it is not written there, it is not in scope.",
+    "That is not us being rigid. It protects both sides. When something new comes up mid-engagement, we will scope it, price it, and get your approval before it becomes billable. Nothing lands on your invoice as a surprise.",
+    "Unless your proposal states otherwise, every deliverable includes up to two rounds of revisions. A revision refines the agreed direction. A completely new direction is treated as a new brief and quoted separately."
+   ],
+   "list": []
+  },
+  {
+   "title": "Payment Terms",
+   "blocks": [],
+   "list": [
+    "Projects: 50% advance to begin, balance before final handover unless milestones are defined in the proposal.",
+    "Retainers: Invoiced at the start of each month and payable within 7 days.",
+    "Invoices overdue by 15 days may pause work. Beyond 30 days, the engagement may be suspended until dues are cleared.",
+    "All fees are exclusive of GST and applicable taxes.",
+    "Third-party costs such as ad spend, hosting, stock assets, plugins, software licenses and printing are billed separately at actual cost.",
+    "Advance payments are non-refundable once work has commenced."
+   ]
+  },
+  {
+   "title": "Ownership & Rights",
+   "blocks": [
+    "Once invoices for a deliverable are paid in full, the final approved work belongs entirely to you."
+   ],
+   "list": [
+    "Working files such as layered design files, raw footage or source code are not included unless specifically agreed.",
+    "Bombay Blokes retains ownership of its internal frameworks, reusable code libraries and proprietary processes.",
+    "Third-party assets remain subject to their respective licenses.",
+    "We may showcase completed work in our portfolio unless restricted by an NDA or written agreement."
+   ]
+  },
+  {
+   "title": "Working Together",
+   "blocks": [
+    "Great work requires collaboration from both sides."
+   ],
+   "list": [
+    "Provide one authorised point of contact.",
+    "Share feedback within 3 working days.",
+    "Provide brand assets, approvals and required access on time.",
+    "Approvals must be provided in writing (Email or WhatsApp).",
+    "You are responsible for the legality and accuracy of all materials supplied to us."
+   ]
+  },
+  {
+   "title": "Confidentiality",
+   "blocks": [
+    "Both parties agree to keep all non-public information confidential during and after the engagement. This includes pricing, strategies, customer information, performance data and unreleased work. Public information or disclosures required by law are excluded."
+   ],
+   "list": []
+  },
+  {
+   "title": "Termination",
+   "blocks": [
+    "Either party may terminate the engagement by providing 30 days written notice."
+   ],
+   "list": [
+    "The Client must pay for all completed and in-progress work up to the termination date.",
+    "Retainer engagements remain billable during the notice period.",
+    "Final files and handover documents are released after all outstanding payments are cleared.",
+    "Bombay Blokes may immediately terminate an engagement for unpaid invoices beyond 30 days or unlawful use of our work."
+   ]
+  },
+  {
+   "title": "Liability & Legal Framework",
+   "blocks": [
+    "We commit to delivering quality work, strategy and execution. However, we do not guarantee rankings, reach, leads, revenue or advertising performance because external platforms and market conditions remain outside our control.",
+    "Our total liability under any engagement is limited to the fees paid during the previous three months (or the project fee for one-time engagements).",
+    "Neither party is liable for delays caused by circumstances beyond reasonable control.",
+    "These Terms, together with your signed proposal, form the complete agreement. Where both documents differ, the signed proposal takes precedence.",
+    "These Terms are governed by the laws of India under the jurisdiction of the courts of Mumbai.",
+    "We may update these Terms from time to time. The version accepted during onboarding will continue to govern your engagement."
+   ],
+   "list": []
+  },
+  {
+   "title": "Questions?",
+   "blocks": [
+    "If you have any questions about these Terms of Engagement, please contact us before signing.",
+    "Email: hello@bombayblokes.com",
+    "We would rather explain a clause than have you agree to something you skimmed."
+   ],
+   "list": []
+  }
+ ]
 }

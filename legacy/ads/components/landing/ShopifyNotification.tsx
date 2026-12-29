@@ -2,73 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-
-type OrderNotification = {
-  id: number;
-  orderId: string;
-  brand: string;
-  itemsCount: number;
-  amount: number;
-  amountText: string;
-  time: string;
-};
-
-const orders: OrderNotification[] = [
-  {
-    id: 1,
-    orderId: "#1082",
-    brand: "HoH Fashion",
-    itemsCount: 2,
-    amount: 25000,
-    amountText: "₹25,000",
-    time: "Just now",
-  },
-  {
-    id: 2,
-    orderId: "#1083",
-    brand: "Urban Kicks",
-    itemsCount: 1,
-    amount: 35000,
-    amountText: "₹35,000",
-    time: "1m ago",
-  },
-  {
-    id: 3,
-    orderId: "#1084",
-    brand: "Silk & Stitch",
-    itemsCount: 3,
-    amount: 75000,
-    amountText: "₹75,000",
-    time: "2m ago",
-  },
-  {
-    id: 4,
-    orderId: "#1085",
-    brand: "Glow Essentials",
-    itemsCount: 1,
-    amount: 50000,
-    amountText: "₹50,000",
-    time: "Just now",
-  },
-  {
-    id: 5,
-    orderId: "#1086",
-    brand: "Aura Jewelers",
-    itemsCount: 2,
-    amount: 40000,
-    amountText: "₹40,000",
-    time: "3m ago",
-  },
-  {
-    id: 6,
-    orderId: "#1087",
-    brand: "Apex Performance",
-    itemsCount: 4,
-    amount: 60000,
-    amountText: "₹60,000",
-    time: "Just now",
-  },
-];
+import { usePaid } from "@/legacy/ads/text";
 
 function ShopifyLogoSVG() {
   return (
@@ -86,6 +20,8 @@ function ShopifyLogoSVG() {
 }
 
 export default function ShopifyNotification() {
+  const t = usePaid().orderPopup;
+  const orders = t.items;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -146,6 +82,7 @@ export default function ShopifyNotification() {
   // Helper to trigger popup + dispatch navbar event
   const triggerOrderPopup = (index: number) => {
     const order = orders[index];
+    if (!order) return;
     setIsVisible(true);
 
     // Dispatch event to navbar money counter so it jumps immediately!
@@ -155,7 +92,7 @@ export default function ShopifyNotification() {
           detail: {
             amount: order.amount,
             amountText: order.amountText,
-            orderId: order.orderId,
+            orderId: `#${1082 + index}`,
           },
         })
       );
@@ -171,9 +108,9 @@ export default function ShopifyNotification() {
     return () => clearTimeout(hideTimer);
   }, [isVisible, currentIndex]);
 
-  if (dismissed) return null;
-
   const current = orders[currentIndex];
+
+  if (dismissed || !current) return null;
 
   return (
     <>
@@ -190,7 +127,7 @@ export default function ShopifyNotification() {
               {/* Single line text on mobile */}
               <div className="flex-1 min-w-0 truncate pr-1">
                 <p className="text-[12px] text-white/90 leading-tight truncate">
-                  <span className="font-bold text-white">{current.brand}</span> order for <span className="font-bold text-emerald-400">{current.amountText}</span>
+                  <span className="font-bold text-white">{current.brand}</span> {t.textOnPhones} <span className="font-bold text-emerald-400">{current.amountText}</span>
                 </p>
               </div>
 
@@ -199,7 +136,7 @@ export default function ShopifyNotification() {
                 type="button"
                 onClick={() => setDismissed(true)}
                 className="text-white/50 hover:text-white p-0.5 rounded-full shrink-0"
-                aria-label="Close notification"
+                aria-label={t.closeButton}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -210,7 +147,7 @@ export default function ShopifyNotification() {
               type="button"
               onClick={() => triggerOrderPopup(currentIndex)}
               className="relative w-11 h-11 rounded-full bg-white border border-black/10 shadow-2xl p-2 flex items-center justify-center transition-transform active:scale-95 animate-pulse"
-              aria-label="Show Shopify notification"
+              aria-label={t.openButton}
             >
               <ShopifyLogoSVG />
               <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
@@ -239,7 +176,7 @@ export default function ShopifyNotification() {
               <div className="flex-1 min-w-0 pr-3">
                 <div className="flex items-center justify-between mb-0.5">
                   <span className="font-semibold text-white text-[15px] tracking-tight">
-                    Shopify
+                    {t.source}
                   </span>
                   <span className="text-[12px] text-white/60 font-normal">
                     {current.time}
@@ -247,7 +184,7 @@ export default function ShopifyNotification() {
                 </div>
 
                 <p className="text-[13.5px] text-white/90 leading-[1.35] font-normal tracking-tight">
-                  <span className="font-medium text-white">{current.brand}</span> has a new order for {current.itemsCount} {current.itemsCount === 1 ? "item" : "items"} totaling <span className="font-semibold text-white">{current.amountText}</span> from Online Store.
+                  <span className="font-medium text-white">{current.brand}</span> {t.textStart} {current.itemsCount} {current.itemsCount === 1 ? t.itemOne : t.itemMany} {t.textMiddle} <span className="font-semibold text-white">{current.amountText}</span> {t.textEnd}
                 </p>
               </div>
 
@@ -256,7 +193,7 @@ export default function ShopifyNotification() {
                 type="button"
                 onClick={() => setDismissed(true)}
                 className="text-white/40 hover:text-white p-1 rounded-full transition-colors shrink-0 -mt-1 -mr-1"
-                aria-label="Close notification"
+                aria-label={t.closeButton}
               >
                 <X className="w-3.5 h-3.5" />
               </button>

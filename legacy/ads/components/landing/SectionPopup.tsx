@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useShared } from "@/legacy/ads/text";
 
 export default function SectionPopup() {
+  const t = useShared().popup;
   const [isOpen, setIsOpen] = useState(false);
   const [hasShown, setHasShown] = useState(false);
   const popupRef = useRef<HTMLDivElement>(null);
@@ -98,7 +100,7 @@ export default function SectionPopup() {
         <button
           type="button"
           onClick={() => setIsOpen(false)}
-          aria-label="Close popup"
+          aria-label={t.closeButton}
           className="
             absolute
             right-4
@@ -122,16 +124,15 @@ export default function SectionPopup() {
         {/* Content */}
         <div className="pr-6">
              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Ready to grow?
+            {t.eyebrow}
           </span>
 
                       <h6 className=" black-text lg:mt-5 mt-3">
-    Let&apos;s build a strategy that works for your brand.
+    {t.title}
   </h6>
 
   <p className="black-text mt-3 subtitle">
-    Get a clear view of what&apos;s working, what&apos;s missing and
-            where your next growth opportunity is.
+    {t.text}
   </p>
          
 
@@ -144,7 +145,7 @@ export default function SectionPopup() {
                          className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-4 text-sm font-bold text-secondary-foreground transition-all hover:-translate-y-0.5 hover:shadow-amber disabled:opacity-70"
 
           >
-            Get Your Free Audit
+            {t.button}
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import Legal from '@/components/site/legal';
-import legal from '@/content/legal.json';
+import { content } from '@/lib/cms';
+import { pageMeta } from '@/lib/content';
 
-export const metadata = { title: legal.terms.metaTitle, description: legal.terms.metaDescription, alternates: { canonical: '/terms' } };
-export default function Terms() { return <Legal kind="terms" title="Terms and conditions" lead="Please review the rules and guidelines." /> }
+export const generateMetadata = async () => pageMeta((await content()).page.terms.seo, '/terms');
+export default function Page() { return <Legal kind="terms" /> }

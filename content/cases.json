@@ -1,891 +1,1263 @@
 [
-  {
-    "service": "website-development",
-    "slug": "supersox",
-    "client": "Supersox",
-    "title": "Putting The Best Foot Forward: Rapid E-Commerce Launch for Supersox",
-    "metaTitle": "Case Study - Fashion Brand | Supersox",
-    "metaDescription": "See how Bombay Blokes crafted a stylish, high-performing ecommerce website for Supersox — blending fashion-forward design with flawless UX for better conversions.",
-    "hero": "/site/webdev-supersoxnew.webp",
-    "challenge": [
-      "With a strong legacy in sock manufacturing, Supersox wanted a stylish, user-friendly e-commerce store for their wide range—from Disney and Marvel collections to premium office wear. We built a fast, scalable Shopify platform to bring their vibrant catalog online."
-    ],
-    "steps": [
-      {
-        "title": "Fast Shopify Launch",
-        "text": "Used a premium Shopify template for quick setup and faster market entry."
-      },
-      {
-        "title": "Custom Brand Experience",
-        "text": "Tailored the design to reflect Supersox’s vibrant identity and product range."
-      },
-      {
-        "title": "Scalable Functionality",
-        "text": "Leveraged Shopify’s backend for smooth payments and product management."
-      },
-      {
-        "title": "Mobile-First Design",
-        "text": "Optimized the store for a seamless and responsive mobile shopping experience."
-      }
-    ],
-    "result": [
-      "Our strategy was centered on speed-to-market and reliability. By choosing Shopify, we empowered Supersox to launch a full-featured e-commerce store quickly and cost-effectively."
-    ],
-    "gallery": [],
-    "line": "A Shopify store for socks, from Disney and Marvel to office wear"
+ {
+  "_id": "case__website-development__supersox",
+  "service": "website-development",
+  "slug": "supersox",
+  "client": "Supersox",
+  "line": "A Shopify store for socks, from Disney and Marvel to office wear",
+  "title": "Putting The Best Foot Forward: Rapid E-Commerce Launch for Supersox",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-supersoxnew.webp",
+   "alt": "Supersox web development work by Bombay Blokes"
   },
-  {
-    "service": "website-development",
-    "slug": "scssports",
-    "client": "SCS Sports",
-    "title": "Powering a Sports Retail Giant: Strategic Shopify Launch for SCS Sports",
-    "metaTitle": "Case Study - Sports Brand | SCS Sports",
-    "metaDescription": "Discover how Bombay Blokes crafted a high-performance website for SCS Sports — combining bold visuals, fast UX & modern design to elevate their digital game.",
-    "hero": "/site/webdev-scs2.webp",
-    "challenge": [
-      "With 37 years of legacy and 17 stores, Selection Centre Sports is a leader in India’s sports industry. We built a scalable Shopify e-commerce platform to bring their vast catalog of 40+ sports and 50+ global brands online—quickly, efficiently, and with a premium user experience."
-    ],
-    "steps": [
-      {
-        "title": "Rapid Launch with Shopify Templates",
-        "text": "Used a premium template to speed up development and launch quickly with brand focus."
-      },
-      {
-        "title": "Brand-Centric Customization",
-        "text": "Customized the template to match SCS Sports’ own style and product range."
-      },
-      {
-        "title": "Scalable E-commerce Functionality",
-        "text": "Used Shopify’s backend for secure payments and easy inventory control."
-      },
-      {
-        "title": "Mobile-Optimized Shopping",
-        "text": "Ensured a smooth, responsive shopping experience across all devices."
-      }
-    ],
-    "result": [
-      "Our strategy was to combine speed with scalability. Using a powerful Shopify template provided a cost-effective, rapid launch, creating a robust storefront that reflects their industry leadership and is primed for growth."
-    ],
-    "gallery": [],
-    "line": "A Shopify store for 40+ sports and 50+ brands"
-  },
-  {
-    "service": "website-development",
-    "slug": "mrblox",
-    "client": "Mr Blox",
-    "title": "Building a Playful Digital Identity for Mr Blox: A Toy Brand Focused on Boosting Kids’ Cognitive Skills",
-    "metaTitle": "Case Study for Mr Blox",
-    "metaDescription": "See how Bombay Blokes built a playful, parent-friendly Shopify store for Mr Blox, a toy brand for kids aged 3 and up, around its panda mascot.",
-    "hero": "/site/webdev-mrbloxnew.webp",
-    "challenge": [
-      "Mr Blox is a toy brand focused on improving cognitive skills in kids aged 3+ and above. Their identity centres around their friendly Panda mascot, which symbolises curiosity, learning, and fun. The brand needed a digital home that was instantly recognisable, parent-friendly, and true to the playful world of Mr Blox."
-    ],
-    "steps": [
-      {
-        "title": "Strategic Wireframing",
-        "text": "Mapped out a clean, parent-friendly structure that simplifies browsing, highlights toy benefits clearly, and keeps the Panda mascot visible throughout the journey for brand consistency."
-      },
-      {
-        "title": "Mascot-Led UI/UX",
-        "text": "Designed the entire experience around the Panda mascot — using it across key sections and UI elements to build instant recognition, strengthen brand recall, and maintain a playful identity."
-      },
-      {
-        "title": "Kid-Friendly, Parent-Focused Design",
-        "text": "Used soft shapes, bright visuals, and intuitive layouts to create a friendly digital space that parents can easily explore while shopping confidently for 3+ age toys."
-      },
-      {
-        "title": "Clean & Modern Shopify Build",
-        "text": "Developed the site on Shopify with a clutter-free layout, smooth navigation, and fast load times — ensuring both performance and a consistent, recognizable Panda-themed brand experience."
-      }
-    ],
-    "result": [
-      "We created a playful digital space for Mr Blox that captures its Panda mascot’s spirit of curiosity and fun, while making it easy for parents to discover toys that boost kids’ cognitive skills."
-    ],
-    "gallery": [],
-    "line": "A Shopify toy store led by the brand’s panda mascot"
-  },
-  {
-    "service": "website-development",
-    "slug": "mysuittailor",
-    "client": "My Suit Tailor",
-    "title": "Crafting A Digital Savile Row: The My Suit Tailor E-Commerce Experience",
-    "metaTitle": "Case Study – Fashion Brand | My Suit Tailor",
-    "metaDescription": "Discover how Bombay Blokes designed a sleek, responsive website for My Suit Tailor — blending premium aesthetics with performance to elevate their online brand presence.",
-    "hero": "/site/webdev-mstnew.webp",
-    "challenge": [
-      "My Suit Tailor brings bespoke craftsmanship to the modern man. We transformed the personal tailoring experience into a refined digital platform—an elegant e-commerce solution blending style with simplicity, empowering every man to be his own tailor."
-    ],
-    "steps": [
-      {
-        "title": "Elegant & Intuitive UI",
-        "text": "Crafted a sleek, user-friendly design that reflects luxury and ease of use."
-      },
-      {
-        "title": "Interactive Suit Builder",
-        "text": "Built a real-time suit builder for effortless customization and visualization."
-      },
-      {
-        "title": "Guided Measurement Process",
-        "text": "Added a step-by-step guide to help customers take accurate measurements."
-      },
-      {
-        "title": "Seamless E-commerce Platform",
-        "text": "Developed a secure platform for smooth custom orders and checkout."
-      }
-    ],
-    "result": [
-      "Our strategy was to make bespoke tailoring accessible. We transformed a complex process into an enjoyable and interactive digital journey, creating a platform that guides users like a personal style consultant."
-    ],
-    "gallery": [],
-    "line": "A live suit builder with guided measurements"
-  },
-  {
-    "service": "website-development",
-    "slug": "blancora",
-    "client": "Blancora",
-    "title": "Bringing Blancora’s world of light luxe living to life was all about balancing calm with charisma.",
-    "metaTitle": "Blancora Website Development Case Study | Bombay Blokes",
-    "metaDescription": "Discover how Bombay Blokes helped Blancora launch a high-performance website with custom design and conversion-focused development. See the full results and strategy.",
-    "hero": "/site/webdev-blancoranew.webp",
-    "challenge": [
-      "From earthy tones to fluid visuals, every pixel was designed to breathe the brand’s essence; effortless, elegant, and ever so chic. The website became more than just a storefront; it became a feeling that whispers ease meets edge. A visual story told in hues of simplicity, stitched together with soul! A digital home for calm luxury, where minimalism meets mood! We brought Blancora’s essence to life through a design language that feels light, earthy, and effortlessly elegant."
-    ],
-    "steps": [
-      {
-        "title": "Building UX",
-        "text": "Built a seamless UX that mirrors the brand’s flow and ease."
-      },
-      {
-        "title": "Colour Palette",
-        "text": "Crafted a neutral, tactile colour palette inspired by Blancora’s fabrics."
-      },
-      {
-        "title": "Aesthetics",
-        "text": "Designed intuitive storytelling visuals that evoke comfort and quiet confidence."
-      },
-      {
-        "title": "Easy-accessibility",
-        "text": "Balanced editorial finesse with everyday accessibility to make luxury feel lived-in."
-      }
-    ],
-    "result": [
-      "We transformed Blancora’s digital presence into a sensory experience. What began as a simple website evolved into a calm, earthy visual story a space where elegance feels effortless and every interaction reflects quiet luxury."
-    ],
-    "gallery": [],
-    "line": "A womenswear site in the colours of the brand’s own fabrics"
-  },
-  {
-    "service": "website-development",
-    "slug": "jkdiamondsinstitute",
-    "client": "J.K. Diamonds Institute",
-    "title": "Turning JK Diamonds’ Digital Touchpoints Into a Seamless Student Experience",
-    "metaTitle": "Case Study - Leading Diamond Institute - JK Diamonds",
-    "metaDescription": "Discover how Bombay Blokes redesigned JK Diamonds Institute’s website with a modern UX, responsive design & SEO-friendly structure to boost visibility & engagement.",
-    "hero": "/site/webdev-jk-diamonds2.webp",
-    "challenge": [
-      "At Bombay Blokes, we merged craftsmanship with modern design to elevate JK Diamonds Institute’s digital identity. Our collaboration aimed to showcase their prestige in the gem and jewelry field while creating a smooth and engaging online experience for students."
-    ],
-    "steps": [
-      {
-        "title": "Modern & Premium Design",
-        "text": "Crafted a sleek visual identity with refined colors and typography to reflect the institute’s prestige."
-      },
-      {
-        "title": "Responsive Layout",
-        "text": "Built a responsive layout ensuring a smooth experience across desktop, tablet, and mobile."
-      },
-      {
-        "title": "Streamlined Navigation",
-        "text": "Designed intuitive navigation for effortless access to key course and admission details."
-      },
-      {
-        "title": "Comprehensive Information",
-        "text": "Organized content to serve as a complete hub, helping students make informed choices easily."
-      }
-    ],
-    "result": [
-      "Our strategy ignored trends to focus on the end-user. We transformed the brand’s online presence from a simple brochure into a powerful enrollment tool, turning every interaction into a measurable result."
-    ],
-    "gallery": [],
-    "line": "One place for every course and admission detail"
-  },
-  {
-    "service": "website-development",
-    "slug": "thefelinefoundation",
-    "client": "The Feline Foundation",
-    "title": "Building a Digital Voice for Mumbai’s The Feline Foundation Website",
-    "metaTitle": "Case Study - NGO | The Feline Foundation",
-    "metaDescription": "See how Bombay Blokes built a heartwarming digital experience for The Feline Foundation — with a clean, responsive design that amplifies their mission for animal care.",
-    "hero": "/site/webdev-felinefoundation2.webp",
-    "challenge": [
-      "The Feline Foundation, a Mumbai-based NGO for stray cats, needed a warm and professional digital presence to raise awareness, attract donations, and engage volunteers. We built a user-friendly WordPress website that highlights their mission and encourages community support."
-    ],
-    "steps": [
-      {
-        "title": "Trust-Building UI/UX Design",
-        "text": "Created a warm, clear interface that builds trust and encourages community support."
-      },
-      {
-        "title": "Streamlined User Actions",
-        "text": "Added simple calls-to-action for easy donations, volunteering, and engagement."
-      },
-      {
-        "title": "Seamless WordPress CMS",
-        "text": "Built an easy CMS so the team can manage and update content quickly."
-      },
-      {
-        "title": "Smart Donation & Wishlist Integration",
-        "text": "Integrated secure donations and an Amazon Wishlist for flexible giving."
-      }
-    ],
-    "result": [
-      "Our strategy was to inspire action by combining emotive design with a simple user experience. We built a powerful tool for fundraising and community building to support the foundation’s vital work for animals in Mumbai."
-    ],
-    "gallery": [],
-    "line": "An NGO site with donations and an Amazon wishlist"
-  },
-  {
-    "service": "performance-marketing",
-    "slug": "scssports",
-    "client": "SCS Sports",
-    "title": "Game, Set, Match: 12x ROAS Success Story for SCS Sports",
-    "metaTitle": "Case Study - Performance Marketing for SCS Sports",
-    "metaDescription": "Discover how Bombay Blokes crafted precise digital campaigns for SCS Sports, driving traffic, conversions & engagement with ROI-focused strategies for the sports industry.",
-    "hero": "/site/pm-scsnew.webp",
-    "challenge": [
-      "SCS Sports, a legacy sports equipment distributor, was just stepping into e-commerce. They had no online sales and zero presence on performance channels, facing the challenge of translating 37 years of offline success into digital revenue."
-    ],
-    "steps": [
-      {
-        "title": "End-to-End Partnership",
-        "text": "We partnered with SCS Sports from day one, managing their full digital journey."
-      },
-      {
-        "title": "Performance Engine",
-        "text": "Built a complete marketing engine covering strategy, creatives, and media buying."
-      },
-      {
-        "title": "Data Optimization",
-        "text": "Used data insights on demand and behavior to refine campaigns for stronger results."
-      },
-      {
-        "title": "Strategic Scaling",
-        "text": "Sustained a strong 3x ROAS while scaling budgets to boost reach and performance."
-      }
-    ],
-    "result": [
-      "In just 8 months, online sales grew from ₹0 to ₹40L+ per month. ROAS jumped to an impressive 12x in the last quarter, demonstrating significant efficiency and profitability."
-    ],
-    "gallery": [
-      "/site/pm-scs1.webp",
-      "/site/pm-scs2.webp",
-      "/site/pm-scs3.webp",
-      "/site/pm-scs4.webp"
-    ],
-    "growth": [
-      {
-        "label": "Orders",
-        "value": 64
-      },
-      {
-        "label": "Sessions",
-        "value": 48
-      },
-      {
-        "label": "Revenue",
-        "value": 86
-      }
-    ],
-    "line": "₹0 to ₹40L+ a month in 8 months"
-  },
-  {
-    "service": "performance-marketing",
-    "slug": "chatterboxlabels",
-    "client": "Chatterbox Labels",
-    "title": "The Formula for Profitable Scaling: A Chatterbox Labels Case Study",
-    "metaTitle": "Case Study – Performance Marketing for Chatterbox Labels",
-    "metaDescription": "Bombay Blokes crafted high-impact performance campaigns for Chatterbox Labels — driving traffic, conversions & measurable growth with strategic digital execution.",
-    "hero": "/site/pm-chatterbox-150.webp",
-    "challenge": [
-      "The brand was stuck at ~₹12L in monthly sales, even in peak months. ROAS hovered around 2.5x but dropped sharply with any scaling efforts."
-    ],
-    "steps": [
-      {
-        "title": "Campaign Audit",
-        "text": "We audited existing campaigns to identify gaps and boost overall performance."
-      },
-      {
-        "title": "Channel Discovery",
-        "text": "Found Meta as an untapped channel with strong audience growth potential."
-      },
-      {
-        "title": "Funnel Optimization",
-        "text": "Identified drop-off points and refined user journeys to increase conversions."
-      },
-      {
-        "title": "Platform Creatives",
-        "text": "Created ad assets tailored to each platform for higher engagement and ROI."
-      }
-    ],
-    "result": [
-      "Sales scaled to ₹30L+ per month—sustainably. ROAS has consistently held above 3x, even at higher spends."
-    ],
-    "gallery": [
-      "/site/pm-chaterbox1.webp"
-    ],
-    "growth": [
-      {
-        "label": "Orders",
-        "value": 106
-      },
-      {
-        "label": "Sessions",
-        "value": 101
-      },
-      {
-        "label": "Revenue",
-        "value": 72
-      }
-    ],
-    "line": "₹12L to ₹30L+ a month"
-  },
-  {
-    "service": "performance-marketing",
-    "slug": "dancingleaf",
-    "client": "Dancing Leaf",
-    "title": "Dancing Leaf, a premium tea brand, struggled to scale past ₹5L in monthly sales.",
-    "metaTitle": "Case Study – Performance Marketing Dancing Leaf",
-    "metaDescription": "From strategy to scale — Bombay Blokes helped Dancing Leaf grow through data-led performance marketing, optimized campaigns & a blend of creativity and analytics.",
-    "hero": "/site/pm-dancingleaf-set.webp",
-    "challenge": [
-      "Despite offering a strong and diverse product range, their performance campaigns struggled with consistency and lacked the sustained momentum needed to drive steady growth."
-    ],
-    "steps": [
-      {
-        "title": "Strategic Partnership",
-        "text": "Bombay Blokes partnered with Dancing Leaf from day one of their digital journey to guide their growth."
-      },
-      {
-        "title": "Performance Engine Build",
-        "text": "We built their performance marketing engine from scratch, covering strategy, creative development, and media buying."
-      },
-      {
-        "title": "Data-Driven Strategy",
-        "text": "Our team focused on understanding demand patterns, seasonality, and customer behaviour to inform campaign optimizations."
-      },
-      {
-        "title": "ROAS-Focused Growth",
-        "text": "We kept the early ROAS healthy at a consistent 3x while strategically scaling their advertising budgets for growth."
-      }
-    ],
-    "result": [
-      "In under 6 months, Dancing Leaf has crossed ₹10L+ in monthly sales. ROAS has held steady at 3x+, even with increased budgets. The brand is now building recall as a go-to for functional, wellness-first teas."
-    ],
-    "gallery": [
-      "/site/pm-dancingleaf1.webp",
-      "/site/pm-dancingleaf2.webp",
-      "/site/pm-dancingleaf3.webp",
-      "/site/pm-dancingleaf4.webp"
-    ],
-    "growth": [
-      {
-        "label": "Orders",
-        "value": 23
-      },
-      {
-        "label": "Sessions",
-        "value": 27
-      },
-      {
-        "label": "Revenue",
-        "value": 39
-      }
-    ],
-    "line": "₹5L to ₹10L+ a month in under 6 months"
-  },
-  {
-    "service": "performance-marketing",
-    "slug": "jkdiamondsinstitute",
-    "client": "J.K. Diamonds Institute",
-    "title": "Quality Over Quantity: Reshaping the Lead Funnel for J.K. Diamonds",
-    "metaTitle": "Case Study - Digital Marketing for Educational Institutes | JK Diamonds Institute",
-    "metaDescription": "Bombay Blokes designed ROI-focused digital campaigns for JK Diamonds Institute — combining paid ads, targeted strategies & analytics to maximize student engagement and enrollment.",
-    "hero": "/site/pm-jk-diamondsnew.webp",
-    "challenge": [
-      "J.K. Diamonds was generating leads but struggling to scale efficiently. Lead volume was stagnant, and any increase in spend brought a surge in low-quality/junk leads—making scaling unviable."
-    ],
-    "steps": [
-      {
-        "title": "Funnel Rework",
-        "text": "We restructured the entire lead funnel to improve conversions and efficiency."
-      },
-      {
-        "title": "Search Campaigns",
-        "text": "Launched targeted Google campaigns to capture high-intent, relevant audiences."
-      },
-      {
-        "title": "Brand Building",
-        "text": "Enhanced credibility through consistent Meta and YouTube awareness campaigns."
-      },
-      {
-        "title": "Webinar Funnel",
-        "text": "Created a webinar-driven funnel to engage and convert quality prospects."
-      }
-    ],
-    "result": [
-      "Our new webinar funnel brought in more high-quality leads with no extra budget, and pushed the junk-lead ratio far below the category average."
-    ],
-    "gallery": [
-      "/site/pm-jk-diamonds1.webp",
-      "/site/pm-jk-diamonds2.webp",
-      "/site/pm-jk-diamonds3.webp",
-      "/site/pm-jk-diamonds4.webp"
-    ],
-    "line": "Junk leads cut from 30% to 15%"
-  },
-  {
-    "service": "social-media-marketing",
-    "slug": "supersox",
-    "client": "Supersox",
-    "title": "Putting the Fun First: Creative Strategy for Supersox",
-    "metaTitle": "Case Study – Fashion Brand Social Media Marketing",
-    "metaDescription": "Bombay Blokes managed Supersox’s social media marketing with creative campaigns & targeted strategies, helping the brand grow followers, engagement & digital reach.",
-    "hero": "/site/sm-ss.webp",
-    "challenge": [
-      "Supersox had already built a solid footprint in offline retail, but their online presence was still dusty. They needed a social media strategy that not only brought in traffic but consistently turned scrollers into shoppers."
-    ],
-    "steps": [
-      {
-        "title": "Brand Deep Dive",
-        "text": "Explored the brand’s fun, comfort-first DNA to bring its bold vibe online."
-      },
-      {
-        "title": "Creative Ads",
-        "text": "Designed eye-catching, conversion-focused ads that instantly grab attention."
-      },
-      {
-        "title": "Social Content",
-        "text": "Rolled out catchy Reels, bold visuals, and crisp copy made for social media."
-      },
-      {
-        "title": "Smart Optimization",
-        "text": "Used A/B testing and daily data insights to scale high-performing campaigns."
-      }
-    ],
-    "result": [
-      "By aligning fun, high-performing creative with the brand’s DNA, we drove skyrocketing ROAS and boosted sales, successfully transforming Supersox from a retail presence to an e-commerce success."
-    ],
-    "gallery": [
-      "/site/sm-ss1.webp",
-      "/site/sm-ss2.webp",
-      "/site/sm-ss3.webp",
-      "/site/sm-ss4.webp"
-    ],
-    "line": "Reels, ads and A/B testing for a sock brand"
-  },
-  {
-    "service": "social-media-marketing",
-    "slug": "scssports",
-    "client": "SCS Sports",
-    "title": "Putting the Fun First: Creative Strategy for SCS",
-    "metaTitle": "Case Study – Social Media Marketing for SCS Sports",
-    "metaDescription": "Discover how Bombay Blokes crafted data-driven social campaigns for SCS Sports, driving audience engagement, brand awareness & measurable online growth.",
-    "hero": "/site/sm-scs.webp",
-    "challenge": [
-      "SCS Sports needed a consistent and regular posting strategy, not just showcasing equipment, but also sharing the latest sports news and information to engage their audience."
-    ],
-    "steps": [
-      {
-        "title": "Balanced Content Strategy",
-        "text": "Planned content mixing trends with product education and reviews."
-      },
-      {
-        "title": "Trend-Driven Engagement",
-        "text": "Posted trend-based reels at key moments to boost reach and engagement."
-      },
-      {
-        "title": "Consistent Visual Storytelling",
-        "text": "Kept a unified visual style to strengthen brand recognition."
-      },
-      {
-        "title": "Community-Focused Content",
-        "text": "Shared sports news and stories to build a loyal community."
-      }
-    ],
-    "result": [
-      "By balancing trending content with brand consistency, we achieved viral reach with reels hitting ~2M views and built an engaged community that continues to grow."
-    ],
-    "gallery": [
-      "/site/sm-scs1.webp",
-      "/site/sm-scs2.webp",
-      "/site/sm-scs3.webp",
-      "/site/sm-scs4.webp"
-    ],
-    "line": "Reels that hit about 2M views"
-  },
-  {
-    "service": "social-media-marketing",
-    "slug": "damania",
-    "client": "Parvez Damania",
-    "title": "Parvez’s aviation legacy, now online. A compelling digital brand.",
-    "metaTitle": "Parvez Aviation Digital Branding Case Study | Bombay Blokes",
-    "metaDescription": "Discover how Bombay Blokes transformed Parvez’s iconic aviation legacy into a compelling online brand with strategic content, reels, and community engagement.",
-    "hero": "/site/sm-damania.webp",
-    "challenge": [
-      "Parvez has lived one of India’s most iconic aviation journeys, but his digital presence didn’t reflect it yet. Our goal was simple: turn his legacy, experience, and stories into a compelling online brand."
-    ],
-    "steps": [
-      {
-        "title": "Brand Deep Dive",
-        "text": "Defined his voice around aviation expertise, nostalgia, and real storytelling — warm, witty, and authentic."
-      },
-      {
-        "title": "Content Strategy",
-        "text": "Built content pillars around aviation insights, industry stories, Damania Airways nostalgia, and art & culture."
-      },
-      {
-        "title": "High-Impact Reels",
-        "text": "Created reels that consistently crossed 100k+ views, using emotional storytelling and insider perspective."
-      },
-      {
-        "title": "Community Building",
-        "text": "Engaged with ex-aviators, young pilots, and aviation enthusiasts to spark conversations and build trust."
-      }
-    ],
-    "result": [
-      "We didn’t create a story, we amplified one. Parvez’s aviation legacy finally found its digital runway… and this journey has only just begun."
-    ],
-    "gallery": [
-      "/site/sm-damania1.webp",
-      "/site/sm-damania2.webp",
-      "/site/sm-damania3.webp",
-      "/site/sm-damania4.webp"
-    ],
-    "line": "Reels that kept crossing 100K views"
-  },
-  {
-    "service": "social-media-marketing",
-    "slug": "manbafinance",
-    "client": "Manba Finance",
-    "title": "A strategic push that made Manba unmissable online and across every festive moment.",
-    "metaTitle": "Manba Finance Social Media Marketing Case Study | Bombay Blokes",
-    "metaDescription": "Learn how Bombay Blokes drove engagement and lead growth for Manba Finance via strategic social media campaigns, content planning and targeted ads. View the success story.",
-    "hero": "/site/sm-manba.webp",
-    "challenge": [
-      "With low visibility in a crowded financial market, Manba needed a stronger digital voice. Through sharp financial content, festive campaigns, and a theatre-screened brand film, we quickly amplified awareness and engagement. The result — higher reach, a growing community, and a clear rise in loan inquiries backed by 1M+ campaign views."
-    ],
-    "steps": [
-      {
-        "title": "Awareness Up",
-        "text": "Consistent, clear financial content boosted reach and profile visits."
-      },
-      {
-        "title": "DVC Impact",
-        "text": "Our new brand film didn’t just launch online — it played in theatres across the city, cutting through festive noise and boosting brand recall."
-      },
-      {
-        "title": "Festive Presence",
-        "text": "Strong Diwali & Navratri communication kept Manba visible across channels, growing the community to 10K+ Instagram followers."
-      },
-      {
-        "title": "Real Results",
-        "text": "Higher visibility + festive demand led to a strong rise in loan disbursals, supported by 1M+ YouTube views on our campaigns."
-      }
-    ],
-    "result": [
-      "For Manba, we turned a quiet social presence into a clear and engaging brand voice. By delivering consistent, meaningful financial content, we boosted visibility, built trust, and helped the brand achieve measurable growth across platforms."
-    ],
-    "gallery": [
-      "/site/sm-manba1.webp",
-      "/site/sm-manba2.webp",
-      "/site/sm-manba3.webp",
-      "/site/sm-manba4.webp"
-    ],
-    "line": "10K+ followers and 1M+ campaign views"
-  },
-  {
-    "service": "social-media-marketing",
-    "slug": "ricrackids",
-    "client": "RicRac Kids",
-    "title": "A brand-new name in the market with zero online presence.",
-    "metaTitle": "Case Study – RicRac Kids Social Media Marketing | Creative Campaigns by Bombay Blokes",
-    "metaDescription": "Discover how Bombay Blokes crafted data-driven social media strategies for RicRac Kids, driving audience engagement, brand visibility & measurable growth across platforms.",
-    "hero": "/site/sm-ricrac2.webp",
-    "challenge": [
-      "The primary challenge was launching RicRac Kids, a brand-new name, into a market where it had zero online presence. This complete lack of a digital footprint meant the brand had no existing awareness, information, or credibility, making it essential to build trust with its target audience from the ground up."
-    ],
-    "steps": [
-      {
-        "title": "Brand Positioning",
-        "text": "Launched RicRac Kids to fill the gap for quality kids’ innerwear in India."
-      },
-      {
-        "title": "Founder-Led Trust",
-        "text": "Shared the founder’s story to build authenticity and connect with parents."
-      },
-      {
-        "title": "Influencer Outreach",
-        "text": "Partnered with parenting influencers to boost visibility and credibility fast."
-      },
-      {
-        "title": "Educational Content",
-        "text": "A Founder Series was launched to address everyday problems kids face with uncomfortable innerwear"
-      }
-    ],
-    "result": [
-      "We successfully transformed RicRac from an unknown newcomer into a recognized, trusted brand. This established presence allowed their marketing to evolve from building initial awareness to providing in-depth product guidance for parents."
-    ],
-    "gallery": [
-      "/site/sm-ricrac1.webp",
-      "/site/sm-ricrac3.webp",
-      "/site/sm-ricrac4.webp",
-      "/site/sm-ricrac5.webp"
-    ],
-    "line": "A new kidswear brand, launched from zero"
-  },
-  {
-    "service": "seo-services",
-    "slug": "scssports",
-    "client": "SCS Sports",
-    "title": "From Clicks to Cash: Driving Massive SEO Revenue for SCS Sports",
-    "metaTitle": "Case Study – SCS Sports SEO | Organic Growth",
-    "metaDescription": "Bombay Blokes boosted SCS Sports’ online presence with SEO strategies that improved rankings, increased organic traffic & generated measurable business results.",
-    "hero": "/site/seo-cs-scs1.webp",
-    "challenge": [
-      "Despite being a retail giant, SCS Sports’ online presence wasn’t reaching its full potential. Their website structure was too shallow to capture the wide array of specific customer searches—from professional equipment to sports-specific tips—causing them to miss out on significant organic traffic and revenue."
-    ],
-    "steps": [
-      {
-        "title": "Expanded Category & Collection Pages",
-        "text": "Added SEO-optimized pages for all major sports categories to boost visibility and rankings."
-      },
-      {
-        "title": "Authoritative \"How-To\" Content",
-        "text": "Created useful tips and guides to position SCS Sports as a trusted sports resource."
-      },
-      {
-        "title": "Unique Collection Page Content",
-        "text": "Added unique content to each collection page to improve relevance and avoid duplication."
-      },
-      {
-        "title": "Video Content Integration",
-        "text": "Embedded demos and tutorials to increase engagement and enhance user experience."
-      }
-    ],
-    "result": [
-      "With pages for every major sport, how-to guides and video on the site, SCS Sports saw a substantial increase in organic traffic, improved search visibility and higher user engagement."
-    ],
-    "gallery": [],
-    "line": "Search pages for every major sport"
-  },
-  {
-    "service": "seo-services",
-    "slug": "manbafinance",
-    "client": "Manba Finance",
-    "title": "Capturing the Market: How Manba Finance Secured High-Volume Keywords",
-    "metaTitle": "Case Study – SEO for Manba Finance",
-    "metaDescription": "Discover how Bombay Blokes enhanced Manba Finance’s search engine performance through keyword optimization, content strategy & link building for measurable ROI.",
-    "hero": "/site/seo-cs-manbaaa.webp",
-    "challenge": [
-      "Manba Finance’s website had a limited content structure, causing them to miss out on valuable organic traffic. They weren’t ranking for high-volume keywords and failed to capture a wider range of user search queries beyond generic loan pages."
-    ],
-    "steps": [
-      {
-        "title": "Keyword Analysis",
-        "text": "Identified high-value keywords and content gaps to boost organic traffic."
-      },
-      {
-        "title": "Service Pages",
-        "text": "Created detailed loan pages targeting high-intent, search-driven users."
-      },
-      {
-        "title": "Blog Strategy",
-        "text": "Launched topical blogs to attract users early in their search journey."
-      },
-      {
-        "title": "Lead Optimization",
-        "text": "Optimized content with CTAs and forms to turn traffic into leads."
-      }
-    ],
-    "result": [
-      "By strengthening the site’s content depth, we achieved rankings for high-volume keywords, attracted a wider audience from new search queries, and increased overall user engagement."
-    ],
-    "gallery": [],
-    "line": "Rankings for high-volume loan keywords"
-  },
-  {
-    "service": "seo-services",
-    "slug": "presolv360",
-    "client": "Presolv360",
-    "title": "Solving the React SEO Puzzle: The Presolv360 Case Study",
-    "metaTitle": "Case Study – PreSolv360 SEO | Organic Growth",
-    "metaDescription": "Bombay Blokes implemented advanced SEO strategies for PreSolv360 — improving search rankings, boosting organic traffic & generating high-quality B2B leads.",
-    "hero": "/site/seo-presolv.webp",
-    "challenge": [
-      "Presolv360's website, built on React, faced significant technical SEO challenges. This architecture led to poor search engine visibility, limited organic traffic, and critical indexing issues that prevented key pages from appearing in search results."
-    ],
-    "steps": [
-      {
-        "title": "React Rendering Optimization",
-        "text": "Enabled server-side rendering to make all site content easily crawlable by search engines."
-      },
-      {
-        "title": "Dynamic Meta Tags",
-        "text": "Used React Helmet to add unique titles and meta tags for better SEO and sharing."
-      },
-      {
-        "title": "Indexing Fixes",
-        "text": "Fixed crawl issues with a sitemap, robots.txt, and structured data setup."
-      },
-      {
-        "title": "Speed Optimization",
-        "text": "Improved Core Web Vitals with code splitting, image compression, and caching."
-      }
-    ],
-    "result": [
-      "Our technical SEO improvements resolved all crawlability and indexing issues, leading to a substantial increase in organic traffic, improved search visibility, and higher user engagement."
-    ],
-    "gallery": [],
-    "line": "A React site search engines can finally read"
-  },
-  {
-    "service": "design-branding",
-    "slug": "bombayartisanco",
-    "client": "Bombay Artisan Co",
-    "title": "BOMBAY ARTISAN CO, Ethical Luxury Reimagined elevating their digital presence",
-    "metaTitle": "Bombay Artisan Co Branding | Case Study | Bombay Blokes",
-    "metaDescription": "Explore how Bombay Blokes crafted a unique brand identity for Bombay Artisan Co — combining heritage and authenticity to create a memorable, market-ready brand presence.",
-    "hero": "/site/branding-bombay-artisan-co2.webp",
-    "challenge": [
-      "Bombay Artisan Co aimed to elevate their presence in the ethical luxury space while honouring their 1913 Gold Filled legacy."
-    ],
-    "steps": [
-      {
-        "title": "Sharpening Their Brand Foundation",
-        "text": "We defined a refined identity that blends heritage craftsmanship with modern ethical principles."
-      },
-      {
-        "title": "Crafting an Ethical-Luxury Narrative",
-        "text": "We shaped messaging that spotlights conscious design while preserving a premium luxury tone."
-      },
-      {
-        "title": "Showcasing “Mastery Redefined”",
-        "text": "We highlighted how the brand merges traditional craftsmanship with contemporary minimalist aesthetics."
-      },
-      {
-        "title": "Elevating Product Storytelling",
-        "text": "We showcased their vegan leather accessories with clean, detail-rich, premium communication."
-      }
-    ],
-    "result": [
-      "With elevated storytelling and a clear ethical-luxury voice, Bombay Artisan Co now stands as a modern benchmark of craftsmanship—uniting legacy, sustainability, and timeless sophistication across every product category."
-    ],
-    "gallery": [],
-    "line": "A modern identity for a 1913 legacy"
-  },
-  {
-    "service": "design-branding",
-    "slug": "makingindiaplay",
-    "client": "Making India Play",
-    "title": "DNM Sports Curating an identity and adding colour to the initiative",
-    "metaTitle": "MakingIndiaPlay360 Branding | Case Study | Bombay Blokes",
-    "metaDescription": "Discover how Bombay Blokes shaped MakingIndiaPlay360’s branding journey — from concept to complete brand identity — giving a fresh, dynamic face to India’s sporting aspirations",
-    "hero": "/site/branding-making-india-play2.webp",
-    "challenge": [
-      "DNM Sports wanted to build a unified and impactful identity for their flagship initiative, “Making India Play.”"
-    ],
-    "steps": [
-      {
-        "title": "Defining the Brand Foundation",
-        "text": "We shaped a purpose-led direction grounded in the emotional core of their mission."
-      },
-      {
-        "title": "Establishing Branding Guidelines",
-        "text": "We developed cohesive guidelines to align all talent, school, and sponsorship touchpoints."
-      },
-      {
-        "title": "Crafting a Strong Positioning",
-        "text": "We anchored the initiative around the idea: “Unlocking India’s sporting future, one player at a time.”"
-      },
-      {
-        "title": "Designing a Youthful Visual Language",
-        "text": "We created a bold identity using pop colors and dynamic, movement-inspired elements."
-      }
-    ],
-    "result": [
-      "Through clear positioning and vibrant design, “Making India Play” evolved into a nationwide movement that inspires young athletes, builds community, and strengthens India’s sporting ecosystem for generations to come."
-    ],
-    "gallery": [],
-    "line": "An identity for a national sports initiative"
-  },
-  {
-    "service": "design-branding",
-    "slug": "manbafinance",
-    "client": "Manba Finance",
-    "title": "Driving Visibility & Trust: Manba Finance Festive Impact",
-    "metaTitle": "Manba Finance Branding | Fintech Case Study | Bombay Blokes",
-    "metaDescription": "See Bombay Blokes’ branding success with Manba Finance — a sleek, trust-focused identity crafted to convey reliability and modern finance professionalism in the fintech space.",
-    "hero": "/site/branding-manba-bus2.webp",
-    "challenge": [
-      "Manba Finance Aiming to grow brand trust and borrower confidence, Manba Finance executed a high-visibility, multi-channel push across digital and offline platforms—delivering strong festive-season results."
-    ],
-    "steps": [
-      {
-        "title": "Clear, Consistent Financial Content",
-        "text": "Short, relatable finance posts boosted daily visibility and engagement."
-      },
-      {
-        "title": "High-Recall Brand Film (DVC)",
-        "text": "A new film launched online and in theatres, driving strong brand recall."
-      },
-      {
-        "title": "Festive Presence Across Channels",
-        "text": "Navratri & Diwali campaigns grew the community to 10K+ followers."
-      },
-      {
-        "title": "Offline Impact for IPO",
-        "text": "Truck branding and hoardings built mass-market trust during the IPO phase."
-      }
-    ],
-    "result": [
-      "Manba Finance aimed to strengthen brand trust and borrower confidence through a high-visibility, multi-channel campaign. The brand activated both digital and offline platforms to maximise reach and recall."
-    ],
-    "gallery": [],
-    "line": "A film in theatres, trucks and hoardings"
-  },
-  {
-    "service": "design-branding",
-    "slug": "padelpark",
-    "client": "Padel Park",
-    "title": "Building India’s Next Sport Movement: Identity & Communication for Padel Park",
-    "metaTitle": "PadelPark360 Branding | Case Study | Bombay Blokes",
-    "metaDescription": "See how Bombay Blokes transformed PadelPark360’s identity with bold sports-branding, logo design and brand strategy — a powerful case study in turning courtside energy into a remarkable brand.",
-    "hero": "/site/branding-padel-park2.webp",
-    "challenge": [
-      "Padel Park set out to build a bold, modern identity that captures their mission of expanding padel culture and making the sport accessible across India."
-    ],
-    "steps": [
-      {
-        "title": "Building a Purpose-Led Brand Foundation",
-        "text": "We aligned their mission with an identity rooted in accessibility, culture-building, and modern sport."
-      },
-      {
-        "title": "Crafting an Energetic Visual Identity",
-        "text": "We designed a vibrant system using pop colors and motion-inspired graphics to reflect the energy of padel."
-      },
-      {
-        "title": "Strengthening Digital Storytelling",
-        "text": "We delivered clear, cohesive communication that positioned them as a lively, culture-first sports destination."
-      },
-      {
-        "title": "Applying the BB Effect Framework",
-        "text": "We amplified their presence through belief-driven storytelling and strong, unified design."
-      }
-    ],
-    "result": [
-      "With strategic clarity and energetic design, we helped Padel Park strengthen its identity as a community-first sports destination. Padel Park stands positioned to lead the movement, shape culture, and accelerate the growth of padel across India."
-    ],
-    "gallery": [],
-    "line": "An identity that moves like the sport"
+  "challenge": [
+   "With a strong legacy in sock manufacturing, Supersox wanted a stylish, user-friendly e-commerce store for their wide range, from Disney and Marvel collections to premium office wear. We built a fast, scalable Shopify platform to bring their vibrant catalog online."
+  ],
+  "steps": [
+   {
+    "title": "Fast Shopify Launch",
+    "text": "Used a premium Shopify template for quick setup and faster market entry."
+   },
+   {
+    "title": "Custom Brand Experience",
+    "text": "Tailored the design to reflect Supersox’s vibrant identity and product range."
+   },
+   {
+    "title": "Scalable Functionality",
+    "text": "Leveraged Shopify’s backend for smooth payments and product management."
+   },
+   {
+    "title": "Mobile-First Design",
+    "text": "Optimized the store for a seamless and responsive mobile shopping experience."
+   }
+  ],
+  "result": [
+   "Our strategy was centered on speed-to-market and reliability. By choosing Shopify, we empowered Supersox to launch a full-featured e-commerce store quickly and cost-effectively."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study - Fashion Brand | Supersox",
+   "description": "See how Bombay Blokes crafted a stylish, high-performing ecommerce website for Supersox, with fashion-forward design and flawless UX for better conversions.",
+   "image": {
+    "src": "/site/webdev-supersoxnew.webp",
+    "alt": ""
+   }
   }
+ },
+ {
+  "_id": "case__website-development__scssports",
+  "service": "website-development",
+  "slug": "scssports",
+  "client": "SCS Sports",
+  "line": "A Shopify store for 40+ sports and 50+ brands",
+  "title": "Powering a Sports Retail Giant: Strategic Shopify Launch for SCS Sports",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-scs2.webp",
+   "alt": "SCS Sports web development work by Bombay Blokes"
+  },
+  "challenge": [
+   "With 37 years of legacy and 17 stores, Selection Centre Sports is a leader in India’s sports industry. We built a scalable Shopify e-commerce platform to bring their vast catalog of 40+ sports and 50+ global brands online quickly and efficiently, with a premium user experience."
+  ],
+  "steps": [
+   {
+    "title": "Rapid Launch with Shopify Templates",
+    "text": "Used a premium template to speed up development and launch quickly with brand focus."
+   },
+   {
+    "title": "Brand-Centric Customization",
+    "text": "Customized the template to match SCS Sports’ own style and product range."
+   },
+   {
+    "title": "Scalable E-commerce Functionality",
+    "text": "Used Shopify’s backend for secure payments and easy inventory control."
+   },
+   {
+    "title": "Mobile-Optimized Shopping",
+    "text": "Ensured a smooth, responsive shopping experience across all devices."
+   }
+  ],
+  "result": [
+   "Our strategy was to combine speed with scalability. Using a powerful Shopify template provided a cost-effective, rapid launch, creating a robust storefront that reflects their industry leadership and is primed for growth."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study - Sports Brand | SCS Sports",
+   "description": "Discover how Bombay Blokes crafted a high-performance website for SCS Sports, with bold visuals, fast UX & modern design to elevate their digital game.",
+   "image": {
+    "src": "/site/webdev-scs2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__website-development__mrblox",
+  "service": "website-development",
+  "slug": "mrblox",
+  "client": "Mr Blox",
+  "line": "A Shopify toy store led by the brand’s panda mascot",
+  "title": "Building a Playful Digital Identity for Mr Blox: A Toy Brand Focused on Boosting Kids’ Cognitive Skills",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-mrbloxnew.webp",
+   "alt": "Mr Blox web development work by Bombay Blokes"
+  },
+  "challenge": [
+   "Mr Blox is a toy brand focused on improving cognitive skills in kids aged 3+ and above. Their identity centres around their friendly Panda mascot, which symbolises curiosity, learning, and fun. The brand needed a digital home that was instantly recognisable, parent-friendly, and true to the playful world of Mr Blox."
+  ],
+  "steps": [
+   {
+    "title": "Strategic Wireframing",
+    "text": "Mapped out a clean, parent-friendly structure that simplifies browsing, highlights toy benefits clearly, and keeps the Panda mascot visible throughout the journey for brand consistency."
+   },
+   {
+    "title": "Mascot-Led UI/UX",
+    "text": "Designed the entire experience around the Panda mascot. It appears across key sections and UI elements to build instant recognition, strengthen brand recall, and maintain a playful identity."
+   },
+   {
+    "title": "Kid-Friendly, Parent-Focused Design",
+    "text": "Used soft shapes, bright visuals, and intuitive layouts to create a friendly digital space that parents can easily explore while shopping confidently for 3+ age toys."
+   },
+   {
+    "title": "Clean & Modern Shopify Build",
+    "text": "Developed the site on Shopify with a clutter-free layout, smooth navigation, and fast load times, for both performance and a consistent, recognizable Panda-themed brand experience."
+   }
+  ],
+  "result": [
+   "We created a playful digital space for Mr Blox that captures its Panda mascot’s spirit of curiosity and fun, while making it easy for parents to discover toys that boost kids’ cognitive skills."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study for Mr Blox",
+   "description": "See how Bombay Blokes built a playful, parent-friendly Shopify store for Mr Blox, a toy brand for kids aged 3 and up, around its panda mascot.",
+   "image": {
+    "src": "/site/webdev-mrbloxnew.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__website-development__mysuittailor",
+  "service": "website-development",
+  "slug": "mysuittailor",
+  "client": "My Suit Tailor",
+  "line": "A live suit builder with guided measurements",
+  "title": "Crafting A Digital Savile Row: The My Suit Tailor E-Commerce Experience",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-mstnew.webp",
+   "alt": "My Suit Tailor web development work by Bombay Blokes"
+  },
+  "challenge": [
+   "My Suit Tailor brings bespoke craftsmanship to the modern man. We transformed the personal tailoring experience into a refined digital platform: an elegant e-commerce store that blends style with simplicity, empowering every man to be his own tailor."
+  ],
+  "steps": [
+   {
+    "title": "Elegant & Intuitive UI",
+    "text": "Crafted a sleek, user-friendly design that reflects luxury and ease of use."
+   },
+   {
+    "title": "Interactive Suit Builder",
+    "text": "Built a real-time suit builder for effortless customization and visualization."
+   },
+   {
+    "title": "Guided Measurement Process",
+    "text": "Added a step-by-step guide to help customers take accurate measurements."
+   },
+   {
+    "title": "Seamless E-commerce Platform",
+    "text": "Developed a secure platform for smooth custom orders and checkout."
+   }
+  ],
+  "result": [
+   "Our strategy was to make bespoke tailoring accessible. We transformed a complex process into an enjoyable and interactive digital journey, creating a platform that guides users like a personal style consultant."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study: Fashion Brand | My Suit Tailor",
+   "description": "Discover how Bombay Blokes designed a sleek, responsive website for My Suit Tailor that blends premium aesthetics with performance to elevate their online brand presence.",
+   "image": {
+    "src": "/site/webdev-mstnew.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__website-development__blancora",
+  "service": "website-development",
+  "slug": "blancora",
+  "client": "Blancora",
+  "line": "A womenswear site in the colours of the brand’s own fabrics",
+  "title": "Bringing Blancora’s world of light luxe living to life was all about balancing calm with charisma",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-blancoranew.webp",
+   "alt": "Blancora web development work by Bombay Blokes"
+  },
+  "challenge": [
+   "From earthy tones to fluid visuals, every pixel was designed to breathe the brand’s essence; effortless, elegant, and ever so chic. The website became more than just a storefront; it became a feeling that whispers ease meets edge. A visual story told in hues of simplicity, stitched together with soul! A digital home for calm luxury, where minimalism meets mood! We brought Blancora’s essence to life through a design language that feels light, earthy, and effortlessly elegant."
+  ],
+  "steps": [
+   {
+    "title": "Building UX",
+    "text": "Built a seamless UX that mirrors the brand’s flow and ease."
+   },
+   {
+    "title": "Colour Palette",
+    "text": "Crafted a neutral, tactile colour palette inspired by Blancora’s fabrics."
+   },
+   {
+    "title": "Aesthetics",
+    "text": "Designed intuitive storytelling visuals that evoke comfort and quiet confidence."
+   },
+   {
+    "title": "Easy-accessibility",
+    "text": "Balanced editorial finesse with everyday accessibility to make luxury feel lived-in."
+   }
+  ],
+  "result": [
+   "We transformed Blancora’s digital presence into a sensory experience. What began as a simple website evolved into a calm, earthy visual story a space where elegance feels effortless and every interaction reflects quiet luxury."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Blancora Website Development Case Study | Bombay Blokes",
+   "description": "Discover how Bombay Blokes helped Blancora launch a high-performance website with custom design and conversion-focused development. See the full results and strategy.",
+   "image": {
+    "src": "/site/webdev-blancoranew.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__website-development__jkdiamondsinstitute",
+  "service": "website-development",
+  "slug": "jkdiamondsinstitute",
+  "client": "J.K. Diamonds Institute",
+  "line": "One place for every course and admission detail",
+  "title": "Turning JK Diamonds’ Digital Touchpoints Into a Seamless Student Experience",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-jk-diamonds2.webp",
+   "alt": "J.K. Diamonds Institute web development work by Bombay Blokes"
+  },
+  "challenge": [
+   "At Bombay Blokes, we merged craftsmanship with modern design to elevate JK Diamonds Institute’s digital identity. Our collaboration aimed to showcase their prestige in the gem and jewelry field while creating a smooth and engaging online experience for students."
+  ],
+  "steps": [
+   {
+    "title": "Modern & Premium Design",
+    "text": "Crafted a sleek visual identity with refined colors and typography to reflect the institute’s prestige."
+   },
+   {
+    "title": "Responsive Layout",
+    "text": "Built a responsive layout ensuring a smooth experience across desktop, tablet, and mobile."
+   },
+   {
+    "title": "Streamlined Navigation",
+    "text": "Designed intuitive navigation for effortless access to key course and admission details."
+   },
+   {
+    "title": "Comprehensive Information",
+    "text": "Organized content to serve as a complete hub, helping students make informed choices easily."
+   }
+  ],
+  "result": [
+   "Our strategy ignored trends to focus on the end-user. We transformed the brand’s online presence from a simple brochure into a powerful enrollment tool, turning every interaction into a measurable result."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study - Leading Diamond Institute - JK Diamonds",
+   "description": "Discover how Bombay Blokes redesigned JK Diamonds Institute’s website with a modern UX, responsive design & SEO-friendly structure to boost visibility & engagement.",
+   "image": {
+    "src": "/site/webdev-jk-diamonds2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__website-development__thefelinefoundation",
+  "service": "website-development",
+  "slug": "thefelinefoundation",
+  "client": "The Feline Foundation",
+  "line": "An NGO site with donations and an Amazon wishlist",
+  "title": "Building a Digital Voice for Mumbai’s The Feline Foundation Website",
+  "light": "day",
+  "hero": {
+   "src": "/site/webdev-felinefoundation2.webp",
+   "alt": "The Feline Foundation web development work by Bombay Blokes"
+  },
+  "challenge": [
+   "The Feline Foundation, a Mumbai-based NGO for stray cats, needed a warm and professional digital presence to raise awareness, attract donations, and engage volunteers. We built a user-friendly WordPress website that highlights their mission and encourages community support."
+  ],
+  "steps": [
+   {
+    "title": "Trust-Building UI/UX Design",
+    "text": "Created a warm, clear interface that builds trust and encourages community support."
+   },
+   {
+    "title": "Streamlined User Actions",
+    "text": "Added simple calls-to-action for easy donations, volunteering, and engagement."
+   },
+   {
+    "title": "Seamless WordPress CMS",
+    "text": "Built an easy CMS so the team can manage and update content quickly."
+   },
+   {
+    "title": "Smart Donation & Wishlist Integration",
+    "text": "Integrated secure donations and an Amazon Wishlist for flexible giving."
+   }
+  ],
+  "result": [
+   "Our strategy was to inspire action by combining emotive design with a simple user experience. We built a powerful tool for fundraising and community building to support the foundation’s vital work for animals in Mumbai."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study - NGO | The Feline Foundation",
+   "description": "See how Bombay Blokes built a heartwarming digital experience for The Feline Foundation, with a clean, responsive design that amplifies their mission for animal care.",
+   "image": {
+    "src": "/site/webdev-felinefoundation2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__performance-marketing__scssports",
+  "service": "performance-marketing",
+  "slug": "scssports",
+  "client": "SCS Sports",
+  "line": "₹0 to ₹40L+ a month in 8 months",
+  "title": "Game, Set, Match: 12x ROAS Success Story for SCS Sports",
+  "light": "night",
+  "hero": {
+   "src": "/site/pm-scsnew.webp",
+   "alt": "SCS Sports performance marketing work by Bombay Blokes"
+  },
+  "challenge": [
+   "SCS Sports, a legacy sports equipment distributor, was just stepping into e-commerce. They had no online sales and zero presence on performance channels, facing the challenge of translating 37 years of offline success into digital revenue."
+  ],
+  "steps": [
+   {
+    "title": "End-to-End Partnership",
+    "text": "We partnered with SCS Sports from day one, managing their full digital journey."
+   },
+   {
+    "title": "Performance Engine",
+    "text": "Built a complete marketing engine covering strategy, creatives, and media buying."
+   },
+   {
+    "title": "Data Optimization",
+    "text": "Used data insights on demand and behavior to refine campaigns for stronger results."
+   },
+   {
+    "title": "Strategic Scaling",
+    "text": "Sustained a strong 3x ROAS while scaling budgets to boost reach and performance."
+   }
+  ],
+  "result": [
+   "In just 8 months, online sales grew from ₹0 to ₹40L+ per month. ROAS jumped to an impressive 12x in the last quarter, demonstrating significant efficiency and profitability."
+  ],
+  "growth": [
+   {
+    "label": "Orders",
+    "value": 64
+   },
+   {
+    "label": "Sessions",
+    "value": 48
+   },
+   {
+    "label": "Revenue",
+    "value": 86
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/site/pm-scs1.webp",
+    "alt": "SCS Sports creative 1"
+   },
+   {
+    "src": "/site/pm-scs2.webp",
+    "alt": "SCS Sports creative 2"
+   },
+   {
+    "src": "/site/pm-scs3.webp",
+    "alt": "SCS Sports creative 3"
+   },
+   {
+    "src": "/site/pm-scs4.webp",
+    "alt": "SCS Sports creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Case Study - Performance Marketing for SCS Sports",
+   "description": "Discover how Bombay Blokes crafted precise digital campaigns for SCS Sports, driving traffic, conversions & engagement with ROI-focused strategies for the sports industry.",
+   "image": {
+    "src": "/site/pm-scsnew.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__performance-marketing__chatterboxlabels",
+  "service": "performance-marketing",
+  "slug": "chatterboxlabels",
+  "client": "Chatterbox Labels",
+  "line": "₹12L to ₹30L+ a month",
+  "title": "The Formula for Profitable Scaling: A Chatterbox Labels Case Study",
+  "light": "night",
+  "hero": {
+   "src": "/site/pm-chatterbox-150.webp",
+   "alt": "Chatterbox Labels performance marketing work by Bombay Blokes"
+  },
+  "challenge": [
+   "The brand was stuck at ~₹12L in monthly sales, even in peak months. ROAS hovered around 2.5x but dropped sharply with any scaling efforts."
+  ],
+  "steps": [
+   {
+    "title": "Campaign Audit",
+    "text": "We audited existing campaigns to identify gaps and boost overall performance."
+   },
+   {
+    "title": "Channel Discovery",
+    "text": "Found Meta as an untapped channel with strong audience growth potential."
+   },
+   {
+    "title": "Funnel Optimization",
+    "text": "Identified drop-off points and refined user journeys to increase conversions."
+   },
+   {
+    "title": "Platform Creatives",
+    "text": "Created ad assets tailored to each platform for higher engagement and ROI."
+   }
+  ],
+  "result": [
+   "Sales scaled to ₹30L+ per month, sustainably. ROAS has consistently held above 3x, even at higher spends."
+  ],
+  "growth": [
+   {
+    "label": "Orders",
+    "value": 106
+   },
+   {
+    "label": "Sessions",
+    "value": 101
+   },
+   {
+    "label": "Revenue",
+    "value": 72
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/site/pm-chaterbox1.webp",
+    "alt": "Chatterbox Labels creative 1"
+   }
+  ],
+  "seo": {
+   "title": "Case Study: Performance Marketing for Chatterbox Labels",
+   "description": "Bombay Blokes crafted high-impact performance campaigns for Chatterbox Labels, driving traffic, conversions & measurable growth with strategic digital execution.",
+   "image": {
+    "src": "/site/pm-chatterbox-150.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__performance-marketing__dancingleaf",
+  "service": "performance-marketing",
+  "slug": "dancingleaf",
+  "client": "Dancing Leaf",
+  "line": "₹5L to ₹10L+ a month in under 6 months",
+  "title": "Dancing Leaf, a premium tea brand, struggled to scale past ₹5L in monthly sales",
+  "light": "night",
+  "hero": {
+   "src": "/site/pm-dancingleaf-set.webp",
+   "alt": "Dancing Leaf performance marketing work by Bombay Blokes"
+  },
+  "challenge": [
+   "Despite offering a strong and diverse product range, their performance campaigns struggled with consistency and lacked the sustained momentum needed to drive steady growth."
+  ],
+  "steps": [
+   {
+    "title": "Strategic Partnership",
+    "text": "Bombay Blokes partnered with Dancing Leaf from day one of their digital journey to guide their growth."
+   },
+   {
+    "title": "Performance Engine Build",
+    "text": "We built their performance marketing engine from scratch, covering strategy, creative development, and media buying."
+   },
+   {
+    "title": "Data-Driven Strategy",
+    "text": "Our team focused on understanding demand patterns, seasonality, and customer behaviour to inform campaign optimizations."
+   },
+   {
+    "title": "ROAS-Focused Growth",
+    "text": "We kept the early ROAS healthy at a consistent 3x while strategically scaling their advertising budgets for growth."
+   }
+  ],
+  "result": [
+   "In under 6 months, Dancing Leaf has crossed ₹10L+ in monthly sales. ROAS has held steady at 3x+, even with increased budgets. The brand is now building recall as a go-to for functional, wellness-first teas."
+  ],
+  "growth": [
+   {
+    "label": "Orders",
+    "value": 23
+   },
+   {
+    "label": "Sessions",
+    "value": 27
+   },
+   {
+    "label": "Revenue",
+    "value": 39
+   }
+  ],
+  "gallery": [
+   {
+    "src": "/site/pm-dancingleaf1.webp",
+    "alt": "Dancing Leaf creative 1"
+   },
+   {
+    "src": "/site/pm-dancingleaf2.webp",
+    "alt": "Dancing Leaf creative 2"
+   },
+   {
+    "src": "/site/pm-dancingleaf3.webp",
+    "alt": "Dancing Leaf creative 3"
+   },
+   {
+    "src": "/site/pm-dancingleaf4.webp",
+    "alt": "Dancing Leaf creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Case Study: Performance Marketing Dancing Leaf",
+   "description": "From strategy to scale: Bombay Blokes helped Dancing Leaf grow through data-led performance marketing, optimized campaigns & a blend of creativity and analytics.",
+   "image": {
+    "src": "/site/pm-dancingleaf-set.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__performance-marketing__jkdiamondsinstitute",
+  "service": "performance-marketing",
+  "slug": "jkdiamondsinstitute",
+  "client": "J.K. Diamonds Institute",
+  "line": "Junk leads cut from 30% to 15%",
+  "title": "Quality Over Quantity: Reshaping the Lead Funnel for J.K. Diamonds",
+  "light": "night",
+  "hero": {
+   "src": "/site/pm-jk-diamondsnew.webp",
+   "alt": "J.K. Diamonds Institute performance marketing work by Bombay Blokes"
+  },
+  "challenge": [
+   "J.K. Diamonds was generating leads but struggling to scale efficiently. Lead volume was stagnant, and any increase in spend brought a surge in low-quality/junk leads, which made scaling unviable."
+  ],
+  "steps": [
+   {
+    "title": "Funnel Rework",
+    "text": "We restructured the entire lead funnel to improve conversions and efficiency."
+   },
+   {
+    "title": "Search Campaigns",
+    "text": "Launched targeted Google campaigns to capture high-intent, relevant audiences."
+   },
+   {
+    "title": "Brand Building",
+    "text": "Enhanced credibility through consistent Meta and YouTube awareness campaigns."
+   },
+   {
+    "title": "Webinar Funnel",
+    "text": "Created a webinar-driven funnel to engage and convert quality prospects."
+   }
+  ],
+  "result": [
+   "Our new webinar funnel brought in more high-quality leads with no extra budget, and pushed the junk-lead ratio far below the category average."
+  ],
+  "growth": [],
+  "gallery": [
+   {
+    "src": "/site/pm-jk-diamonds1.webp",
+    "alt": "J.K. Diamonds Institute creative 1"
+   },
+   {
+    "src": "/site/pm-jk-diamonds2.webp",
+    "alt": "J.K. Diamonds Institute creative 2"
+   },
+   {
+    "src": "/site/pm-jk-diamonds3.webp",
+    "alt": "J.K. Diamonds Institute creative 3"
+   },
+   {
+    "src": "/site/pm-jk-diamonds4.webp",
+    "alt": "J.K. Diamonds Institute creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Case Study - Digital Marketing for Educational Institutes | JK Diamonds Institute",
+   "description": "Bombay Blokes designed ROI-focused digital campaigns for JK Diamonds Institute, combining paid ads, targeted strategies & analytics to maximize student engagement and enrollment.",
+   "image": {
+    "src": "/site/pm-jk-diamondsnew.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__social-media-marketing__supersox",
+  "service": "social-media-marketing",
+  "slug": "supersox",
+  "client": "Supersox",
+  "line": "Reels, ads and A/B testing for a sock brand",
+  "title": "Putting the Fun First: Creative Strategy for Supersox",
+  "light": "dusk",
+  "hero": {
+   "src": "/site/sm-ss.webp",
+   "alt": "Supersox social media work by Bombay Blokes"
+  },
+  "challenge": [
+   "Supersox had already built a solid footprint in offline retail, but their online presence was still dusty. They needed a social media strategy that not only brought in traffic but consistently turned scrollers into shoppers."
+  ],
+  "steps": [
+   {
+    "title": "Brand Deep Dive",
+    "text": "Explored the brand’s fun, comfort-first DNA to bring its bold vibe online."
+   },
+   {
+    "title": "Creative Ads",
+    "text": "Designed eye-catching, conversion-focused ads that instantly grab attention."
+   },
+   {
+    "title": "Social Content",
+    "text": "Rolled out catchy Reels, bold visuals, and crisp copy made for social media."
+   },
+   {
+    "title": "Smart Optimization",
+    "text": "Used A/B testing and daily data insights to scale high-performing campaigns."
+   }
+  ],
+  "result": [
+   "By aligning fun, high-performing creative with the brand’s DNA, we drove skyrocketing ROAS and boosted sales, successfully transforming Supersox from a retail presence to an e-commerce success."
+  ],
+  "growth": [],
+  "gallery": [
+   {
+    "src": "/site/sm-ss1.webp",
+    "alt": "Supersox creative 1"
+   },
+   {
+    "src": "/site/sm-ss2.webp",
+    "alt": "Supersox creative 2"
+   },
+   {
+    "src": "/site/sm-ss3.webp",
+    "alt": "Supersox creative 3"
+   },
+   {
+    "src": "/site/sm-ss4.webp",
+    "alt": "Supersox creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Case Study: Fashion Brand Social Media Marketing",
+   "description": "Bombay Blokes managed Supersox’s social media marketing with creative campaigns & targeted strategies, helping the brand grow followers, engagement & digital reach.",
+   "image": {
+    "src": "/site/sm-ss.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__social-media-marketing__scssports",
+  "service": "social-media-marketing",
+  "slug": "scssports",
+  "client": "SCS Sports",
+  "line": "Reels that hit about 2M views",
+  "title": "Putting the Fun First: Creative Strategy for SCS",
+  "light": "dusk",
+  "hero": {
+   "src": "/site/sm-scs.webp",
+   "alt": "SCS Sports social media work by Bombay Blokes"
+  },
+  "challenge": [
+   "SCS Sports needed a consistent and regular posting strategy, not just showcasing equipment, but also sharing the latest sports news and information to engage their audience."
+  ],
+  "steps": [
+   {
+    "title": "Balanced Content Strategy",
+    "text": "Planned content mixing trends with product education and reviews."
+   },
+   {
+    "title": "Trend-Driven Engagement",
+    "text": "Posted trend-based reels at key moments to boost reach and engagement."
+   },
+   {
+    "title": "Consistent Visual Storytelling",
+    "text": "Kept a unified visual style to strengthen brand recognition."
+   },
+   {
+    "title": "Community-Focused Content",
+    "text": "Shared sports news and stories to build a loyal community."
+   }
+  ],
+  "result": [
+   "By balancing trending content with brand consistency, we achieved viral reach with reels hitting ~2M views and built an engaged community that continues to grow."
+  ],
+  "growth": [],
+  "gallery": [
+   {
+    "src": "/site/sm-scs1.webp",
+    "alt": "SCS Sports creative 1"
+   },
+   {
+    "src": "/site/sm-scs2.webp",
+    "alt": "SCS Sports creative 2"
+   },
+   {
+    "src": "/site/sm-scs3.webp",
+    "alt": "SCS Sports creative 3"
+   },
+   {
+    "src": "/site/sm-scs4.webp",
+    "alt": "SCS Sports creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Case Study: Social Media Marketing for SCS Sports",
+   "description": "Discover how Bombay Blokes crafted data-driven social campaigns for SCS Sports, driving audience engagement, brand awareness & measurable online growth.",
+   "image": {
+    "src": "/site/sm-scs.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__social-media-marketing__damania",
+  "service": "social-media-marketing",
+  "slug": "damania",
+  "client": "Parvez Damania",
+  "line": "Reels that kept crossing 100K views",
+  "title": "Parvez’s aviation legacy, now online. A compelling digital brand",
+  "light": "dusk",
+  "hero": {
+   "src": "/site/sm-damania.webp",
+   "alt": "Parvez Damania social media work by Bombay Blokes"
+  },
+  "challenge": [
+   "Parvez has lived one of India’s most iconic aviation journeys, but his digital presence didn’t reflect it yet. Our goal was simple: turn his legacy, experience, and stories into a compelling online brand."
+  ],
+  "steps": [
+   {
+    "title": "Brand Deep Dive",
+    "text": "Defined his voice around aviation expertise, nostalgia, and real storytelling. Warm, witty, and authentic."
+   },
+   {
+    "title": "Content Strategy",
+    "text": "Built content pillars around aviation insights, industry stories, Damania Airways nostalgia, and art & culture."
+   },
+   {
+    "title": "High-Impact Reels",
+    "text": "Created reels that consistently crossed 100k+ views, using emotional storytelling and insider perspective."
+   },
+   {
+    "title": "Community Building",
+    "text": "Engaged with ex-aviators, young pilots, and aviation enthusiasts to spark conversations and build trust."
+   }
+  ],
+  "result": [
+   "We didn’t create a story, we amplified one. Parvez’s aviation legacy finally found its digital runway… and this journey has only just begun."
+  ],
+  "growth": [],
+  "gallery": [
+   {
+    "src": "/site/sm-damania1.webp",
+    "alt": "Parvez Damania creative 1"
+   },
+   {
+    "src": "/site/sm-damania2.webp",
+    "alt": "Parvez Damania creative 2"
+   },
+   {
+    "src": "/site/sm-damania3.webp",
+    "alt": "Parvez Damania creative 3"
+   },
+   {
+    "src": "/site/sm-damania4.webp",
+    "alt": "Parvez Damania creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Parvez Aviation Digital Branding Case Study | Bombay Blokes",
+   "description": "Discover how Bombay Blokes transformed Parvez’s iconic aviation legacy into a compelling online brand with strategic content, reels, and community engagement.",
+   "image": {
+    "src": "/site/sm-damania.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__social-media-marketing__manbafinance",
+  "service": "social-media-marketing",
+  "slug": "manbafinance",
+  "client": "Manba Finance",
+  "line": "10K+ followers and 1M+ campaign views",
+  "title": "A strategic push that made Manba unmissable online and across every festive moment",
+  "light": "dusk",
+  "hero": {
+   "src": "/site/sm-manba.webp",
+   "alt": "Manba Finance social media work by Bombay Blokes"
+  },
+  "challenge": [
+   "With low visibility in a crowded financial market, Manba needed a stronger digital voice. Through sharp financial content, festive campaigns, and a theatre-screened brand film, we quickly amplified awareness and engagement. The result: higher reach, a growing community, and a clear rise in loan inquiries backed by 1M+ campaign views."
+  ],
+  "steps": [
+   {
+    "title": "Awareness Up",
+    "text": "Consistent, clear financial content boosted reach and profile visits."
+   },
+   {
+    "title": "DVC Impact",
+    "text": "Our new brand film didn’t just launch online. It played in theatres across the city, cutting through festive noise and boosting brand recall."
+   },
+   {
+    "title": "Festive Presence",
+    "text": "Strong Diwali & Navratri communication kept Manba visible across channels, growing the community to 10K+ Instagram followers."
+   },
+   {
+    "title": "Real Results",
+    "text": "Higher visibility + festive demand led to a strong rise in loan disbursals, supported by 1M+ YouTube views on our campaigns."
+   }
+  ],
+  "result": [
+   "For Manba, we turned a quiet social presence into a clear and engaging brand voice. By delivering consistent, meaningful financial content, we boosted visibility, built trust, and helped the brand achieve measurable growth across platforms."
+  ],
+  "growth": [],
+  "gallery": [
+   {
+    "src": "/site/sm-manba1.webp",
+    "alt": "Manba Finance creative 1"
+   },
+   {
+    "src": "/site/sm-manba2.webp",
+    "alt": "Manba Finance creative 2"
+   },
+   {
+    "src": "/site/sm-manba3.webp",
+    "alt": "Manba Finance creative 3"
+   },
+   {
+    "src": "/site/sm-manba4.webp",
+    "alt": "Manba Finance creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Manba Finance Social Media Marketing Case Study | Bombay Blokes",
+   "description": "Learn how Bombay Blokes drove engagement and lead growth for Manba Finance via strategic social media campaigns, content planning and targeted ads. View the success story.",
+   "image": {
+    "src": "/site/sm-manba.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__social-media-marketing__ricrackids",
+  "service": "social-media-marketing",
+  "slug": "ricrackids",
+  "client": "RicRac Kids",
+  "line": "A new kidswear brand, launched from zero",
+  "title": "A brand-new name in the market with zero online presence",
+  "light": "dusk",
+  "hero": {
+   "src": "/site/sm-ricrac2.webp",
+   "alt": "RicRac Kids social media work by Bombay Blokes"
+  },
+  "challenge": [
+   "The primary challenge was launching RicRac Kids, a brand-new name, into a market where it had zero online presence. This complete lack of a digital footprint meant the brand had no existing awareness, information, or credibility, making it essential to build trust with its target audience from the ground up."
+  ],
+  "steps": [
+   {
+    "title": "Brand Positioning",
+    "text": "Launched RicRac Kids to fill the gap for quality kids’ innerwear in India."
+   },
+   {
+    "title": "Founder-Led Trust",
+    "text": "Shared the founder’s story to build authenticity and connect with parents."
+   },
+   {
+    "title": "Influencer Outreach",
+    "text": "Partnered with parenting influencers to boost visibility and credibility fast."
+   },
+   {
+    "title": "Educational Content",
+    "text": "A Founder Series was launched to address everyday problems kids face with uncomfortable innerwear"
+   }
+  ],
+  "result": [
+   "We successfully transformed RicRac from an unknown newcomer into a recognized, trusted brand. This established presence allowed their marketing to evolve from building initial awareness to providing in-depth product guidance for parents."
+  ],
+  "growth": [],
+  "gallery": [
+   {
+    "src": "/site/sm-ricrac1.webp",
+    "alt": "RicRac Kids creative 1"
+   },
+   {
+    "src": "/site/sm-ricrac3.webp",
+    "alt": "RicRac Kids creative 2"
+   },
+   {
+    "src": "/site/sm-ricrac4.webp",
+    "alt": "RicRac Kids creative 3"
+   },
+   {
+    "src": "/site/sm-ricrac5.webp",
+    "alt": "RicRac Kids creative 4"
+   }
+  ],
+  "seo": {
+   "title": "Case Study: RicRac Kids Social Media Marketing | Creative Campaigns by Bombay Blokes",
+   "description": "Discover how Bombay Blokes crafted data-driven social media strategies for RicRac Kids, driving audience engagement, brand visibility & measurable growth across platforms.",
+   "image": {
+    "src": "/site/sm-ricrac2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__seo-services__scssports",
+  "service": "seo-services",
+  "slug": "scssports",
+  "client": "SCS Sports",
+  "line": "Search pages for every major sport",
+  "title": "From Clicks to Cash: Driving Massive SEO Revenue for SCS Sports",
+  "light": "night",
+  "hero": {
+   "src": "/site/seo-cs-scs1.webp",
+   "alt": "SCS Sports seo work by Bombay Blokes"
+  },
+  "challenge": [
+   "Despite being a retail giant, SCS Sports’ online presence wasn’t reaching its full potential. Their website structure was too shallow to capture the wide array of specific customer searches, from professional equipment to sports-specific tips. That caused them to miss out on significant organic traffic and revenue."
+  ],
+  "steps": [
+   {
+    "title": "Expanded Category & Collection Pages",
+    "text": "Added SEO-optimized pages for all major sports categories to boost visibility and rankings."
+   },
+   {
+    "title": "Authoritative \"How-To\" Content",
+    "text": "Created useful tips and guides to position SCS Sports as a trusted sports resource."
+   },
+   {
+    "title": "Unique Collection Page Content",
+    "text": "Added unique content to each collection page to improve relevance and avoid duplication."
+   },
+   {
+    "title": "Video Content Integration",
+    "text": "Embedded demos and tutorials to increase engagement and enhance user experience."
+   }
+  ],
+  "result": [
+   "With pages for every major sport, how-to guides and video on the site, SCS Sports saw a substantial increase in organic traffic, improved search visibility and higher user engagement."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study: SCS Sports SEO | Organic Growth",
+   "description": "Bombay Blokes boosted SCS Sports’ online presence with SEO strategies that improved rankings, increased organic traffic & generated measurable business results.",
+   "image": {
+    "src": "/site/seo-cs-scs1.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__seo-services__manbafinance",
+  "service": "seo-services",
+  "slug": "manbafinance",
+  "client": "Manba Finance",
+  "line": "Rankings for high-volume loan keywords",
+  "title": "Capturing the Market: How Manba Finance Secured High-Volume Keywords",
+  "light": "night",
+  "hero": {
+   "src": "/site/seo-cs-manbaaa.webp",
+   "alt": "Manba Finance seo work by Bombay Blokes"
+  },
+  "challenge": [
+   "Manba Finance’s website had a limited content structure, causing them to miss out on valuable organic traffic. They weren’t ranking for high-volume keywords and failed to capture a wider range of user search queries beyond generic loan pages."
+  ],
+  "steps": [
+   {
+    "title": "Keyword Analysis",
+    "text": "Identified high-value keywords and content gaps to boost organic traffic."
+   },
+   {
+    "title": "Service Pages",
+    "text": "Created detailed loan pages targeting high-intent, search-driven users."
+   },
+   {
+    "title": "Blog Strategy",
+    "text": "Launched topical blogs to attract users early in their search journey."
+   },
+   {
+    "title": "Lead Optimization",
+    "text": "Optimized content with CTAs and forms to turn traffic into leads."
+   }
+  ],
+  "result": [
+   "By strengthening the site’s content depth, we achieved rankings for high-volume keywords, attracted a wider audience from new search queries, and increased overall user engagement."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study: SEO for Manba Finance",
+   "description": "Discover how Bombay Blokes enhanced Manba Finance’s search engine performance through keyword optimization, content strategy & link building for measurable ROI.",
+   "image": {
+    "src": "/site/seo-cs-manbaaa.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__seo-services__presolv360",
+  "service": "seo-services",
+  "slug": "presolv360",
+  "client": "Presolv360",
+  "line": "A React site search engines can finally read",
+  "title": "Solving the React SEO Puzzle: The Presolv360 Case Study",
+  "light": "night",
+  "hero": {
+   "src": "/site/seo-presolv.webp",
+   "alt": "Presolv360 seo work by Bombay Blokes"
+  },
+  "challenge": [
+   "Presolv360's website, built on React, faced significant technical SEO challenges. This architecture led to poor search engine visibility, limited organic traffic, and critical indexing issues that prevented key pages from appearing in search results."
+  ],
+  "steps": [
+   {
+    "title": "React Rendering Optimization",
+    "text": "Enabled server-side rendering to make all site content easily crawlable by search engines."
+   },
+   {
+    "title": "Dynamic Meta Tags",
+    "text": "Used React Helmet to add unique titles and meta tags for better SEO and sharing."
+   },
+   {
+    "title": "Indexing Fixes",
+    "text": "Fixed crawl issues with a sitemap, robots.txt, and structured data setup."
+   },
+   {
+    "title": "Speed Optimization",
+    "text": "Improved Core Web Vitals with code splitting, image compression, and caching."
+   }
+  ],
+  "result": [
+   "Our technical SEO improvements resolved all crawlability and indexing issues, leading to a substantial increase in organic traffic, improved search visibility, and higher user engagement."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Case Study: PreSolv360 SEO | Organic Growth",
+   "description": "Bombay Blokes implemented advanced SEO strategies for PreSolv360, improving search rankings, boosting organic traffic & generating high-quality B2B leads.",
+   "image": {
+    "src": "/site/seo-presolv.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__design-branding__bombayartisanco",
+  "service": "design-branding",
+  "slug": "bombayartisanco",
+  "client": "Bombay Artisan Co",
+  "line": "A modern identity for a 1913 legacy",
+  "title": "BOMBAY ARTISAN CO, Ethical Luxury Reimagined elevating their digital presence",
+  "light": "day",
+  "hero": {
+   "src": "/site/branding-bombay-artisan-co2.webp",
+   "alt": "Bombay Artisan Co design & branding work by Bombay Blokes"
+  },
+  "challenge": [
+   "Bombay Artisan Co aimed to elevate their presence in the ethical luxury space while honouring their 1913 Gold Filled legacy."
+  ],
+  "steps": [
+   {
+    "title": "Sharpening Their Brand Foundation",
+    "text": "We defined a refined identity that blends heritage craftsmanship with modern ethical principles."
+   },
+   {
+    "title": "Crafting an Ethical-Luxury Narrative",
+    "text": "We shaped messaging that spotlights conscious design while preserving a premium luxury tone."
+   },
+   {
+    "title": "Showcasing “Mastery Redefined”",
+    "text": "We highlighted how the brand merges traditional craftsmanship with contemporary minimalist aesthetics."
+   },
+   {
+    "title": "Elevating Product Storytelling",
+    "text": "We showcased their vegan leather accessories with clean, detail-rich, premium communication."
+   }
+  ],
+  "result": [
+   "With elevated storytelling and a clear ethical-luxury voice, Bombay Artisan Co now stands as a modern benchmark of craftsmanship, uniting legacy, sustainability, and timeless sophistication across every product category."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Bombay Artisan Co Branding | Case Study | Bombay Blokes",
+   "description": "Explore how Bombay Blokes crafted a unique brand identity for Bombay Artisan Co, combining heritage and authenticity to create a memorable, market-ready brand presence.",
+   "image": {
+    "src": "/site/branding-bombay-artisan-co2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__design-branding__makingindiaplay",
+  "service": "design-branding",
+  "slug": "makingindiaplay",
+  "client": "Making India Play",
+  "line": "An identity for a national sports initiative",
+  "title": "DNM Sports Curating an identity and adding colour to the initiative",
+  "light": "day",
+  "hero": {
+   "src": "/site/branding-making-india-play2.webp",
+   "alt": "Making India Play design & branding work by Bombay Blokes"
+  },
+  "challenge": [
+   "DNM Sports wanted to build a unified and impactful identity for their flagship initiative, “Making India Play.”"
+  ],
+  "steps": [
+   {
+    "title": "Defining the Brand Foundation",
+    "text": "We shaped a purpose-led direction grounded in the emotional core of their mission."
+   },
+   {
+    "title": "Establishing Branding Guidelines",
+    "text": "We developed cohesive guidelines to align all talent, school, and sponsorship touchpoints."
+   },
+   {
+    "title": "Crafting a Strong Positioning",
+    "text": "We anchored the initiative around the idea: “Unlocking India’s sporting future, one player at a time.”"
+   },
+   {
+    "title": "Designing a Youthful Visual Language",
+    "text": "We created a bold identity using pop colors and dynamic, movement-inspired elements."
+   }
+  ],
+  "result": [
+   "Through clear positioning and vibrant design, “Making India Play” evolved into a nationwide movement that inspires young athletes, builds community, and strengthens India’s sporting ecosystem for generations to come."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "MakingIndiaPlay360 Branding | Case Study | Bombay Blokes",
+   "description": "Discover how Bombay Blokes shaped MakingIndiaPlay360’s branding journey from concept to complete brand identity, giving a fresh, dynamic face to India’s sporting aspirations",
+   "image": {
+    "src": "/site/branding-making-india-play2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__design-branding__manbafinance",
+  "service": "design-branding",
+  "slug": "manbafinance",
+  "client": "Manba Finance",
+  "line": "A film in theatres, trucks and hoardings",
+  "title": "Driving Visibility & Trust: Manba Finance Festive Impact",
+  "light": "day",
+  "hero": {
+   "src": "/site/branding-manba-bus2.webp",
+   "alt": "Manba Finance design & branding work by Bombay Blokes"
+  },
+  "challenge": [
+   "Manba Finance Aiming to grow brand trust and borrower confidence, Manba Finance executed a high-visibility, multi-channel push across digital and offline platforms, delivering strong festive-season results."
+  ],
+  "steps": [
+   {
+    "title": "Clear, Consistent Financial Content",
+    "text": "Short, relatable finance posts boosted daily visibility and engagement."
+   },
+   {
+    "title": "High-Recall Brand Film (DVC)",
+    "text": "A new film launched online and in theatres, driving strong brand recall."
+   },
+   {
+    "title": "Festive Presence Across Channels",
+    "text": "Navratri & Diwali campaigns grew the community to 10K+ followers."
+   },
+   {
+    "title": "Offline Impact for IPO",
+    "text": "Truck branding and hoardings built mass-market trust during the IPO phase."
+   }
+  ],
+  "result": [
+   "Manba Finance aimed to strengthen brand trust and borrower confidence through a high-visibility, multi-channel campaign. The brand activated both digital and offline platforms to maximise reach and recall."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "Manba Finance Branding | Fintech Case Study | Bombay Blokes",
+   "description": "See Bombay Blokes’ branding success with Manba Finance: a sleek, trust-focused identity crafted to convey reliability and modern finance professionalism in the fintech space.",
+   "image": {
+    "src": "/site/branding-manba-bus2.webp",
+    "alt": ""
+   }
+  }
+ },
+ {
+  "_id": "case__design-branding__padelpark",
+  "service": "design-branding",
+  "slug": "padelpark",
+  "client": "Padel Park",
+  "line": "An identity that moves like the sport",
+  "title": "Building India’s Next Sport Movement: Identity & Communication for Padel Park",
+  "light": "day",
+  "hero": {
+   "src": "/site/branding-padel-park2.webp",
+   "alt": "Padel Park design & branding work by Bombay Blokes"
+  },
+  "challenge": [
+   "Padel Park set out to build a bold, modern identity that captures their mission of expanding padel culture and making the sport accessible across India."
+  ],
+  "steps": [
+   {
+    "title": "Building a Purpose-Led Brand Foundation",
+    "text": "We aligned their mission with an identity rooted in accessibility, culture-building, and modern sport."
+   },
+   {
+    "title": "Crafting an Energetic Visual Identity",
+    "text": "We designed a vibrant system using pop colors and motion-inspired graphics to reflect the energy of padel."
+   },
+   {
+    "title": "Strengthening Digital Storytelling",
+    "text": "We delivered clear, cohesive communication that positioned them as a lively, culture-first sports destination."
+   },
+   {
+    "title": "Applying the BB Effect Framework",
+    "text": "We amplified their presence through belief-driven storytelling and strong, unified design."
+   }
+  ],
+  "result": [
+   "With strategic clarity and energetic design, we helped Padel Park strengthen its identity as a community-first sports destination. Padel Park stands positioned to lead the movement, shape culture, and accelerate the growth of padel across India."
+  ],
+  "growth": [],
+  "gallery": [],
+  "seo": {
+   "title": "PadelPark360 Branding | Case Study | Bombay Blokes",
+   "description": "See how Bombay Blokes transformed PadelPark360’s identity with bold sports-branding, logo design and brand strategy. A powerful case study in turning courtside energy into a remarkable brand.",
+   "image": {
+    "src": "/site/branding-padel-park2.webp",
+    "alt": ""
+   }
+  }
+ }
 ]

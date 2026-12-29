@@ -1,33 +1,10 @@
 "use client";
 
-const logos = [
-  "/images/lp-logos/logo-lp(1).png",
-  "/images/lp-logos/logo-lp(2).png",
-  "/images/lp-logos/logo-lp(3).png",
-  "/images/lp-logos/logo-lp(4).png",
-  "/images/lp-logos/logo-lp(5).png",
-  "/images/lp-logos/logo-lp(6).png",
-  "/images/lp-logos/logo-lp(7).png",
-  "/images/lp-logos/logo-lp(8).png",
-  "/images/lp-logos/logo-lp(9).png",
-  "/images/lp-logos/logo-lp(10).png",
-
-  "/images/lp-logos/logo-lp(11).png",
-  "/images/lp-logos/logo-lp(12).png",
-  "/images/lp-logos/logo-lp(13).png",
-  "/images/lp-logos/logo-lp(14).png",
-  "/images/lp-logos/logo-lp(15).png",
-  "/images/lp-logos/logo-lp(16).png",
-  "/images/lp-logos/logo-lp(17).png",
-  "/images/lp-logos/logo-lp(18).png",
-  "/images/lp-logos/logo-lp(19).png",
-  "/images/lp-logos/logo-lp(20).png",
-];
-
-const firstRow = logos.slice(0, 10);
-const secondRow = logos.slice(10, 20);
+import type { Img } from "@/lib/cms/types";
+import { useShared } from "@/legacy/ads/text";
 
 export default function LogoMarquee() {
+  const { title, firstRow, secondRow } = useShared().logos;
   return (
     <section
       id="section-3"
@@ -38,11 +15,11 @@ export default function LogoMarquee() {
         {/* Heading */}
         <div className="mb-8 mx-auto w-full text-center">
           <h6 className="inline-block text-center font-outfit leading-tight text-black">
-            Brands That Trust Our Work
+            {title}
           </h6>
         </div>
 
-        {/* ROW 1 — Logos 1 to 10 */}
+        {/* ROW 1 */}
         <div className="group relative mb-6 overflow-hidden">
           <div className="flex w-max gap-6 animate-marquee">
             {[...firstRow, ...firstRow].map((logo, i) => (
@@ -51,7 +28,7 @@ export default function LogoMarquee() {
           </div>
         </div>
 
-        {/* ROW 2 — Logos 11 to 20 */}
+        {/* ROW 2 */}
         <div className="group relative overflow-hidden">
           <div className="flex w-max gap-6 animate-marquee-reverse">
             {[...secondRow, ...secondRow].map((logo, i) => (
@@ -65,7 +42,7 @@ export default function LogoMarquee() {
   );
 }
 
-function LogoCard({ logo }: { logo: string }) {
+function LogoCard({ logo }: { logo: Img }) {
   return (
     <div
       className="
@@ -91,8 +68,8 @@ function LogoCard({ logo }: { logo: string }) {
       "
     >
       <img
-        src={logo}
-        alt=""
+        src={logo.src}
+        alt={logo.alt}
         className="h-full w-full object-contain"
       />
     </div>

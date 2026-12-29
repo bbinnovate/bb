@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { draftMode } from 'next/headers';
 import { Toaster } from 'sonner';
+import Preview from '@/components/cms/preview';
 import Analytics from '@/components/site/analytics';
 import ClickBurst from '@/legacy/components/ClickBurst';
 import PageLoader from '@/legacy/components/PageLoader';
@@ -16,11 +18,12 @@ export const metadata: Metadata = {
   openGraph: { title: 'Bombay Blokes', siteName: 'Bombay Blokes', locale: 'en_IN', type: 'website', images: ['/lp/poster-d.webp'] }
 };
 
-export default function AdsLayout({ children }: { children: React.ReactNode }) {
+export default async function AdsLayout({ children }: { children: React.ReactNode }) {
+  const draft = (await draftMode()).isEnabled;
   return (
-    <html lang="en" className={miso.variable}>
+    <html lang="en" data-draft={draft || undefined} className={miso.variable}>
       <body>
-        <Analytics />
+        {draft ? <Preview /> : <Analytics />}
         <SmoothScroll><PageLoader>{children}</PageLoader></SmoothScroll>
         <ClickBurst burstImage="/images/star.png" />
         <Toaster position="top-center" />

@@ -1,6 +1,6 @@
 // The city: one road from the Gateway of India, through town, over the Sea Link
 // and on to Marine Drive. Distances are metres along the road ("s") and across it ("lat").
-import { T, U, Batch, Pen, M, mat, rnd } from './ink.js';
+import { INV, T, U, Batch, Pen, M, mat, rnd } from './ink.js';
 const V3 = T.Vector3, PI = Math.PI, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sm = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10) };
 
@@ -266,10 +266,12 @@ export function makeVadaPav(font) {
   };
   const lump = (r, sy, amp) => { const q = new T.SphereGeometry(r, 48, 34), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + amp * (Math.sin(x * 7 + z * 3) * Math.sin(y * 8 + 1) + .5 * Math.sin(z * 11 - x * 5)); p.setXYZ(i, x * n, y * n * sy, z * n) } q.computeVertexNormals(); return q };
   const bottom = solid(bun(0), 'pav', .2), thecha = solid(lump(1.42, .1, .09), 'thecha', .35), vada = solid(lump(1.12, .66, .035), 'vada', .5), top = solid(bun(1), 'pav', .7);
-  // fried chilli, and the sheet of newspaper it is served on
-  const curve = new T.CatmullRomCurve3([[1.9, -.5, 1.2], [2.25, -.42, .75], [2.45, -.36, .1], [2.35, -.4, -.6]].map(a => new V3(...a))), tube = new T.TubeGeometry(curve, 24, .17, 10), tp = tube.attributes.position;
-  for (let i = 0; i <= 24; i++) { const c = curve.getPointAt(i / 24), k = Math.sin(Math.min(1, (24 - i) / 9) * PI / 2) * (i < 2 ? .7 : 1); for (let j = 0; j <= 10; j++) { const n = i * 11 + j; tp.setXYZ(n, c.x + (tp.getX(n) - c.x) * k, c.y + (tp.getY(n) - c.y) * k, c.z + (tp.getZ(n) - c.z) * k) } } tube.computeVertexNormals();
-  const chilli = solid(tube, 'solid', .8);
+  // the cut faces: one sphere for each bite, placed and shaped in the shader
+  const cuts = Array.from({ length: 5 }, (_, i) => { const m = new T.Mesh(new T.SphereGeometry(1, 72, 48), mat('cut', { uI: { value: i } })); m.geometry.setAttribute('aId', new T.Float32BufferAttribute(new Float32Array(m.geometry.attributes.position.count), 1)); m.frustumCulled = false; scene.add(m); return m });
+  // fried chilli: fat at the stalk, thin and curled at the tip
+  const pod = (pts, r) => { const c = new T.CatmullRomCurve3(pts.map(a => new V3(...a))), q = new T.TubeGeometry(c, 36, 1, 12), p = q.attributes.position; for (let i = 0; i <= 36; i++) { const o = c.getPointAt(i / 36), k = r(i / 36); for (let j = 0; j <= 12; j++) { const n = i * 13 + j; p.setXYZ(n, o.x + (p.getX(n) - o.x) * k, o.y + (p.getY(n) - o.y) * k, o.z + (p.getZ(n) - o.z) * k) } } q.computeVertexNormals(); return q };
+  const chilli = solid(pod([[2.05, -.62, 1.55], [2.5, -.6, 1.2], [2.72, -.58, .55], [2.6, -.6, -.15], [2.2, -.62, -.62]], t => .2 * Math.sin(Math.min(1, t / .07 + .25) * PI / 2) * (1 - t) ** .62), 'solid', .8);
+  const stalk = solid(pod([[2.1, -.62, 1.52], [1.92, -.58, 1.68], [1.72, -.42, 1.72]], t => .055 + .05 * (1 - t) ** 3), 'accent', .86); void chilli; void stalk;
   const news = document.createElement('canvas'); news.width = news.height = 1024; const n = news.getContext('2d'); n.fillStyle = '#fff'; n.fillRect(0, 0, 1024, 1024); n.fillStyle = '#12100c';
   n.font = '800 118px ' + font; n.textAlign = 'center'; n.fillText('The Bombay Bloke', 512, 150); n.fillRect(50, 185, 924, 6); n.fillRect(50, 230, 924, 3); n.font = '800 62px ' + font; n.fillText('Local agency eats lunch at desk again', 512, 300);
   for (let c = 0; c < 4; c++) for (let r = 0; r < 26; r++) { if (c == 1 && r < 10 || c == 2 && r < 10) continue; n.fillRect(60 + c * 232, 350 + r * 25, 208 - (r % 5 == 4 ? 80 : (r * 37 % 17)), 7) } n.lineWidth = 6; n.strokeRect(294, 345, 436, 236);
@@ -278,15 +280,16 @@ export function makeVadaPav(font) {
   const paper = new T.Mesh(sheet, mat('map', { uA: { value: nt } })); paper.position.y = -.95; g.add(paper);
   const steam = new Pen; for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28, x = Math.cos(a) * .75, z = Math.sin(a) * .5, e = [], h = 1.7 + (i % 3) * .55; for (let k = 0; k <= 26; k++) { const t = k / 26; e.push([x + Math.sin(t * 7 + i) * .13 * (1 + t), .75 + t * h, z]) } steam.poly(e, .035) }
   const st = steam.mesh(1); g.add(st);
-  const crumbs = solid((() => { const b = new T.BufferGeometry, all = []; for (let i = 0; i < 26; i++) { const q = new T.IcosahedronGeometry(.035 + rnd() * .06, 0); const a = rnd() * 6.28, r = .5 + rnd() * 2; q.translate(Math.cos(a) * r, -.72, Math.sin(a) * r * .8); all.push(...q.attributes.position.array) } b.setAttribute('position', new T.Float32BufferAttribute(all, 3)); b.computeVertexNormals(); return b })(), 'pav', .9);
+  const crumbs = solid((() => { const b = new T.BufferGeometry, all = []; for (let i = 0; i < 16; i++) { const q = new T.IcosahedronGeometry(.03 + rnd() * .035, 2).scale(1.5, .7, 1); q.rotateY(rnd() * 6); const a = .1 + rnd() * 2.3, r = 1.5 + rnd() * .8; q.translate(Math.cos(a) * r, -.76, Math.sin(a) * r * .8); all.push(...q.attributes.position.array) } b.setAttribute('position', new T.Float32BufferAttribute(all, 3)); b.computeVertexNormals(); return b })(), 'pav', .9);
   const lerp = (a, b, t) => a + (b - a) * t;
   // v: 0 open, thecha showing. 1 first bite. 2 nearly gone. 3 a fresh one, steaming.
   function step(v, t) {
     const open = 1 - sm(v / .75) + sm((v - 2.45) / .4) * .12, e = sm(open);
     bottom.position.y = -.42 - e * .1; thecha.position.y = -.33 + e * .3; vada.position.y = .16 + e * 1.12; top.position.y = .42 + e * 2.0; top.rotation.z = -e * .14; vada.rotation.y = v * .3;
-    g.rotation.y = -.35 + v * .32 + Math.sin(t * .4) * .03; g.updateMatrixWorld();
+    g.rotation.y = -.35 + v * .32 + Math.sin(t * .4) * .03; g.updateMatrixWorld(); [bottom, thecha, vada, top].forEach((m, i) => INV[i].copy(m.matrixWorld).invert());
     const b1 = sm((v - .62) / .28), b2 = sm((v - 1.45) / .4), back = 1 - sm((v - 2.4) / .3), bite = (i, x, y, z, r) => { const p = new V3(x, y, z).applyMatrix4(g.matrixWorld); U.uBite.value[i].set(p.x, p.y, p.z, Math.max(0, r)) };
     bite(0, .95, .35, 1.5, 1.02 * b1 * back); bite(1, -.1, .3, 1.75, .95 * b2 * back); bite(2, 1.75, .3, .35, 1.12 * b2 * back); bite(3, .9, .4, .2, 1.05 * sm((v - 1.6) / .4) * back); bite(4, -.9, .4, 1.35, .8 * sm((v - 1.7) / .3) * back);
+    cuts.forEach((m, i) => m.visible = U.uBite.value[i].w > .01);
     crumbs.visible = b1 * back > .3; const s = Math.max(.0001, sm((v - 2.45) / .45), .4 * (1 - sm(v / .4)) * 0); st.scale.set(1, s, 1); st.visible = s > .02;
     U.uPaper.value.set('#fab31e'); U.uAccent.value.set('#fab31e'); U.uInk.value.set('#12100c'); U.uSolid.value.set('#12100c'); U.uNight.value = 0;
   }

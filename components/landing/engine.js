@@ -2,7 +2,8 @@ import { Ink, T, U, release } from './ink';
 import { makeCity, makeVadaPav } from './city';
 
 // Wires up the page inside `root` and returns a function that undoes all of it.
-export function mount(root) {
+export function mount(root, copy) {
+  const { hoarding: says, brief: ask } = copy, named = (s, n) => s.replace('{brand}', n), rows = s => s.split('\n').filter(Boolean);
   const off = new AbortController(), bin = [];
   const on = (el, type, fn, opt) => el.addEventListener(type, fn, { ...opt, signal: off.signal });
   const font = getComputedStyle(root).fontFamily;
@@ -25,20 +26,20 @@ export function mount(root) {
   strip.onkeydown = e => { if (e.key == 'ArrowRight' || e.key == 'ArrowLeft') { e.preventDefault(); go(e.key == 'ArrowRight' ? 1 : -1) } };
 
   const reel = $('#reel'), play = $('#play'); let want = !calm; reel.muted = true;
-  const label = () => play.textContent = reel.paused ? 'Play reel' : 'Pause reel'; reel.onplay = reel.onpause = label; label();
+  const label = () => play.textContent = reel.paused ? copy.play : copy.pause; reel.onplay = reel.onpause = label; label();
   play.onclick = () => { want = reel.paused; want ? reel.play().catch(label) : reel.pause() };
   const seen = new IntersectionObserver(e => { e[0].isIntersecting && want ? reel.play().catch(label) : reel.pause() }, { threshold: .25 }); seen.observe(reel); bin.push(() => { seen.disconnect(); reel.pause() });
 
   const form = $('#brief');
   form.onsubmit = e => {
-    e.preventDefault(); const v = id => $('#' + id).value.trim(), miss = [['b-name', 'your name'], ['b-reach', 'an email or phone number']].filter(([i]) => { const m = !v(i); $('#' + i).setAttribute('aria-invalid', m); return m });
-    $('#err').textContent = miss.length ? `Add ${miss.map(m => m[1]).join(' and ')} so we can reply.` : ''; if (miss.length) return $('#' + miss[0][0]).focus();
-    const reach = v('b-reach'); if (!/^\S+@\S+\.\S{2,}$/.test(reach) && reach.replace(/\D/g, '').length < 8) { $('#b-reach').setAttribute('aria-invalid', true); $('#err').textContent = 'Check your email or phone number. We can’t reply to this one.'; return $('#b-reach').focus() }
+    e.preventDefault(); const v = id => $('#' + id).value.trim(), miss = ['b-name', 'b-reach'].filter(i => { const m = !v(i); $('#' + i).setAttribute('aria-invalid', m); return m });
+    $('#err').textContent = miss.length > 1 ? ask.missingBoth : miss[0] == 'b-name' ? ask.missingName : miss.length ? ask.missingReach : ''; if (miss.length) return $('#' + miss[0]).focus();
+    const reach = v('b-reach'); if (!/^\S+@\S+\.\S{2,}$/.test(reach) && reach.replace(/\D/g, '').length < 8) { $('#b-reach').setAttribute('aria-invalid', true); $('#err').textContent = ask.badReach; return $('#b-reach').focus() }
     const need = $$('#needs input:checked').map(i => i.value).join(', ');
     const t = [`Name: ${v('b-name')}`, v('b-brand') && `Brand: ${v('b-brand')}`, need && `Needs: ${need}`, `Reach me at: ${v('b-reach')}`, v('b-note') && `\n${v('b-note')}`].filter(Boolean).join('\n');
-    $('#text').textContent = t; $('#mail').href = `mailto:hello@bombayblokes.com?subject=${encodeURIComponent('Project brief' + (v('b-brand') ? ': ' + v('b-brand') : ''))}&body=${encodeURIComponent(t)}`; $('#done').hidden = false; $('#done').focus(); location.href = $('#mail').href;
+    $('#text').textContent = t; $('#mail').href = `mailto:${copy.email}?subject=${encodeURIComponent(ask.subject + (v('b-brand') ? ': ' + v('b-brand') : ''))}&body=${encodeURIComponent(t)}`; $('#done').hidden = false; $('#done').focus(); if (!document.documentElement.dataset.draft) location.href = $('#mail').href;
   };
-  $('#copy').onclick = async e => { try { await navigator.clipboard.writeText($('#text').textContent); e.target.textContent = 'Copied' } catch { getSelection().selectAllChildren($('#text')); e.target.textContent = 'Selected, now copy' } setTimeout(() => e.target.textContent = 'Copy brief', 2200) };
+  $('#copy').onclick = async e => { try { await navigator.clipboard.writeText($('#text').textContent); e.target.textContent = ask.copied } catch { getSelection().selectAllChildren($('#text')); e.target.textContent = 'Selected, now copy' } setTimeout(() => e.target.textContent = ask.copy, 2200) };
 
   // keep an unsent brief if the page reloads
   const fields = $$('#brief input,#brief textarea');
@@ -55,14 +56,19 @@ export function mount(root) {
     set.forEach(o => { o.s *= k; if (k < 1) { o.fx = 1 / k } });
     let y = pad * .75 + (room - tot * k) / 2;
     for (const o of set) { x.font = F(o.s, o.st); y += o.s * .82; x.save(); const m = x.measureText(o.l).width, sx = Math.min(1.12, w / m); x.translate(W / 2 - m * sx / 2, y - o.s * .11); x.scale(sx, 1); x.fillText(o.l, 0, 0); x.restore() }
-    if (foot) { x.fillRect(0, H - fh, W, fh); x.fillStyle = '#fab31e'; x.font = F(fh * .56, 'normal'); x.textBaseline = 'middle'; x.fillText('Bombay Blokes', pad, H - fh * .44); x.textAlign = 'right'; x.fillText('98330 37816', W - pad, H - fh * .44) }
+    if (foot) { x.fillRect(0, H - fh, W, fh); x.fillStyle = '#fab31e'; x.font = F(fh * .56, 'normal'); x.textBaseline = 'middle'; x.fillText(says.footer, pad, H - fh * .44); x.textAlign = 'right'; x.fillText(copy.phone, W - pad, H - fh * .44) }
   }
   const canvasTex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new T.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = T.NoColorSpace; return t };
   const loadTex = u => new Promise((ok, no) => new T.TextureLoader().load(u, t => { t.anisotropy = 8; t.colorSpace = T.NoColorSpace; ok(t) }, null, no));
+  // a hoarding is 8 by 3: a picture of another shape is cropped to fill it, not stretched
+  const poster = async u => {
+    const t = await loadTex(u), { width: w, height: h } = t.image, k = 8 / 3; if (Math.abs(w / h / k - 1) < .02) return t;
+    const c = canvasTex(1600, 600), s = Math.max(1600 / w, 600 / h); c.image.getContext('2d').drawImage(t.image, 800 - w * s / 2, 300 - h * s / 2, w * s, h * s); c.needsUpdate = true; t.dispose(); return c;
+  };
 
   let brand = '';
-  const LINES = [['Turning ideas', 'into impact'], ['ROI is our finish', 'line, not likes'], ['Mumbai doesn’t', 'sleep. Nor will', 'your brand.']];
-  const paintNames = () => { $$('[data-brand]').forEach((e, i) => e.textContent = brand || (e.closest('h3') ? 'Your brand' : 'your brand')); $('#b-brand').value ||= brand; $('#up').hidden = !brand; $('#paint label').classList.toggle('vh', !!brand) };
+  const LINES = says.lines.map(rows);
+  const paintNames = () => { $$('[data-brand]').forEach(e => e.textContent = brand || e.dataset.brand); $('#b-brand').value ||= brand; $('#up').hidden = !brand; $('#paint label').classList.toggle('vh', !!brand) };
 
   /* ---------- the city ---------- */
   async function start() {
@@ -72,7 +78,7 @@ export function mount(root) {
     bin.push(() => { ink.dispose(); cvs.remove(); root.classList.remove('gl') });
     await Promise.all([`800 condensed 40px ${font}`, `800 expanded 40px ${font}`].map(f => document.fonts.load(f))).catch(() => { });
     const size = phone ? [1024, 512] : [2048, 1024], hero = [canvasTex(...size), canvasTex(...size)], end = canvasTex(...size);
-    const [stall, dabba, ...cases] = await Promise.all(['stall.webp', 'dabba.webp', 'case-scs.webp', 'case-mrblox.webp', 'case-mst.webp', 'case-supersox.webp'].map(f => loadTex('/lp/' + f)));
+    const [stall, dabba, ...cases] = await Promise.all([loadTex('/lp/stall.webp'), loadTex('/lp/dabba.webp'), ...$$('.stop .still').slice(0, 4).map(i => poster(i.getAttribute('src')))]);
     if (off.signal.aborted) return null;
     const city = makeCity({ hero, end, cases, stall, dabba }, phone), pav = makeVadaPav(font);
     bin.push(() => { for (const s of [city.scene, pav.scene]) s.traverse(o => { if (!o.isMesh) return; o.geometry.dispose(); for (const k of ['uA', 'uB']) o.material.uniforms[k]?.value.dispose(); o.material.dispose() }); release() });
@@ -82,8 +88,8 @@ export function mount(root) {
     const flip = { f: 0, busy: false, i: 0, wait: 5 }, m = city.slats.uniforms;
     letter(hero[0].image, LINES[0], true); hero[0].needsUpdate = true;
     const turn = lines => { const t = m.uB.value; letter(t.image, lines, true); t.needsUpdate = true; flip.f = 0; flip.busy = true };
-    const paintEnd = () => { letter(end.image, brand ? [brand, 'could be up here'] : ['This space', 'is yours'], true); end.needsUpdate = true }; paintEnd();
-    const paint = (name, say) => { brand = name; paintNames(); paintEnd(); if (name) { turn(['Mumbai doesn’t', 'sleep. Nor will', `${name}.`]); flip.wait = 1e9; if (say) $('#painted').textContent = `The hoarding now reads: Mumbai doesn’t sleep. Nor will ${name}.` } else { turn(LINES[0]); flip.i = 0; flip.wait = 6 } };
+    const paintEnd = () => { letter(end.image, rows(brand ? named(says.lastNamed, brand) : says.last), true); end.needsUpdate = true }; paintEnd();
+    const paint = (name, say) => { brand = name; paintNames(); paintEnd(); if (name) { turn(rows(named(says.named, name))); flip.wait = 1e9; if (say) $('#painted').textContent = `The hoarding now reads: ${rows(named(says.named, name)).join(' ')}` } else { turn(LINES[0]); flip.i = 0; flip.wait = 6 } };
 
     /* scroll keys: which board fills the view, and where on screen it sits */
     let keys = [], W, H, tall, zones = [];

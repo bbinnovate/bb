@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Bombay Blokes — Onboarding Started</title>
+    <title>Bombay Blokes | Onboarding Started</title>
   </head>
 
   <body style="margin:0; padding:0; background-color:#ffffff; -webkit-font-smoothing:antialiased;">

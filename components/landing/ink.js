@@ -11,10 +11,18 @@ export const U = {
   uBite: { value: Array.from({ length: 5 }, () => new T.Vector4(0, 0, 0, 0)) }
 };
 
-const VERT = `
+// How far a bite reaches in a direction: a sphere with a scalloped, toothy rim.
+const BITE = `uniform vec4 uBite[5];
+float reach(vec3 d, float r){ return r - .05*r*sin(atan(d.y,d.x)*8.)*smoothstep(.25,.8,length(d.xy)); }`;
+/** Turns a world point into each part's own space: bottom, thecha, vada, top. */
+export const INV = [0, 1, 2, 3].map(() => new T.Matrix4());
+const VERT = `${BITE} uniform int uI;
 in float aId; out vec3 vW, vN, vWN, vL; out vec2 vUv; out float vD; flat out float vId;
 void main(){
   vec4 w = modelMatrix * vec4(position,1.);
+#if KIND==23
+  w = vec4(uBite[uI].xyz + position*reach(position,uBite[uI].w), 1.);
+#endif
   vec4 mv = viewMatrix * w;
   vL = position; vW = w.xyz; vUv = uv; vD = -mv.z; vId = aId;
   vWN = mat3(modelMatrix) * normal; vN = mat3(viewMatrix) * vWN;
@@ -25,10 +33,15 @@ const FRAG = `
 precision highp float;
 layout(location=0) out vec4 oCol; layout(location=1) out vec4 oGeo;
 in vec3 vW, vN, vWN, vL; in vec2 vUv; in float vD; flat in float vId;
-uniform vec3 uPaper, uInk, uAccent, uSolid; uniform float uNight, uTime, uHs;
-uniform sampler2D uA, uB; uniform float uF, uShade; uniform vec4 uBite[5];
+uniform vec3 uPaper, uInk, uAccent, uSolid; const vec3 uPaper0=vec3(1.), uFried=vec3(.80,.46,.05), uToast=vec3(.96,.80,.52); uniform float uNight, uTime, uHs;
+uniform sampler2D uA, uB; uniform float uF, uShade; uniform int uI; uniform mat4 uInv[4]; ${BITE}
 float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
 float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+bool eaten(vec3 p, int skip){ for(int i=0;i<5;i++){ if(i==skip||uBite[i].w<=0.) continue; vec3 d=p-uBite[i].xyz; float l=length(d); if(l<reach(d/max(l,1e-4),uBite[i].w)) return true; } return false; }
+// is a point inside the food? These repeat the shapes built in city.js, so a cut can be filled in
+float dots(vec2 q, float r, float keep){ vec2 g=floor(q), o=vec2(h2(g),h2(g+7.))*.5+.25; return (1.-smoothstep(r,r+.07,length(fract(q)-o)))*step(keep,h2(g+3.)); }
+bool inVada(vec3 p, float k){ p.y/=.66; float r=length(p); vec3 q=p/max(r,1e-4)*1.12; return r < 1.12*k*(1.+.035*(sin(q.x*7.+q.z*3.)*sin(q.y*8.+1.)+.5*sin(q.z*11.-q.x*5.))); }
+bool inBun(vec3 p, float k, bool top){ p/=k; vec2 a=pow(abs(p.xz)/1.42,vec2(3.2258)); float r=pow(a.x+a.y,.31/.72), h=sqrt(max(0.,1.-r*r)); return r<1. && (top ? p.y>-.1*h && p.y<pow(h,.85)*.72 : p.y<.06*h && p.y>-pow(h,.6)*.4); }
 float strokes(float c, float d, float dens){
   c += sin(c*1.7+vW.y*.9+vW.x*.4)*.035*d*uHs*8.;
   float lv = log2(max(d*uHs*dens,.0001)), l0 = floor(lv), f = lv-l0, x = c/exp2(l0);
@@ -92,25 +105,25 @@ void main(){
   c = uAccent; dep = 40.; shade = 0.;
 #elif KIND==12
   c = fract(vUv.y/3.)<.5 ? uAccent : uSolid; shade = 0.; id += fract(vUv.y/3.)<.5 ? .02 : 0.;
+#elif KIND==23
+  // the cut face: the inside of a bite, wherever it passes through food
+  if(eaten(vW,uI)) discard;
+  vec3 b=(uInv[0]*vec4(vW,1.)).xyz, d=(uInv[2]*vec4(vW,1.)).xyz, t=(uInv[3]*vec4(vW,1.)).xyz; shade=0.;
+  if(inVada(d,1.)){ if(inVada(d,.91)){ c=uAccent; id=.61; hat=dots(vW.xy*7.,.1,.35); } else { c=uFried; id=.66; } }
+  else if(inVada(d,1.09)&&d.y<-.05){ c=uSolid; id=.71; }
+  else if(inBun(t,1.,true)){ bool in_=inBun(t,.95,true); c=in_||t.y<.3?uPaper0:uToast; id=in_?.76:.79; if(in_) hat=dots(vW.xy*9.+3.,.05,.45); }
+  else if(inBun(b,1.,false)){ c=uPaper0; id=.83; hat=dots(vW.xy*9.,.05,.45); }
+  else discard;
 #elif KIND>=20
-  // edible: bitten away by spheres, the cut face shows crumb
-  for(int i=0;i<5;i++){ if(uBite[i].w>0. && length(vW-uBite[i].xyz)+.05*sin(atan(vW.y-uBite[i].y,vW.x-uBite[i].x)*9.)<uBite[i].w) discard; }
-  float sp2=0.;
+  // food. A bite takes the skin away here; the cut face itself is drawn by kind 23
+  if(!gl_FrontFacing || eaten(vW,-1)) discard;
   #if KIND==20
-    c = vec3(1.);
+    c = vL.y>.34 ? uToast : uPaper0;
   #elif KIND==21
-    c = uAccent; sp2=.35;
-  #else
+    c = uFried; vec2 pq=vec2(atan(vL.z,vL.x)*6.,vL.y*8.); hat=dots(pq,.07,.45);
+  #elif KIND==22
     c = uSolid; shade=0.;
   #endif
-  if(!gl_FrontFacing){
-    id = fract(vId+.31); V=vec3(0.,0.,1.); shade=0.;
-    vec2 q=gl_FragCoord.xy*uHs*16.; vec2 g=floor(q); vec2 o=vec2(h2(g),h2(g+7.))*.6+.2;
-    hat = 1.-smoothstep(.09,.16,length(fract(q)-o)); hat*=step(.35,h2(g+3.));
-  } else if(sp2>0.){
-    vec3 q=vL*9.; vec2 pq=vec2(atan(vL.z,vL.x)*7.,vL.y*9.); vec2 g=floor(pq); vec2 o=vec2(h2(g),h2(g+9.))*.6+.2;
-    hat=(1.-smoothstep(.07,.13,length(fract(pq)-o)))*step(.5,h2(g+4.));
-  }
 #endif
   if(shade>.02){
     vec3 a=abs(N); vec2 q = a.y>.7 ? vW.xz : a.x>a.z ? vW.zy : vW.xy;
@@ -121,7 +134,7 @@ void main(){
 }`;
 
 const blank = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
-export const KIND = { paper: 0, accent: 1, solid: 2, ink: 3, map: 4, inkmap: 5, facade: 6, slats: 7, road: 8, water: 9, lamp: 10, sun: 11, kerb: 12, pav: 20, vada: 21, thecha: 22 };
+export const KIND = { paper: 0, accent: 1, solid: 2, ink: 3, map: 4, inkmap: 5, facade: 6, slats: 7, road: 8, water: 9, lamp: 10, sun: 11, kerb: 12, pav: 20, vada: 21, thecha: 22, cut: 23 };
 let cache = {};
 // called on unmount, so a later visit to the page starts clean
 export const release = () => { Object.values(cache).forEach(m => m.dispose()); cache = {}; penMat.dispose(); seed = 7 };
@@ -130,7 +143,7 @@ export function mat(kind, own) {
   const m = new T.ShaderMaterial({
     glslVersion: T.GLSL3, vertexShader: VERT, fragmentShader: FRAG, side: T.DoubleSide,
     defines: { KIND: KIND[kind] },
-    uniforms: { ...U, uA: { value: blank }, uB: { value: blank }, uF: { value: 0 }, uShade: { value: 1 }, ...own }
+    uniforms: { ...U, uA: { value: blank }, uB: { value: blank }, uF: { value: 0 }, uShade: { value: 1 }, uI: { value: 0 }, uInv: { value: INV }, ...own }
   });
   if (!own) cache[kind] = m;
   return m;

@@ -4,8 +4,11 @@ import { Reveal } from "@/legacy/ads/hooks/use-reveal";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSocial, useShared } from "@/legacy/ads/text";
 
 export function FinalCta() {
+  const t = useSocial().finalCta;
+
   return (
     <section className="container px-5 pb-20 lg:px-8 lg:pb-28">
       <Reveal>
@@ -16,26 +19,25 @@ export function FinalCta() {
           />
           <div className="relative max-w-2xl">
             <a className="mt-4 heading block ">
-              Let's make your brand worth following.
+              {t.title}
             </a>
             <p className="mt-5 max-w-xl subtitle black-text">
-              Free social audit: your profiles, your content, three competitors
-              and the first three things we'd change.
+              {t.text}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
-                href="#audit"
+                href={t.button.href}
                 className="group bg-ink text-background inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-bold transition-transform hover:-translate-y-0.5"
               >
-                Get my free audit
+                {t.button.label}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="tel:+919833037816"
+                href={t.phoneButton.href}
                 className="border-ink/25 inline-flex items-center gap-2 rounded-full border px-7 py-4 text-sm font-bold transition-colors hover:bg-background/25"
               >
                 <Phone className="h-4 w-4" />
-                Talk to a strategist
+                {t.phoneButton.label}
               </a>
             </div>
           </div>
@@ -46,6 +48,8 @@ export function FinalCta() {
 }
 
 export function Footer() {
+  const t = useShared().footer;
+
   return (
     <footer className="w-full">
       <div className="mx-auto container py-5 mt-3 ">
@@ -56,8 +60,8 @@ export function Footer() {
           <div className="hidden sm:flex justify-start relative">
             <Link href="/social-media-marketing">
               <Image
-                src="/images/bblogo.webp"
-                alt="Bombay Blokes Logo"
+                src={t.logo.src}
+                alt={t.logo.alt}
                 width={250}
                 height={60}
                 className="object-contain"
@@ -69,10 +73,10 @@ export function Footer() {
           <div className="hidden sm:flex items-center gap-5 ml-auto">
             {/* Instagram */}
             <a
-              href="https://www.instagram.com/bombay_blokes"
+              href={t.instagram.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label={t.instagram.label}
               className="text-black transition-colors duration-300 hover:text-[#FAB31E]"
             >
               <svg
@@ -94,10 +98,10 @@ export function Footer() {
 
             {/* LinkedIn */}
             <a
-              href="https://in.linkedin.com/company/bombay-blokes-digital-solutions-llp"
+              href={t.linkedin.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label={t.linkedin.label}
               className="text-black transition-colors duration-300 hover:text-[#FAB31E]"
             >
               <svg
@@ -122,10 +126,10 @@ export function Footer() {
           <div className="flex items-center lg:gap-5 gap-3 lg:hidden">
             {/* Instagram */}
             <a
-              href="https://www.instagram.com/bombay_blokes"
+              href={t.instagram.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label={t.instagram.label}
               className="text-black transition-colors duration-300 hover:text-[#FAB31E]"
             >
               <svg
@@ -147,10 +151,10 @@ export function Footer() {
 
             {/* LinkedIn */}
             <a
-              href="https://in.linkedin.com/company/bombay-blokes-digital-solutions-llp"
+              href={t.linkedin.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label={t.linkedin.label}
               className="text-black transition-colors duration-300 hover:text-[#FAB31E]"
             >
               <svg
@@ -176,8 +180,7 @@ export function Footer() {
         <div className="body4 lg:mt-6 mt-2 border-t pt-4 lg:pt-1 flex flex-col gap-4 md:flex-row md:justify-center md:items-center black-text text-sm">
           {/* Copyright */}
           <p className="text-center mt-2 body4">
-            Copyright ©{new Date().getFullYear()} Bombay Blokes. All rights
-            reserved.
+            {t.copyright.replace("{year}", String(new Date().getFullYear()))}
           </p>
         </div>
       </div>

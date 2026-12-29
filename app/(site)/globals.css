@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @source not "../../legacy";
 @source not "../(admin)";
+@source not "../../components/admin";
 @source not "../(ads)";
 @import "tw-animate-css";
 

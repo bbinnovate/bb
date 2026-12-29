@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminDB } from "@/lib/firebase-admin";
 import { sendEmail } from "@/lib/email-sender";
 import quotationTableHTML from "@/lib/quotationTableHTML";
-import { PRICE_NOTE } from "@/lib/content";
+import { live } from "@/lib/cms";
 
 
 type SubmittedCustomField = {
@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
     const safeQuote = Array.isArray(quote) ? quote : [];
     const safeTotal = typeof total === "number" ? total : 0;
     // The page shows "On request" when an answer has no price; the emails say the same.
-    const note = PRICE_NOTE[serviceCalculator] ?? "";
+    const note = (await live()).estimators.find((e) => e.slug === serviceCalculator)?.note ?? "";
     const priceText = (n: number) =>
       n > 0 ? `₹${n.toLocaleString("en-IN")}${note && ` (${note.toLowerCase().replace("gst", "GST")})`}` : "On request";
 

@@ -1,11 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import type { PAGES } from '@/content/pages';
+import { keyOf, plain } from '@/lib/cms/marks';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&/ ';
 /** Letters riffle through and settle, like a departures board. Screen readers get the plain text. */
-function Flap({ text, delay = 0 }: { text: string; delay?: number }) {
+function Flap({ text: said, delay = 0 }: { text: string; delay?: number }) {
+  const text = plain(said);
   const [shown, set] = useState(text), el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { set(text); return }
@@ -13,18 +16,18 @@ function Flap({ text, delay = 0 }: { text: string; delay?: number }) {
     const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); raf = requestAnimationFrame(run) } }); io.observe(el.current!);
     return () => { io.disconnect(); cancelAnimationFrame(raf) };
   }, [text, delay]);
-  return <span ref={el} className="relative block"><span className="sr-only">{text}</span><span aria-hidden="true" className="invisible">{text}</span><span aria-hidden="true" className="absolute inset-0">{shown}</span></span>;
+  return <span ref={el} data-cms={keyOf(said)} className="relative block"><span className="sr-only">{text}</span><span aria-hidden="true" className="invisible">{text}</span><span aria-hidden="true" className="absolute inset-0">{shown}</span></span>;
 }
 
 type Row = { id: string; title: string; category: string; team: string; when: string };
-export default function Departures({ rows, teams }: { rows: Row[]; teams: { slug: string; name: string }[] }) {
+export default function Departures({ rows, teams, t: say }: { rows: Row[]; teams: { slug: string; name: string }[]; t: typeof PAGES.careers.roles }) {
   const [on, setOn] = useState('all'), list = rows.filter(r => on == 'all' || r.category == on);
   return (
     <>
       <ToggleGroup type="single" value={on} onValueChange={v => v && setOn(v)} aria-label="Filter by team" className="mb-8">
-        {[{ slug: 'all', name: 'All roles' }, ...teams].map(t => <ToggleGroupItem key={t.slug} value={t.slug} className="border-3 border-paper hover:bg-paper hover:text-ink data-[state=on]:border-gold data-[state=on]:bg-gold data-[state=on]:text-ink">{t.name} {t.slug == 'all' ? rows.length : rows.filter(r => r.category == t.slug).length}</ToggleGroupItem>)}
+        {[{ slug: 'all', name: say.all }, ...teams].map(t => <ToggleGroupItem key={t.slug} value={t.slug} className="border-3 border-paper hover:bg-paper hover:text-ink data-[state=on]:border-gold data-[state=on]:bg-gold data-[state=on]:text-ink">{t.name} {t.slug == 'all' ? rows.length : rows.filter(r => r.category == t.slug).length}</ToggleGroupItem>)}
       </ToggleGroup>
-      <div className="mb-3 hidden grid-cols-[1.9fr_1fr_.6fr_2rem] gap-6 font-semibold lg:grid" aria-hidden="true"><span>Role</span><span>Team</span><span>Joining</span></div>
+      <div className="mb-3 hidden grid-cols-[1.9fr_1fr_.6fr_2rem] gap-6 font-semibold lg:grid" aria-hidden="true"><span>{say.role}</span><span>{say.team}</span><span>{say.joining}</span></div>
       <ul>
         {list.map((r, i) => (
           <li key={r.id} className="border-t-3 border-paper/30 last:border-b-3">

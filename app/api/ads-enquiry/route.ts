@@ -35,7 +35,7 @@ type EnquiryPayload = {
 
 function buildEmailBody(payload: EnquiryPayload) {
   const lines = [
-    "New Audit Request — Bombay Blokes",
+    "New Audit Request | Bombay Blokes",
     "",
     `Name: ${payload.name || "-"}`,
     `Phone: ${payload.phone || "-"}`,
@@ -363,7 +363,7 @@ export async function POST(req: Request) {
         },
         body: JSON.stringify({
           app_id: ONE_SIGNAL_APP_ID,
-          headings: { en: "New Audit Request — Bombay Blokes" },
+          headings: { en: "New Audit Request | Bombay Blokes" },
           contents: { en: message },
           included_segments: [ONE_SIGNAL_EMAIL_SEGMENT],
           data: payload,
@@ -375,7 +375,7 @@ export async function POST(req: Request) {
         console.error("OneSignal notification failed:", errorText);
       }
     } else {
-      console.warn("OneSignal env vars not configured — enquiry logged only.");
+      console.warn("OneSignal env vars not configured, enquiry logged only.");
       console.info(message);
     }
 

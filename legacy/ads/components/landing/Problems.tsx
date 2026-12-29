@@ -3,32 +3,20 @@
 import { outfit, poppins } from "@/legacy/fonts";
 import { motion } from "framer-motion";
 import { XCircle, CheckCircle2, ArrowRight } from "lucide-react";
-
-const problems = [
-  "Require you to spend hours on audience, ideas and copywriting - instead you focus on building your business.",
-  "Leave you unsure about your true return on investment and whether your paid spend is moving the needle.",
-  "Aimlessly test with no proven system, like other agencies or freelancers.",
-  "Leave you questioning what the next month will bring - growth or downturn.",
-  "Provide false promises on results that can be achieved without any data analysis.",
-];
-
-const solutions = [
-  "Go through data and tell you the projected ROAS for your brand and what we can do to scale.",
-  "Leave you feeling confident that every dollar of advertising spend is being maximized",
-  "Generate clear benchmarks and KPIs with in-depth, easy-to-digest reporting in real time.",
-  "Allow you to focus on what really matters - your product and your customers.",
-];
+import { usePaid } from "@/legacy/ads/text";
 
 export default function Problems() {
+  const t = usePaid().problems;
+
   return (
     <section id="transformation" className="container py-6 sm:py-8 lg:py-8 relative overflow-hidden">
       <div className="relative z-10">
 
         <div className="text-center">
             <a className=" heading block black-text">
-            What Happens When Ads Are{" "}
+            {t.title}{" "}
             <span className="text-highlight">
-              Managed Incorrectly?
+              {t.titleHighlight}
             </span>
           </a>
       
@@ -42,11 +30,11 @@ export default function Problems() {
             viewport={{ once: true }}
            className="border border-[#A1A1A1] rounded-[20px] lg:p-8 p-4 md:p-12 w-full lg:w-1/2 h-full relative overflow-hidden group hover:border-highlight/50 transition-colors" >
             <span className="block font-outfit font-[500] text-[18px] lg:text-[25px] leading-[1.2] black-text mb-8 border-b border-[#A1A1A1] pb-4">
-              WHAT WE WON’T DO
+              {t.badTitle}
             </span>
 
             <ul className="space-y-6">
-              {problems.map((prob, i) => (
+              {t.bad.map((prob, i) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0 }}
@@ -75,11 +63,11 @@ export default function Problems() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-highlight/5 rounded-[20px] blur-3xl translate-x-1/3 -translate-y-1/3"></div>
 
             <span className="block font-outfit font-[500] text-[18px] lg:text-[25px] leading-[1.2] black-text mb-8 border-b border-[#A1A1A1] pb-4 relative z-10">
-              WHAT WE WILL DO
+              {t.goodTitle}
             </span>
 
             <ul className="space-y-6 relative z-10">
-              {solutions.map((sol, i) => (
+              {t.good.map((sol, i) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0 }}

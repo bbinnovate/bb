@@ -5,12 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
+import type { PAGES } from '@/content/pages';
 import AiAnswer from './ai-answer';
 import { Button } from '@/components/ui/button';
 
-type Item = { href: string; name: string; text: string; tags: string; images: { src: string; width: number; height: number }[] };
+type Item = { href: string; name: string; inSentence: string; text: string; tags: string; at?: string; images: { src: string; width: number; height: number; alt: string }[] };
 // The six services as stops on a vertical line. On wide screens the picture beside it changes at each stop.
-export default function ServiceMap({ items }: { items: Item[] }) {
+export default function ServiceMap({ items, button, ai }: { items: Item[]; button: string; ai: typeof PAGES.servicePage.aiAnswer }) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger); const mm = gsap.matchMedia();
@@ -29,15 +30,15 @@ export default function ServiceMap({ items }: { items: Item[] }) {
           <li key={s.href} className="stop relative flex flex-col justify-center py-14 pr-pad pl-16 lg:min-h-[76vh] lg:py-10">
             <span aria-hidden="true" className="absolute left-0 hidden size-7.5 rounded-full border-8 border-ink bg-paper lg:block" />
             <h2 className="mid"><Link href={s.href} className="no-underline hover:underline">{s.name}</Link></h2>
-            {s.images[0] ? <Image {...s.images[0]} alt="" sizes="92vw" className="mt-5 h-auto w-full border-3 border-ink lg:hidden" /> : <AiAnswer className="mt-5 border-3 border-ink lg:hidden" />}
+            {s.images[0] ? <Image {...s.images[0]} sizes="92vw" className="mt-5 h-auto w-full border-3 border-ink lg:hidden" /> : <AiAnswer t={ai} className="mt-5 border-3 border-ink lg:hidden" />}
             <p className="mt-4 max-w-[27em] text-xl leading-snug">{s.text}</p>
-            <p className="mt-3 font-bold condensed">{s.tags}</p>
-            <Button asChild variant="ink" className="mt-6 h-auto max-w-full self-start py-2 whitespace-normal"><Link href={s.href}>See how we do {s.name.replace(/^(Web|Design|Performance|Social)/, m => m.toLowerCase())}</Link></Button>
+            <p data-cms={s.at} className="mt-3 font-bold condensed">{s.tags}</p>
+            <Button asChild variant="ink" className="mt-6 h-auto max-w-full self-start py-2 whitespace-normal"><Link href={s.href}>{button} {s.inSentence}</Link></Button>
           </li>
         ))}
       </ol>
       <div className="sticky top-18 hidden h-[calc(100vh-72px)] border-l-3 border-ink lg:block" aria-hidden="true">
-        {items.map((s, i) => <div key={s.href} className={`pic absolute inset-0 grid ${s.images.length ? 'grid-rows-2' : ''}`} style={{ zIndex: i, clipPath: i ? 'inset(100% 0 0 0)' : undefined }}>{!s.images.length && <AiAnswer />}{s.images.map((m, k) => <Image key={m.src} {...m} alt="" sizes="50vw" className={`size-full min-h-0 object-cover ${k ? 'border-t-3 border-ink' : ''}`} />)}</div>)}
+        {items.map((s, i) => <div key={s.href} className={`pic absolute inset-0 grid ${s.images.length ? 'grid-rows-2' : ''}`} style={{ zIndex: i, clipPath: i ? 'inset(100% 0 0 0)' : undefined }}>{!s.images.length && <AiAnswer t={ai} />}{s.images.map((m, k) => <Image key={m.src} {...m} sizes="50vw" className={`size-full min-h-0 object-cover ${k ? 'border-t-3 border-ink' : ''}`} />)}</div>)}
       </div>
     </div>
   );

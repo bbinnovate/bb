@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-// Sends signed-out visitors to /login. The panel itself checks the account is an admin.
+// Sends signed-out visitors to /login. The page and every request behind it check the account again.
 export function middleware(req: NextRequest) {
-  if (req.cookies.get('firebase-auth')?.value) return NextResponse.next();
+  if (req.cookies.get('bb-cms')?.value) return NextResponse.next();
   const res = NextResponse.redirect(new URL('/login', req.url));
   res.headers.set('Cache-Control', 'private, no-store'); // a cached redirect would stick after signing in
   return res;

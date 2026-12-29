@@ -4,24 +4,23 @@ import { NextStation } from '@/components/site/footer';
 import Hero from '@/components/site/hero';
 import Page from '@/components/site/page';
 import WorkGrid from '@/components/site/work-grid';
-import { after, STATIONS } from '@/content/stations';
-import { cases, pageMeta } from '@/lib/content';
+import { content } from '@/lib/cms';
+import { after } from '@/lib/cms/paths';
+import { pageMeta } from '@/lib/content';
 
-// The strongest results lead, then one from each service in turn so the wall stays varied.
-const LEAD = ['performance-marketing/scssports', 'website-development/mysuittailor', 'social-media-marketing/manbafinance', 'performance-marketing/chatterboxlabels'];
-const key = (c: { service: string; slug: string }) => `${c.service}/${c.slug}`;
-const rest = cases.filter(c => !LEAD.includes(key(c))), turn = (c: (typeof cases)[number]) => rest.filter(x => x.service == c.service).indexOf(c);
-const order = [...LEAD.map(k => cases.find(c => key(c) == k)!), ...[...rest].sort((a, b) => turn(a) - turn(b))];
-
-export const metadata = pageMeta('work', '/work');
-export default function Work() {
+export const generateMetadata = async () => pageMeta((await content()).page.work.seo, '/work');
+export default async function Work() {
+  const { page, cases, services } = await content(), t = page.work, key = (c: { service: string; slug: string }) => `${c.service}/${c.slug}`;
+  // The ones chosen in the CMS lead, then one from each service in turn so the wall stays varied.
+  const lead = t.first.flatMap(k => cases.find(c => key(c) == k) ?? []), rest = cases.filter(c => !lead.includes(c)), turn = (c: (typeof cases)[number]) => rest.filter(x => x.service == c.service).indexOf(c);
+  const order = [...lead, ...[...rest].sort((a, b) => turn(a) - turn(b))];
   return (
     <Page tone="gold">
-      <Hero turn={-.24} station={STATIONS.work} next="Clients">
-        <div className="flex flex-wrap items-center justify-between gap-6"><p className="mid max-w-[15em]">Transforming creative brands into digital success stories</p><Button asChild variant="ink"><Link href="/investment-estimate-guide">Get estimates</Link></Button></div>
+      <Hero turn={-.24} station={t.board} next={t.train}>
+        <div className="flex flex-wrap items-center justify-between gap-6"><p className="mid max-w-[15em]">{t.intro.title}</p><Button asChild variant="ink"><Link href={t.intro.button.href}>{t.intro.button.label}</Link></Button></div>
       </Hero>
       <section data-tone="light" aria-label="Case studies" className="border-t-3 border-ink bg-paper px-pad pb-gap">
-        <WorkGrid items={order.map(({ service, slug, client, hero, line }) => ({ service, slug, client, hero, line }))} />
+        <WorkGrid items={order.map(({ service, slug, client, hero, line }) => ({ service, slug, client, hero, line }))} names={Object.fromEntries(services.map(s => [s.slug, s.name]))} all={t.all} />
       </section>
       <NextStation to={after('work')} />
     </Page>

@@ -2,61 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-
-const reels = [
-  {
-    video: "/video/reel-1.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DZuRfSsvEof/?igsh=bWlqMXpucjBmbWsy",
-  },
-  {
-    video: "/video/reel-2.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DYFcA2qv3CV/?igsh=MXA5NWZjcGV5Zmdvdw%3D%3D",
-  },
-  {
-    video: "/video/reel-17.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DYAQRZsMA7z/?igsh=ODh0b3p1dGJ1N282",
-  },
-  {
-    video: "/video/reel-4.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DXKQ-ZPjCi3/?igsh=Z3Z3NDA0a2xwYzFv",
-  },
-  {
-    video: "/video/reel-5.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/Db7ys70sYA-/?igsh=enF4bGc2ZTN3bm45",
-  },
-  {
-    video: "/video/reel-6.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DaiVrops7bs/?igsh=MWs2dDRqeXowaGZ1aw%3D%3D",
-  },
-  {
-    video: "/video/reel-7.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DYT6QN_PWEj/?igsh=cmswaWM0a3R5ODh6",
-  },
-  {
-    video: "/video/reel-8.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DZatpOdshm1/?igsh=eXhpdW0wa2I3dGM2",
-  },
-  {
-    video: "/video/reel-16.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DaVRKrlskrn/?igsh=MWp1N2g0bHZ4cWJiMw%3D%3D",
-  },
-  {
-    video: "/video/reel-15.mp4",
-    reelUrl:
-      "https://www.instagram.com/reel/DY17VFbPGKc/?igsh=azRiZGs4cHNlY3gw",
-  },
-];
+import { beside } from "@/lib/cms/marks";
+import { useSocial } from "@/legacy/ads/text";
 
 export function CreativeWall() {
+  const t = useSocial().creativeWall;
+  const reels = t.reels;
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const trackRef = useRef<HTMLDivElement>(null);
@@ -69,7 +20,7 @@ export function CreativeWall() {
 
   const isPausedRef = useRef(false);
 
-  const maxIndex = reels.length - 3;
+  const maxIndex = Math.max(0, reels.length - 3);
 
   const measureSlider = () => {
     const track = trackRef.current;
@@ -211,7 +162,7 @@ export function CreativeWall() {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [reels.length]);
 
   return (
     <section
@@ -224,16 +175,15 @@ export function CreativeWall() {
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="mx-auto text-center">
   <p className="text-eyebrow subtitle">
-    The work
+    {t.eyebrow}
   </p>
 
   <a className="mx-auto mt-3 block heading">
-    Scroll the feed, not the pitch deck.
+    {t.title}
   </a>
 
   <p className="mx-auto mt-3 max-w-xl subtitle black-text">
-    A slice of the content we plan, shoot and publish every week
-    for brands across beauty, fashion, food, home and fitness.
+    {t.text}
   </p>
 </div>
 
@@ -246,7 +196,7 @@ export function CreativeWall() {
             <div className="flex gap-2">
               <button
                 type="button"
-                aria-label="Previous reel"
+                aria-label={t.previousButton}
                 onClick={previousSlide}
                 className="grid h-11 w-11 place-items-center rounded-full border bg-background transition-all duration-300 hover:bg-secondary active:scale-95"
               >
@@ -255,7 +205,7 @@ export function CreativeWall() {
 
               <button
                 type="button"
-                aria-label="Next reel"
+                aria-label={t.nextButton}
                 onClick={nextSlide}
                 className="grid h-11 w-11 place-items-center rounded-full border bg-background transition-all duration-300 hover:bg-secondary active:scale-95"
               >
@@ -276,7 +226,7 @@ export function CreativeWall() {
           >
             {[...reels, ...reels].map((reel, index) => (
               <div
-                key={`${index}-${reel.reelUrl}`}
+                key={`${index}-${reel.video}`}
                 className="
                   w-[72%]
                   shrink-0
@@ -290,6 +240,7 @@ export function CreativeWall() {
                 
                   <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-black shadow-sm">
                     <video
+                      data-cms={beside(t.title, `reels.${index % reels.length}.video`)}
                       src={reel.video}
                       autoPlay
                       muted
@@ -312,7 +263,7 @@ export function CreativeWall() {
               <button
                 key={index}
                 type="button"
-                aria-label={`Go to slide ${index + 1}`}
+                aria-label={t.dotButton.replace("{number}", String(index + 1))}
                 onClick={() => {
                   measureSlider();
 
