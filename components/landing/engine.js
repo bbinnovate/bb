@@ -15,11 +15,8 @@ export function mount(root, copy) {
 
   /* ---------- page parts that do not need the city ---------- */
 
-  const sheet = $('#sheet'), mb = $('#menu');
   // in-page links glide, without setting scroll-behavior for the whole site
-  on(root, 'click', e => { const a = e.target.closest('a[href^="#"]'), t = a && $(a.getAttribute('href')); if (!t) return; e.preventDefault(); if (sheet.open) sheet.close(); t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); if (a.classList.contains('skip')) { t.tabIndex = -1; t.focus({ preventScroll: true }) } });
-  mb.onclick = () => { sheet.showModal(); mb.setAttribute('aria-expanded', 'true') };
-  $('#shut').onclick = () => sheet.close(); sheet.onclose = () => mb.setAttribute('aria-expanded', 'false');
+  on(root, 'click', e => { const a = e.target.closest('a[href^="#"]'), t = a && $(a.getAttribute('href')); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); if (a.classList.contains('skip')) { t.tabIndex = -1; t.focus({ preventScroll: true }) } });
 
   const strip = $('#strip'), go = d => strip.scrollBy({ left: d * strip.clientWidth * .6, behavior: calm ? 'auto' : 'smooth' });
   $$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));

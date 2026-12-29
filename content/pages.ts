@@ -29,7 +29,7 @@ export const PAGES = {
       links: [link('Instagram', 'https://www.instagram.com/bombay_blokes'), link('LinkedIn', 'https://in.linkedin.com/company/bombay-blokes-digital-solutions-llp'), link('Blogs', '/blogs'), link('Client registration', '/client-registration'), link('Privacy policy', '/privacy'), link('Terms and conditions', '/terms')],
       copyright: '© 2026 Bombay Blokes. All rights reserved.'
     },
-    logos: { dark: pic('/lp/logo-ink.webp', 'Bombay Blokes'), light: pic('/lp/logo-paper.webp', 'Bombay Blokes'), onGold: pic('/lp/logo-gold.webp', 'Bombay Blokes') },
+    logos: { dark: pic('/lp/logo-ink.svg', 'Bombay Blokes'), light: pic('/lp/logo-paper.svg', 'Bombay Blokes'), onGold: pic('/lp/logo-gold.svg', 'Bombay Blokes') },
     nextStation: { mr: 'पुढील स्टेशन', hi: 'अगला स्टेशन', en: 'Next station' },
     askBar: { start: link('Start a project', '/contactus'), estimate: 'Estimate the cost' }
   },

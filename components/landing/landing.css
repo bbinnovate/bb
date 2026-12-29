@@ -4,7 +4,6 @@
 .lp :where(h1, h2, h3, p, a, b, span, li, dt, dd, label, legend, input, textarea, button, pre, figcaption) { font-family: inherit; color: inherit; }
 .lp { position: relative; isolation: isolate; width: 100%; }
 .lp a { text-decoration: underline; }
-.lp dialog::backdrop { background: none; }
 .lp #city canvas { display: block; width: 100%; height: 100%; }
 .lp { --gold:#fab31e; --black:#12100c; --white:#fff; --paper:#fff; --ink:#12100c; --accent:#fab31e; --pad:clamp(18px,4vw,64px); --big:clamp(2.5rem,6.4vw,6.4rem) }
 .lp * { box-sizing:border-box; min-width:0 }
@@ -54,11 +53,6 @@
 .lp #head[data-tone=dark] .btn:hover,.lp #head[data-tone=gold] .btn:hover { background:var(--white); color:var(--black) }
 .lp #head .menu:hover { background:var(--black); color:var(--white); border-color:var(--black) }
 .lp #head[data-tone=dark] .menu:hover { background:var(--white); color:var(--black); border-color:var(--white) }
-.lp #sheet { width:100%; max-width:none; height:100%; max-height:none; margin:0; border:0; padding:14px var(--pad) 40px; background:var(--gold); color:var(--black); overflow:auto }
-.lp #sheet .menu { display:block; margin-left:auto }
-.lp #sheet ul { columns:2; column-gap:40px; margin-top:4vh }
-.lp #sheet li a { display:block; padding:.16em 0; font-size:clamp(1.9rem,6vw,4.6rem); line-height:1.02; font-weight:800; font-stretch:88%; letter-spacing:-.02em; text-decoration:none }
-.lp #sheet li a:hover { text-decoration:underline }
 .lp .hero { height:100vh; height:100svh; display:flex; align-items:flex-end }
 .lp #poster { position:absolute; inset:0; z-index:-1; transition:opacity .35s }
 .lp #poster img { width:100%; height:100%; object-fit:cover; object-position:50% 55% }
@@ -222,7 +216,6 @@
 .lp .strip img { height:58vh }
 .lp #posters { grid-template-columns:repeat(2,minmax(0,1fr)) }
 .lp .line figure img { height:62vh }
-.lp #sheet ul { columns:1 }
 .lp #brief label:nth-of-type(-n+2) { grid-column:1/-1 }
 .lp footer { grid-template-columns:minmax(0,1fr) }
 }

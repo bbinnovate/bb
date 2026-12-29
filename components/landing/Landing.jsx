@@ -1,10 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- art is pre-sized webp, and the scene reads the same files */
 import Link from 'next/link';
 import { Fragment } from 'react';
+import Menu from '@/components/site/menu';
 import Rich from '@/components/site/rich';
 import { content } from '@/lib/cms';
 import { beside, plain, quiet } from '@/lib/cms/marks';
 import { size } from '@/lib/content';
+import { menuStops } from '@/lib/menu';
 import LandingRoot from './LandingRoot';
 import './landing.css';
 
@@ -15,7 +17,7 @@ const Go = ({ l, className }) => l.href.startsWith('/') ? <Link className={class
 const Brand = ({ text, word }) => { const [a, b = ''] = text.split('{brand}'); return <>{a}<span data-brand={plain(word)}>{word}</span>{b}</> };
 
 export default async function Landing() {
-  const { page: { home: t, site } } = await content(), { nav, hero, results, services, studios, ai, clients, about, brief } = t;
+  const { page } = await content(), { home: t, site } = page, { nav, hero, results, services, studios, ai, clients, about, brief } = t;
   // what the 3D scene and the brief form need to say
   const copy = JSON.parse(plain(JSON.stringify({ hoarding: t.hoarding, phone: site.contact.phone, email: site.contact.email, play: studios.play, pause: studios.pause, brief })));
   return (
@@ -29,15 +31,8 @@ export default async function Landing() {
           {nav.links.map((l, i) => <a key={i} href={l.href}>{l.label}</a>)}
         </nav>
         <a className="btn small" href="#start">{nav.button}</a>
-        <button id="menu" className="menu" type="button" aria-expanded="false" aria-controls="sheet">{site.header.menuButton}</button>
+        <Menu stops={menuStops(page)} logo={quiet(size(site.logos.onGold))} open={site.header.menuButton} close={site.header.closeButton} contact={site.contact} className="menu" />
       </header>
-
-      <dialog id="sheet" data-lenis-prevent aria-label="Menu">
-        <button type="button" className="menu" id="shut">{site.header.closeButton}</button>
-        <ul>
-          {site.menu.map((l, i) => <li key={i}><Go l={l} /></li>)}
-        </ul>
-      </dialog>
 
       <main>
       <section className="see hero" id="top" data-tone="scene">
