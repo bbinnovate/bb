@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
       : "None";
 
     // 🔥 SAVE TO FIRESTORE
-    await adminDB.collection("clientApplications").add({
+    await adminDB().collection("clientApplications").add({
       companyName,
       industry,
       gstin: gstin || "",

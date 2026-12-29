@@ -452,7 +452,7 @@ subject: `Job Application - ${ticketName ? formatName(ticketName) : ticketName} 
     });
 
     // ===== Save to Firestore =====
-    await addDoc(collection(db, "careerApplications"), {
+    await addDoc(collection(db(), "careerApplications"), {
       name: ticketName,
       email,
       phone,

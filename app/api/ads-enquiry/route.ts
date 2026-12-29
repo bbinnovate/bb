@@ -220,7 +220,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const emailPattern = /^[\w-.+]+@[\w-]+\.[a-z]{2,}$/i;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (!emailPattern.test(body.email)) {
       return NextResponse.json({ ok: false, error: "Invalid email address." }, { status: 400 });
     }
@@ -293,7 +293,7 @@ export async function POST(req: Request) {
     // 🔥 SAVE TO FIRESTORE DATABASE
     // ============================
     try {
-      await adminDB.collection("adsEnquiries").add({
+      await adminDB().collection("adsEnquiries").add({
         ...payload,
         createdAt: FieldValue.serverTimestamp(),
       });

@@ -25,7 +25,7 @@ export async function uploadFileToFirebase(
     const uniqueFilename = `${timestamp}_${sanitizedFilename}`;
 
     // Create a reference to the file location
-    const storageRef = ref(storage, `${folder}/${uniqueFilename}`);
+    const storageRef = ref(storage(), `${folder}/${uniqueFilename}`);
 
     // Upload the file
     const uploadResult: UploadResult = await uploadBytes(storageRef, file, {

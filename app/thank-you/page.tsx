@@ -1,32 +1,11 @@
-import React from 'react'
-import Thankyou from '../components/Thankyou'
-import Navbar from '../components/Navbar'; 
-import Footer from '../components/Footer';
-import Taxi from '../components/Taxi';
+import Link from 'next/link';
+import { NextStation } from '@/components/site/footer';
+import Hero from '@/components/site/hero';
+import Page from '@/components/site/page';
+import { STATIONS } from '@/content/stations';
+import { pageMeta } from '@/lib/content';
 
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Thank You | Bombay Blokes",
-  description:
-    "Thank you for reaching out to Bombay Blokes. Your submission has been received successfully and our team will get back to you shortly.",
-};
-
-
-const Index = () => {
-  return (
-    <div>
-        <Taxi/>
-        <Navbar />
-        <Thankyou />
-        <Footer />      
-    </div>
-
-
-
-
-    
-  )
+export const metadata = { ...pageMeta('thank-you', '/thank-you'), robots: { index: false } };
+export default function Thanks() {
+  return <Page tone="gold"><Hero short station={STATIONS.thanks} next="Your brand"><p className="mid">You’re officially on our radar</p><p className="lede mt-4 max-w-[32em]">We have your request. Expect to hear from our team within 24 hours. In a hurry? Call <a className="font-bold" href="tel:+919833037816">98330 37816</a> or look through <Link className="font-bold" href="/work">our work</Link>.</p></Hero><NextStation to="work" /></Page>;
 }
-
-export default Index

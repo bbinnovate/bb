@@ -1,38 +1,30 @@
-import Navbar from "../components/Navbar";
-import Firstsection from "../components/Blogs/Firstsection";
-import SecondSection from "../components/Blogs/SecondSection";
-import SeventhSection from "../components/ServicesInternal/WebsiteDesign/SeventhSection";
-import Footer from "../components/Footer";
-import Taxi from "../components/Taxi";
-import SmoothScroll from "@/app/components/SmoothScroll";
-import { Metadata } from "next";
-import { getPublishedBlogs } from "@/lib/server-data";
+import Image from 'next/image';
+import Link from 'next/link';
+import { NextStation } from '@/components/site/footer';
+import Hero from '@/components/site/hero';
+import Page from '@/components/site/page';
+import { STATIONS } from '@/content/stations';
+import { getPosts, type Post } from '@/lib/cms';
+import { pageMeta } from '@/lib/content';
+import { day, topic } from '@/lib/format';
 
-// Blog records come from Firestore. Render this route per request so the
-// HTML returned by View Source always contains the current records instead of
-// a build-time snapshot.
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const metadata = pageMeta('blogs', '/blogs');
+export const revalidate = 300;
+const Line = ({ p }: { p: Post }) => <span className="mt-3 block font-semibold">{topic(p.category)}, {day(p.scheduledAt.seconds)}</span>;
 
-export const metadata: Metadata = {
-  title: "Blogs | Digital Agency | Bombay Blokes",
-  description:
-    "Bombay Blokes is a leading digital marketing company in Mumbai, our blogs are well- researched in the field of digital marketing",
-};
-
-export default async function BlogsPage() {
-  const initialBlogs = await getPublishedBlogs();
-
+export default async function Blogs() {
+  const posts = await getPosts(), fresh = posts[0] && Date.now() / 1000 - posts[0].scheduledAt.seconds < 200 * 86400; // a recent post leads; if there is none, the one that doesn’t date does
+  const first = (!fresh && posts.find(p => p.slug == 'the-untold-story-of-bombay')) || posts[0], rest = posts.filter(p => p != first);
   return (
-    <div>
-      <SmoothScroll>
-        <Taxi />
-        <Navbar />
-        <Firstsection />
-        <SecondSection initialBlogs={initialBlogs} />
-        <SeventhSection />
-        <Footer />
-      </SmoothScroll>
-    </div>
+    <Page>
+      <Hero short station={STATIONS.blogs} next="Cost estimator"><p className="mid max-w-[16em]">Something to read on the way</p></Hero>
+      <section data-tone="light" aria-label="Posts" className="border-t-3 border-ink bg-paper px-pad py-gap">
+        {first && <Link href={`/blogs/${first.slug}`} className="group mb-gap grid items-end gap-x-10 gap-y-6 no-underline lg:grid-cols-[1.5fr_1fr]"><Image src={first.imageUrl} width={1600} height={900} priority alt="" sizes="(max-width:1023px) 92vw, 56vw" className="aspect-video w-full border-3 border-ink object-cover" /><span><b className="mid block group-hover:underline">{first.title}</b><Line p={first} /></span></Link>}
+        <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map(p => <li key={p.slug}><Link href={`/blogs/${p.slug}`} className="group block no-underline"><Image src={p.imageUrl} width={800} height={500} alt="" sizes="(max-width:639px) 92vw, 31vw" className="aspect-[8/5] w-full border-3 border-ink object-cover" /><b className="small-h mt-4 block text-balance group-hover:underline">{p.title}</b><Line p={p} /></Link></li>)}
+        </ul>
+      </section>
+      <NextStation to="estimate" />
+    </Page>
   );
 }

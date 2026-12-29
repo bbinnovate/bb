@@ -1,24 +1,13 @@
-import { getApps, initializeApp, cert } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import { cert, getApps, initializeApp } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
 
-let adminApp;
-
-if (!getApps().length) {
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
-    throw new Error("❌ FIREBASE_SERVICE_ACCOUNT env variable is missing");
+// Connects on the first request, not on import, so the site still builds without the key.
+export function adminDB() {
+  if (!getApps().length) {
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+    if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT is missing');
+    const a = JSON.parse(raw);
+    initializeApp({ credential: cert({ projectId: a.project_id, clientEmail: a.client_email, privateKey: a.private_key.replace(/\\n/g, '\n') }) });
   }
-
-  const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-
-  adminApp = initializeApp({
-    credential: cert({
-      projectId: serviceAccount.project_id,
-      clientEmail: serviceAccount.client_email,
-      privateKey: serviceAccount.private_key.replace(/\\n/g, "\n"),
-    }),
-  });
-} else {
-  adminApp = getApps()[0];
+  return getFirestore();
 }
-
-export const adminDB = getFirestore(adminApp);

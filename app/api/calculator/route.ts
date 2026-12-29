@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminDB } from "@/lib/firebase-admin";
 import { sendEmail } from "@/lib/email-sender";
 import quotationTableHTML from "@/lib/quotationTableHTML";
+import { PRICE_NOTE } from "@/lib/content";
 
 
 type SubmittedCustomField = {
@@ -108,6 +109,10 @@ export async function POST(request: NextRequest) {
     ===================================================== */
     const safeQuote = Array.isArray(quote) ? quote : [];
     const safeTotal = typeof total === "number" ? total : 0;
+    // The page shows "On request" when an answer has no price; the emails say the same.
+    const note = PRICE_NOTE[serviceCalculator] ?? "";
+    const priceText = (n: number) =>
+      n > 0 ? `₹${n.toLocaleString("en-IN")}${note && ` (${note.toLowerCase().replace("gst", "GST")})`}` : "On request";
 
     if (!serviceCalculator) {
       return NextResponse.json(
@@ -128,7 +133,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const collectionRef = adminDB.collection("calculatorApplications");
+    const collectionRef = adminDB().collection("calculatorApplications");
 
     /* =====================================================
        CREATE / UPDATE FIRESTORE
@@ -456,9 +461,7 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
                       <table width="100%" style="font-size:14px;">
   <tr>
     <td style="padding:6px 0;">
-      <td style="padding:8px; text-align:left; font-weight:bold; font-size:20px;">₹${Number(safeTotal).toLocaleString(
-                "en-IN"
-              )}</td>
+      <td style="padding:8px; text-align:left; font-weight:bold; font-size:20px;">${priceText(safeTotal)}</td>
     </td>
   </tr>
 
@@ -485,7 +488,7 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
                   <!-- Work CTA -->
                   <tr>
                      <td style="padding-top:10px; padding-bottom:10px;">
-                      <p style="margin:0; font-size:18px; font-weight:700;">Since you’re interested in Website, here is our Portfolio:</p>
+                      <p style="margin:0; font-size:18px; font-weight:700;">Here is our Portfolio:</p>
                       
 
                       <table cellpadding="0" cellspacing="0" style="margin-top:6px;">
@@ -630,10 +633,8 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
          <p><strong>Message/Link:</strong> ${message ? escapeHTML(message.trim().charAt(0).toUpperCase() + message.trim().slice(1)) : "N/A"}</p>
           <p><strong>Service:</strong> ${serviceNameTitle}</p>
           ${additionalDetailsHTML}
-          <p><strong>Final Price:</strong> ₹${Number(finalPrice).toLocaleString(
-          "en-IN"
-        )}</p>
-          ${quotationTableHTML(safeQuote, safeTotal)}
+          <p><strong>Final Price:</strong> ${priceText(Number(finalPrice) || 0)}</p>
+          ${quotationTableHTML(safeQuote, safeTotal, priceText(safeTotal))}
         `,
         fromName: "BB Forms",
         fromAddress: "hello@bombayblokes.com",

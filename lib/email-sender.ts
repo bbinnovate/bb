@@ -83,6 +83,7 @@ async function sendOneSignalEmail(
     if (response.ok) {
       return { data, error: null };
     } else {
+      console.error("OneSignal refused an email:", response.status, JSON.stringify(data.errors ?? data));
       return {
         data: null,
         error: { message: data.errors?.[0] || "Email sending failed" },

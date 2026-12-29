@@ -1,0 +1,257 @@
+/* Everything is scoped under .lp, so nothing here reaches other pages.
+   The first block undoes the site's global type styles inside the page. */
+.lp :where(*, ::before, ::after) { box-sizing: border-box; text-transform: none; letter-spacing: normal; }
+.lp :where(h1, h2, h3, p, a, b, span, li, dt, dd, label, legend, input, textarea, button, pre, figcaption) { font-family: inherit; color: inherit; }
+.lp { position: relative; isolation: isolate; width: 100%; }
+.lp a { text-decoration: underline; }
+.lp dialog::backdrop { background: none; }
+.lp #city canvas { display: block; width: 100%; height: 100%; }
+.lp { --gold:#fab31e; --black:#12100c; --white:#fff; --paper:#fff; --ink:#12100c; --accent:#fab31e; --pad:clamp(18px,4vw,64px); --big:clamp(2.5rem,6.4vw,6.4rem) }
+.lp * { box-sizing:border-box; min-width:0 }
+.lp { margin:0; color-scheme:light; background:var(--white); color:var(--black); font:400 1.125rem/1.5 var(--font-anek),"Arial Narrow",sans-serif; overflow-x:clip; -webkit-font-smoothing:antialiased }
+.lp h1,
+.lp h2,
+.lp h3,
+.lp p,
+.lp ul,
+.lp ol,
+.lp dl,
+.lp dd,
+.lp figure { margin:0; padding:0 }
+.lp ul,.lp ol { list-style:none }
+.lp h2 { font-size:var(--big); line-height:.94; font-weight:800; font-stretch:88%; letter-spacing:-.02em; text-wrap:balance }
+.lp h3 { font-size:clamp(1.7rem,2.5vw,2.4rem); line-height:1; font-weight:800; font-stretch:92%; letter-spacing:-.012em }
+.lp a { color:inherit; text-decoration-thickness:2px; text-underline-offset:.18em }
+.lp img,.lp video { display:block; max-width:100%; height:auto }
+.lp :focus-visible { outline:3px solid currentColor; outline-offset:3px }
+.lp .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.lp .skip { position:fixed; left:12px; top:-80px; z-index:20; background:var(--gold); color:var(--black); padding:12px 18px }
+.lp .skip:focus { top:12px }
+.lp .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:4px 24px 0; border:0; background:var(--gold); color:var(--black); font:700 1.1rem/1 var(--font-anek),"Arial Narrow",sans-serif; text-decoration:none; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s }
+.lp .btn.line-btn { background:none; color:inherit; box-shadow:inset 0 0 0 2px currentColor }
+.lp .btn.small { min-height:44px; padding:3px 18px 0; font-size:1rem }
+.lp .btn:hover { background:var(--white) }
+.lp .did { font-weight:600; font-stretch:90% }
+.lp #city { position:fixed; inset:0; width:100%; height:100vh; height:100lvh; z-index:0; opacity:0 }
+.lp.gl #city { opacity:1 }
+.lp main>section,.lp footer { position:relative; z-index:1 }
+.lp #head,.lp .dash,.lp .reel { border-radius:.1px; overflow:clip }
+.lp #head { position:fixed; z-index:10; inset:0 0 auto; display:flex; align-items:center; gap:clamp(14px,2vw,30px); height:72px; padding:0 var(--pad); background:var(--hp,var(--white)); color:var(--black); transition:color .3s }
+.lp #head nav { display:flex; gap:clamp(14px,1.8vw,28px); margin-left:auto; padding:0 14px }
+.lp #head nav a { font-weight:600; text-decoration:none; padding:12px 0 }
+.lp #head nav a:hover { text-decoration:underline }
+.lp .logo { display:grid; width:clamp(150px,15vw,212px); padding:7px 9px; margin-left:-9px; box-sizing:content-box }
+.lp .logo img { grid-area:1/1; transition:opacity .3s }
+.lp .logo img+img { opacity:0 }
+.lp .menu { min-height:44px; padding:3px 16px 0; border:2px solid currentColor; background:none; color:inherit; font:700 1rem/1 var(--font-anek),"Arial Narrow",sans-serif; cursor:pointer }
+.lp #head[data-tone=dark] { color:var(--white) }
+.lp #head[data-tone=dark] .logo img { opacity:0 }
+.lp #head[data-tone=dark] .logo img:nth-child(2) { opacity:1 }
+.lp #head[data-tone=gold] .logo img { opacity:0 }
+.lp #head[data-tone=gold] .logo img:nth-child(3) { opacity:1 }
+.lp #head[data-tone=gold] .btn { background:var(--black); color:var(--white) }
+.lp #head .btn:hover { background:var(--black); color:var(--white) }
+.lp #head[data-tone=dark] .btn:hover,.lp #head[data-tone=gold] .btn:hover { background:var(--white); color:var(--black) }
+.lp #head .menu:hover { background:var(--black); color:var(--white); border-color:var(--black) }
+.lp #head[data-tone=dark] .menu:hover { background:var(--white); color:var(--black); border-color:var(--white) }
+.lp #sheet { width:100%; max-width:none; height:100%; max-height:none; margin:0; border:0; padding:14px var(--pad) 40px; background:var(--gold); color:var(--black); overflow:auto }
+.lp #sheet .menu { display:block; margin-left:auto }
+.lp #sheet ul { columns:2; column-gap:40px; margin-top:4vh }
+.lp #sheet li a { display:block; padding:.16em 0; font-size:clamp(1.9rem,6vw,4.6rem); line-height:1.02; font-weight:800; font-stretch:88%; letter-spacing:-.02em; text-decoration:none }
+.lp #sheet li a:hover { text-decoration:underline }
+.lp .hero { height:100vh; height:100svh; display:flex; align-items:flex-end }
+.lp #poster { position:absolute; inset:0; z-index:-1; transition:opacity .35s }
+.lp #poster img { width:100%; height:100%; object-fit:cover; object-position:50% 55% }
+.lp.gl #poster { opacity:0 }
+.lp .hero h1 { z-index:-2 }
+.lp.gl .dash { position:fixed; left:0; bottom:0; will-change:transform }
+.lp .hero h1 { position:absolute; left:var(--pad); right:var(--pad); top:22vh; text-align:center; font-size:var(--big); line-height:.94; font-weight:800; font-stretch:88% }
+.lp.gl .hero h1 { width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.lp .dash { width:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:16px 60px; align-items:center; padding:20px var(--pad); background:var(--white); border-top:3px solid var(--black) }
+.lp .dash p { line-height:1.35 }
+.lp .offer { max-width:34em; font-size:1.25rem; font-weight:500 }
+.lp .names { margin-top:6px; font-weight:700 }
+.lp #up { font-weight:700; margin-bottom:6px; line-height:1.5!important }
+.lp #paint label { display:block; font-weight:700; margin-bottom:6px }
+.lp #paint div { display:flex }
+.lp input,.lp textarea { width:100%; min-height:52px; border:3px solid var(--black); border-radius:0; background:var(--white); color:var(--black); padding:8px 14px 5px; font:600 1.15rem/1.3 var(--font-anek),"Arial Narrow",sans-serif }
+.lp input::placeholder { color:#6b665c; opacity:1 }
+.lp #paint input { width:min(300px,46vw); border-right:0 }
+.lp #paint .btn { border:3px solid var(--black); flex:none }
+.lp #paint .btn:hover { background:var(--black); color:var(--white) }
+.lp .stop { min-height:150vh; display:flex; align-items:center; padding:0 var(--pad) }
+.lp .stop.r { justify-content:flex-end }
+.lp .still { display:none }
+.lp .card { width:min(370px,100%); background:var(--paper); color:var(--ink); border:3px solid var(--ink) }
+.lp .card h3 { background:var(--accent); color:var(--black); padding:16px 20px 10px; border-bottom:3px solid var(--ink) }
+.lp .card p { padding:10px 20px 0 }
+.lp .card .won { padding-top:16px; font-size:1.6rem; line-height:1.05; font-weight:800; font-stretch:90%; letter-spacing:-.012em; text-wrap:balance }
+.lp .card a { display:block; padding:14px 20px 16px; font-weight:700 }
+.lp .night { height:130vh; display:flex; align-items:center; justify-content:center; padding:0 var(--pad) }
+.lp .night p { color:var(--white); text-align:center; font-size:var(--big); line-height:.94; font-weight:800; font-stretch:88%; letter-spacing:-.02em; max-width:13em; text-wrap:balance; text-shadow:0 0 .25em var(--black),0 0 .5em var(--black) }
+.lp [data-brand] { overflow-wrap:anywhere }
+.lp .proof { background:var(--black); color:var(--white); padding:clamp(90px,15vh,170px) var(--pad) clamp(80px,13vh,150px) }
+.lp .proof h2 { max-width:10em }
+.lp .ledger { margin-top:clamp(36px,7vh,76px) }
+.lp .ledger li { border-top:3px solid var(--gold) }
+.lp .ledger a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1.15fr); gap:6px 32px; align-items:center; padding:20px 0 14px; text-decoration:none; transition:background .15s,color .15s,padding .15s }
+.lp .ledger a:hover { background:var(--gold); color:var(--black); padding-inline:20px }
+.lp .ledger h3 { text-wrap:balance }
+.lp .fig { font-size:clamp(2.6rem,7.2vw,7rem); line-height:.92; font-weight:800; font-stretch:80%; letter-spacing:-.02em; white-space:nowrap }
+.lp .fig b { font-weight:inherit; color:var(--gold) }
+.lp .fig i { display:inline-block; width:.5em; height:.42em; margin:0 .04em; vertical-align:.12em; background:currentColor; clip-path:polygon(0 40%,66% 40%,42% 14%,56% 0,100% 50%,56% 100%,42% 86%,66% 60%,0 60%) }
+.lp .ledger a:hover b { color:inherit }
+.lp .tally { border-top:3px solid var(--gold); padding-top:28px; display:flex; flex-wrap:wrap; gap:24px 60px; align-items:center; justify-content:space-between }
+.lp .tally p { font-size:clamp(1.3rem,1.9vw,1.75rem); line-height:1.2; font-weight:700; max-width:24em; text-wrap:balance }
+.lp .tally div { display:flex; flex-wrap:wrap; gap:12px }
+.lp .pav { padding:0 var(--pad) }
+.lp .step { min-height:100vh; display:flex; flex-direction:column; justify-content:center; max-width:min(33rem,44vw) }
+.lp .in { display:flex; flex-direction:column; align-items:flex-start; gap:14px }
+.lp .step h3 { font-size:clamp(2.3rem,4.7vw,4.6rem); line-height:.94; font-stretch:88%; letter-spacing:-.02em; text-wrap:balance }
+.lp .step p { font-size:1.3rem; line-height:1.4; max-width:27em }
+.lp .step .did { font-size:1.125rem }
+.lp .step.first { min-height:88vh }
+.lp .pav .btn { background:var(--black); color:var(--white) }
+.lp .pav .btn:hover { background:var(--white); color:var(--black) }
+.lp .go { margin-top:10px }
+.lp .studio { background:var(--black); color:var(--white) }
+.lp .reel { position:relative }
+.lp .reel video { width:100%; height:min(100vh,56vw); min-height:60vh; object-fit:cover; background:#000 }
+.lp .reel button { position:absolute; right:var(--pad); bottom:24px }
+.lp .pair { padding:clamp(40px,7vh,84px) var(--pad) clamp(70px,14vh,150px) }
+.lp .pair>div,.lp .aih { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px 60px; align-items:start }
+.lp .pair h2,.lp .aih h2 { grid-row:1/3 }
+.lp .pair .btn,.lp .aih .btn { justify-self:start }
+.lp .pair p,.lp .aih p { font-size:1.25rem; line-height:1.4 }
+.lp .ai { padding-bottom:clamp(70px,12vh,130px) }
+.lp .aih { padding:0 var(--pad) 36px }
+.lp .strip { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--pad); padding:0 var(--pad); scrollbar-width:none }
+.lp .strip::-webkit-scrollbar { display:none }
+.lp .strip img { flex:none; height:min(72vh,640px); width:auto; max-width:86vw; object-fit:cover; scroll-snap-align:start }
+.lp .arrows { display:flex; gap:10px; padding:18px var(--pad) 0 }
+.lp .wall { background:var(--white) }
+.lp .wh { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px 60px; align-items:start; padding:clamp(80px,14vh,150px) var(--pad) 44px }
+.lp .wh h2 { grid-row:1/3 }
+.lp .wh .btn { justify-self:start; background:var(--black); color:var(--white) }
+.lp .wh .btn:hover { background:var(--gold); color:var(--black) }
+.lp .wh p { font-size:1.25rem; line-height:1.4 }
+.lp #posters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+.lp #posters li { position:relative; overflow:hidden }
+.lp #posters img { width:100%; aspect-ratio:4/5; object-fit:cover }
+.lp #posters span { position:absolute; left:0; bottom:0; background:var(--white); padding:7px 12px 3px; font-weight:700; line-height:1.2 }
+.lp .line { background:var(--white); padding-top:clamp(80px,14vh,150px) }
+.lp .line h2 { padding:0 var(--pad); max-width:12em }
+.lp #stations { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); padding:0 var(--pad) }
+.lp .track { position:relative; margin:clamp(60px,10vh,110px) 0 clamp(70px,12vh,120px) }
+.lp #stations::before { content:""; position:absolute; left:0; right:0; top:92px; height:12px; background:var(--black) }
+.lp #stations li { position:relative; padding-right:18px }
+.lp #stations b { display:inline-block; background:var(--gold); border:3px solid var(--black); padding:8px 12px 3px; font-size:1.15rem; line-height:1; font-weight:800 }
+.lp #stations li::before { content:""; display:block; position:absolute; left:0; top:83px; width:30px; height:30px; border:8px solid var(--black); border-radius:50%; background:var(--white) }
+.lp #stations h3 { margin-top:96px; font-size:1.45rem }
+.lp #stations p { margin-top:8px; line-height:1.38 }
+.lp #stations .next::before { background:var(--gold) }
+.lp #stations a { font-weight:700 }
+.lp #train { position:absolute; top:52px; left:0; width:190px; height:40px; will-change:transform }
+.lp .line figure { position:relative }
+.lp .line figure img { width:100%; height:min(92vh,58vw); object-fit:cover; object-position:50% 40% }
+.lp figcaption { display:flex; flex-wrap:wrap; gap:20px 40px; align-items:center; justify-content:space-between; background:var(--black); color:var(--white); padding:26px var(--pad) }
+.lp figcaption p { font-size:clamp(1.5rem,2.8vw,2.6rem); line-height:1.05; font-weight:700; font-stretch:90% }
+.lp .last { height:170vh }
+.lp .brief { background:var(--gold); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:50px 80px; padding:clamp(70px,12vh,130px) var(--pad) }
+.lp .brief>div p { font-size:1.25rem; margin-top:18px; max-width:28em }
+.lp .brief a { font-weight:700 }
+.lp #brief { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.lp #brief>* { grid-column:1/-1 }
+.lp #brief label:nth-of-type(-n+2) { grid-column:auto }
+.lp #brief label,.lp legend { font-weight:700 }
+.lp #brief input,.lp #brief textarea { margin-top:6px; font-weight:500 }
+.lp fieldset { border:0; margin:0; padding:0 }
+.lp #needs { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px }
+.lp #needs label { position:relative; cursor:pointer }
+.lp #needs input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer }
+.lp #needs span { display:flex; align-items:center; min-height:46px; padding:4px 18px 0; border:3px solid var(--black); font-weight:700 }
+.lp #needs input:checked+span { background:var(--black); color:var(--white) }
+.lp #needs input:focus-visible+span { outline:3px solid var(--black); outline-offset:3px }
+.lp .brief .btn { background:var(--black); color:var(--white) }
+.lp .brief .btn:hover { background:var(--white); color:var(--black) }
+.lp #brief>.btn { justify-self:start }
+.lp #done .btn:hover { background:var(--gold); color:var(--black) }
+.lp #err { font-weight:700 }
+.lp #err:empty { display:none }
+.lp [aria-invalid=true] { outline:3px solid #b3140a }
+.lp #done { background:var(--white); border:3px solid var(--black); padding:22px }
+.lp #done pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; margin:14px 0 }
+.lp #done p { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+.lp footer { background:var(--black); color:var(--white); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:36px; align-items:end; padding:70px var(--pad) 34px }
+.lp footer img { width:100%; grid-column:1/-1 }
+.lp footer nav { display:flex; flex-wrap:wrap; gap:4px 26px }
+.lp footer a { padding:10px 0; font-weight:600; text-decoration:none }
+.lp footer a:hover { text-decoration:underline }
+
+@media(max-width:1000px) {
+.lp #head nav { display:none }
+.lp #head .btn { margin-left:auto }
+.lp #posters { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.lp #stations { grid-template-columns:minmax(0,1fr); gap:0 }
+.lp .track { margin-block:50px 70px }
+.lp #stations::before { left:calc(var(--pad) + 9px); right:auto; top:0; bottom:0; height:auto; width:12px }
+.lp #stations li { padding:0 0 40px 56px }
+.lp #stations li::before { top:2px }
+.lp #stations li:last-child { padding-bottom:10px }
+.lp #stations h3 { margin-top:12px; font-size:1.7rem }
+.lp #train { display:none }
+}
+
+@media(max-width:760px) {
+.lp .dash { grid-template-columns:minmax(0,1fr); padding-block:16px 20px; gap:14px }
+.lp .offer { font-size:1.06rem }
+.lp .names { font-size:1rem }
+.lp #paint input { width:auto; flex:1 }
+.lp #head { gap:8px; height:64px }
+.lp #head .btn { padding-inline:12px }
+.lp .menu { padding-inline:12px }
+.lp .logo { width:126px }
+.lp .ledger a { grid-template-columns:minmax(0,1fr); padding:16px 0 12px }
+.lp .fig { font-size:clamp(3rem,16.5vw,5rem) }
+.lp .pair>div,
+.lp .aih,
+.lp .wh,
+.lp .brief { grid-template-columns:minmax(0,1fr) }
+.lp .pair h2,.lp .aih h2,.lp .wh h2 { grid-row:auto }
+.lp .reel video { height:56vh; min-height:0 }
+.lp .strip img { height:58vh }
+.lp #posters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.lp .line figure img { height:62vh }
+.lp #sheet ul { columns:1 }
+.lp #brief label:nth-of-type(-n+2) { grid-column:1/-1 }
+.lp footer { grid-template-columns:minmax(0,1fr) }
+}
+
+@media(max-width:760px),(max-aspect-ratio:17/20) {
+.lp .stop,.lp .stop.r { align-items:flex-end; justify-content:stretch; min-height:150vh; padding-bottom:50vh }
+.lp .card { width:100% }
+.lp .card p { padding-top:10px }
+.lp .card a { padding:10px 20px 14px }
+.lp .step { max-width:none; min-height:0; height:100vh; display:block }
+.lp .step.first { min-height:0; height:62vh }
+.lp .step .in { position:sticky; top:52vh; gap:10px }
+.lp .step p { font-size:1.1rem }
+.lp .step:last-child { height:112vh }
+}
+.lp.nogl .stop { min-height:0; flex-wrap:wrap; gap:24px; padding-block:50px; background:var(--white) }
+.lp.nogl .still { display:block; width:100% }
+.lp.nogl .night { height:auto; padding-block:120px; background:var(--black) }
+.lp.nogl .step { min-height:0; height:auto; padding-block:50px; max-width:40rem }
+.lp.nogl .pav { background:var(--gold) }
+.lp.nogl .last { display:none }
+.lp.nogl .step .in { position:static }
+
+@media(prefers-reduced-motion:reduce) {
+.lp * { transition:none!important }
+}
+
+@media(max-width:380px) {
+.lp #head { gap:6px }
+.lp #head .btn,.lp .menu { padding-inline:9px; font-size:.94rem }
+.lp .logo { width:112px; padding-inline:6px }
+}

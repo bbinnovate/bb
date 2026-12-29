@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bombay Blokes website
 
-## Getting Started
-
-First, run the development server:
+Next.js 15 (App Router), Tailwind CSS 4, shadcn/ui, Lenis, GSAP, three.js. Node 22 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Put it on Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Add the environment variables in `.env.example`. The names match your current site, so copy the values from its Vercel project. Without them the site still builds, and every form shows "This didn't send" with an email fallback. The homepage form opens an email by design.
+2. Import the repo in Vercel. No build settings to change.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Google Tag Manager (GTM-KXDJ77M) loads only on the production deployment. Your current site also loads Meta and LinkedIn pixels. If those are not inside Tag Manager, add them to `app/layout.tsx`.
 
-## Learn More
+## Forms
 
-To learn more about Next.js, take a look at the following resources:
+`app/api/` is copied from the `bb` repo: `contact`, `client-registration`, `career`, `calculator`, `ads-enquiry`. They write to the same Firestore collections and send the same emails. Changes from the original:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `contact` sends the team email to hello@, bdm@ and siddique@.
+- `ads-enquiry` accepts addresses such as name@brand.co.in. The original refused them.
+- `calculator` emails say "On request" instead of ₹0, and add the monthly or one-time note.
+- `createAdmin` is left out.
+- Firebase connects on the first request, so a build works without keys. Refused emails are logged.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Not in this repo, still in `bb`: `/admin`, `/login`, `/signup`, `/paid-marketing`, `/social-media-marketing`, `/tools`.
 
-## Deploy on Vercel
+## Content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| What | Where |
+| --- | --- |
+| Jobs, posts, estimator questions | `lib/cms.ts`. It returns a December 2026 snapshot in your Firestore shapes. Swap each function body for your query to go live. |
+| Case studies, services, clients, legal | `content/*.json` |
+| Station names, day or night, platform props | `content/stations.ts` |
+| Homepage | `components/landing/` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+New images go in `public/site`. Add their size to `content/dims.json`.
+
+`lib/anek-devanagari.woff2` holds only the letters used on the current boards. After changing a Marathi or Hindi name, make it again from Anek Devanagari:
+
+```bash
+pip install fonttools brotli
+fonttools varLib.instancer AnekDevanagari.ttf wght=700 wdth=85 -o anek-700.ttf
+pyftsubset anek-700.ttf --text-file=content/stations.ts --layout-features='*' --flavor=woff2 --output-file=lib/anek-devanagari.woff2
+```
+
+## Small settings
+
+- `PRICE_NOTE` in `lib/content.ts` prints a line under each estimator's total, such as "Per month, plus GST". Blank prints nothing.
+- An estimator answer such as "Higher than 10 Lac" that has no price beside priced options shows "On request" and sends `finalPrice: 0`, as "Custom Solution" does.
+- Phone fields accept Indian mobiles, landlines and foreign numbers. Mobiles go to your API as 10 digits, as before; foreign numbers go as `+` and digits.
+- `line` in `content/cases.json` is the result shown on each work card and on the Clients page.

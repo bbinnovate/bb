@@ -1,28 +1,5 @@
-import React from 'react'
-import Navbar from '../components/Navbar'
-import SecondSection from '@/app/components/Terms-of-engagement/SecondSection'
-import Footer from '../components/Footer'
-import Taxi from '../components/Taxi'
-import SmoothScroll from '../components/SmoothScroll'
-import { Metadata } from 'next'
+import Legal from '@/components/site/legal';
+import legal from '@/content/legal.json';
 
-export const metadata: Metadata = {
-  title: "Terms & Engagement | Bombay Blokes Digital Solutions LLP",
-  description:
-    "Read the Terms & Engagement of Bombay Blokes Digital Solutions LLP to understand the rules, responsibilities, and legal obligations governing the use of our services and website.",
-};
-const Index = () => {
-  return (
-    <div>
-      <SmoothScroll> 
-        <Taxi/>
-        <Navbar />
-
-        <SecondSection/>
-        <Footer />
-      </SmoothScroll>
-    </div>
-  )
-}
-
-export default Index
+export const metadata = { title: legal.engagement.metaTitle, description: legal.engagement.metaDescription, alternates: { canonical: '/terms-of-engagement' } };
+export default function Engagement() { return <Legal kind="engagement" title="Terms of Engagement" lead="Version 1.0, last updated August 2026. These apply to every project with Bombay Blokes Digital Solutions LLP and complement your signed proposal or scope of work. By ticking the consent box when you register, you confirm that you have read, understood and agree to them." /> }

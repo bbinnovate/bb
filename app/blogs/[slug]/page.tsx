@@ -1,58 +1,32 @@
-import Navbar from "@/app/components/Navbar";
-import Footer from "@/app/components/Footer";
-import SmoothScroll from "@/app/components/SmoothScroll";
-import BlogInternal from "@/app/components/BlogInternal";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getBlogBySlug } from "@/lib/server-data";
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Blocks from '@/components/site/blocks';
+import { NextStation } from '@/components/site/footer';
+import Page from '@/components/site/page';
+import { getPost, getPosts } from '@/lib/cms';
+import { day, topic } from '@/lib/format';
 
-// A blog can be created or updated after deployment, so do not statically
-// generate this page at build time.
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
-type Props = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
-
-export async function generateMetadata(
-  { params }: Props
-): Promise<Metadata> {
-  const { slug } = await params;
-
-  const blog = await getBlogBySlug(slug);
-
-  if (!blog) {
-    return {
-      title: "Blog Not Found | Bombay Blokes",
-    };
-  }
-
- return {
-  title: `${blog.title} | Bombay Blokes`,
-  description:
-    typeof blog.description === "string"
-      ? blog.description
-      : "Read the latest from Bombay Blokes",
-};
+type P = { params: Promise<{ slug: string }> };
+export const revalidate = 300;
+export const generateStaticParams = async () => (await getPosts()).map(p => ({ slug: p.slug }));
+export async function generateMetadata({ params }: P) {
+  const p = await getPost((await params).slug); if (!p) return {};
+  const description = p.description.blocks.find(b => b.type == 'paragraph' && (b.data.text || '').length > 60)?.data.text?.replace(/<[^>]+>|&nbsp;/g, ' ').slice(0, 155).replace(/\s+\S*$/, '') || p.title;
+  return { title: `${p.title} | Bombay Blokes`, description, alternates: { canonical: `/blogs/${p.slug}` }, openGraph: { type: 'article', title: p.title, description, images: [p.imageUrl] } };
 }
 
-export default async function BlogPage({ params }: Props) {
-  const { slug } = await params;
-
-  const blog = await getBlogBySlug(slug);
-
-  if (!blog) {
-    notFound();
-  }
-
+export default async function PostPage({ params }: P) {
+  const p = await getPost((await params).slug); if (!p) notFound();
+  const all = await getPosts(), next = all[(all.findIndex(x => x.slug == p.slug) + 1) % all.length];
   return (
-    <SmoothScroll>
-      <Navbar />
-      <BlogInternal blog={blog} />
-      <Footer />
-    </SmoothScroll>
+    <Page>
+      <article>
+        <header data-tone="light" className="bg-paper px-pad pt-[clamp(120px,19vh,200px)] pb-10"><Link href="/blogs" className="text-xl font-bold underline">All posts</Link><h1 className="big mt-5 max-w-[13em]">{p.title}</h1><p className="lede mt-6">{topic(p.category)}, {day(p.scheduledAt.seconds)}</p></header>
+        <Image src={p.imageUrl} width={1600} height={800} priority alt="" sizes="100vw" className="max-h-[80vh] w-full border-y-3 border-ink object-cover" />
+        <div data-tone="light" className="grid bg-paper px-pad py-gap lg:grid-cols-[1fr_2.4fr]"><div className="lg:col-start-2"><Blocks blocks={p.description.blocks} /></div></div>
+      </article>
+      <NextStation name={next.title} href={`/blogs/${next.slug}`} />
+    </Page>
   );
 }

@@ -1,0 +1,1125 @@
+{
+  "seo": {
+    "slug": "seo",
+    "name": "SEO",
+    "service": "seo-services",
+    "metaTitle": "SEO Agency in Mumbai Pricing & Expert Guidance | Bombay Blokes",
+    "metaDescription": "Get an instant rough estimate for your SEO project, plus expert guidance to rank it right — across Google, AI Overviews, and answer engines like ChatGPT.",
+    "why": {
+      "title": "We engineer visibility on Google, and on AI",
+      "text": "SEO isn’t just about ranking on Google anymore. Every strategy we build includes technical audits, content built for search intent, and authority-building backlinks plus structured data and content architecture designed for GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization), so your brand gets surfaced by AI tools like ChatGPT, Perplexity, and Google AI Overviews, not just buried on page two."
+    },
+    "problem": {
+      "title": "Why websites never rank",
+      "text": "Without a solid SEO strategy, even the best websites remain invisible on Google.",
+      "badTitle": "SEO mistakes",
+      "bad": [
+        "Poor keyword targeting",
+        "Technical SEO issues",
+        "Thin or duplicate content",
+        "Slow website performance",
+        "Weak backlink profile",
+        "No visibility in AI search and answer engines (GEO/AEO gaps)"
+      ],
+      "goodTitle": "Our SEO strategy",
+      "good": [
+        "Comprehensive keyword research",
+        "Technical SEO optimization",
+        "High-quality content strategy",
+        "Core Web Vitals optimization",
+        "Authority-building link strategy",
+        "GEO & AEO optimization — structured content built for AI answer engines"
+      ]
+    },
+    "process": {
+      "title": "Improve rankings with SEO that drives organic growth",
+      "text": "Increase visibility, traffic, and leads through comprehensive SEO strategies focused on long term growth and sustainable search performance.",
+      "steps": [
+        {
+          "title": "Tech audit",
+          "text": "Identifying crawl errors and speed bottlenecks."
+        },
+        {
+          "title": "Keyword research",
+          "text": "Finding high intent, low competition terms."
+        },
+        {
+          "title": "On-Page SEO",
+          "text": "Optimizing titles, meta descriptions, and content."
+        },
+        {
+          "title": "Content strategy",
+          "text": "Planning blog posts and pillar pages."
+        },
+        {
+          "title": "Link building",
+          "text": "Securing high quality backlinks from niche sites."
+        },
+        {
+          "title": "Local SEO",
+          "text": "Optimizing GMB and local citations."
+        },
+        {
+          "title": "Tracking",
+          "text": "Monitoring rankings and organic traffic growth."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "questionText": "What is your primary SEO goal?",
+        "questionSubText": "",
+        "type": "Goal",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Lead Generation / Registrations",
+            "subtitle": "",
+            "price": "40000"
+          },
+          {
+            "title": "Online Organic Sales",
+            "subtitle": "",
+            "price": "50000"
+          },
+          {
+            "title": "Local Awareness / Branding",
+            "subtitle": "",
+            "price": "40000"
+          }
+        ]
+      },
+      {
+        "questionText": "What is your website’s organic traffic monthly?",
+        "questionSubText": "",
+        "type": "Traffic",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "less than 5,000",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "5,000 - 15,000",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "More than 15,000",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Not aware",
+            "subtitle": "",
+            "price": ""
+          }
+        ]
+      },
+      {
+        "questionText": "How many focused keywords do you want to target?",
+        "questionSubText": "",
+        "type": "Keywords",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "less than 40",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "40 - 100",
+            "subtitle": "",
+            "price": "10000"
+          },
+          {
+            "title": "More than 100",
+            "subtitle": "",
+            "price": "15000"
+          }
+        ]
+      },
+      {
+        "questionText": "Interesting in AEO / GEO? Appearing on AI tools?",
+        "questionSubText": "",
+        "type": "AEO / GEO",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Nope, will our Business is not on AI",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Yes, absolutely",
+            "subtitle": "",
+            "price": "10000"
+          }
+        ]
+      },
+      {
+        "questionText": "Do you require ongoing technical support to update the website?",
+        "questionSubText": "",
+        "type": "Technical Support",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "No, we have a tech team",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Yes, we need support",
+            "subtitle": "",
+            "price": "10000"
+          },
+          {
+            "title": "Not sure",
+            "subtitle": "Need Consultation",
+            "price": ""
+          }
+        ]
+      }
+    ],
+    "customFields": [],
+    "faqs": [
+      {
+        "question": "Why is SEO important for my business?",
+        "answer": "SEO helps your business rank higher on search engines, attract qualified organic traffic, and generate consistent leads without relying solely on paid advertising. It’s a long term investment that builds credibility, increases visibility, and drives sustainable business growth."
+      },
+      {
+        "question": "What SEO services does Bombay Blokes offer?",
+        "answer": "We provide end to end SEO services, including keyword research, technical SEO, on page optimization, content strategy, link building, local SEO, website audits, and ongoing performance monitoring to improve your search rankings and organic visibility."
+      },
+      {
+        "question": "How long does SEO take to show results?",
+        "answer": "SEO is a long term strategy. While timelines vary depending on your industry, website, and competition, most businesses begin seeing measurable improvements within 3–6 months, with stronger and more sustainable results achieved over time through continuous optimization."
+      },
+      {
+        "question": "Do you provide Local SEO services?",
+        "answer": "Yes. We optimize your online presence to improve visibility in local search results through Google Business Profile optimization, local keyword targeting, citation management, and location specific SEO strategies that help nearby customers discover your business."
+      },
+      {
+        "question": "How do you measure SEO success?",
+        "answer": "We measure SEO success through key performance metrics such as organic traffic, keyword rankings, search visibility, click through rates (CTR), website conversions, lead generation, and overall business growth. You’ll receive transparent reports with actionable insights."
+      },
+      {
+        "question": "Why choose Bombay Blokes for SEO?",
+        "answer": "Bombay Blokes combines technical expertise, data driven strategies, and high quality content to improve search rankings, increase organic traffic, and generate long term business growth. We focus on ranking for the keywords that matter most to your business while delivering measurable results."
+      },
+      {
+        "question": "How much does SEO actually cost?",
+        "answer": "It depends on your business goals, competition level, and the scope of work required. Use the free Investment Guide above to get an instant starting estimate based on your needs. No hidden fees and no surprise add ons."
+      },
+      {
+        "question": "What if my rankings drop?",
+        "answer": "SEO is continuously monitored—not set and forget. If rankings fluctuate due to algorithm updates or increased competition, we immediately analyze the data, identify the cause, and adjust the strategy using real ranking, traffic, and conversion insights to restore and improve performance."
+      },
+      {
+        "question": "What are GEO and AEO, and do you offer them?",
+        "answer": "Yes. GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization) are the next evolution of SEO. They focus on optimizing your content to appear in AI powered search experiences such as ChatGPT, Google AI Overviews, Perplexity, and other answer engines. We incorporate GEO and AEO best practices into every SEO strategy alongside traditional SEO to help your business stay visible as search continues to evolve."
+      }
+    ]
+  },
+  "performance-marketing-services": {
+    "slug": "performance-marketing-services",
+    "name": "Performance marketing",
+    "service": "performance-marketing",
+    "metaTitle": "Performance Marketing Agency Mumbai — Pricing & Expert Guidance | Bombay Blokes",
+    "metaDescription": "Work out what your Meta and Google ads will cost with Bombay Blokes, a performance marketing agency in Mumbai. Answer five questions for a rough estimate.",
+    "why": {
+      "title": "We engineer revenue, not just reach",
+      "text": "At Bombay Blokes, we deliver data driven performance marketing that turns ad spend into measurable business growth. From Meta Ads, Google Ads, and lead generation to conversion rate optimization (CRO), audience targeting, and ROAS focused campaigns, we continuously optimize every touchpoint to maximize ROI, increase conversions, and scale your business with complete transparency."
+    },
+    "problem": {
+      "title": "What happens when ads are managed incorrectly?",
+      "text": "Most businesses waste a significant portion of their ad budget because campaigns aren’t optimized for performance.",
+      "badTitle": "The amateur approach",
+      "bad": [
+        "Poor audience targeting wasting ad spend",
+        "High CPC due to weak ad copy",
+        "Low landing page conversion rates",
+        "No accurate tracking or attribution",
+        "Creative fatigue reducing performance"
+      ],
+      "goodTitle": "Here’s how we fix it",
+      "good": [
+        "Laser focused audience targeting",
+        "High-converting ad copy",
+        "Landing pages optimized for conversions",
+        "Transparent ROAS & CPA reporting",
+        "Continuous creative testing and optimization"
+      ]
+    },
+    "process": {
+      "title": "Mumbai’s growth-focused performance marketing agency",
+      "text": "Trusted by ambitious brands to drive customer acquisition, revenue growth, and industry leading marketing performance.",
+      "steps": [
+        {
+          "title": "Business analysis",
+          "text": "Auditing your current funnel bottlenecks."
+        },
+        {
+          "title": "Competitor analysis",
+          "text": "Reverse engineering rival strategies."
+        },
+        {
+          "title": "Audience matrix",
+          "text": "Deep dive demographic and intent targeting."
+        },
+        {
+          "title": "Campaign setup",
+          "text": "Structuring Pixel, CAPI, and tracking tags."
+        },
+        {
+          "title": "Creative testing",
+          "text": "Deploying hook driven organic style ads."
+        },
+        {
+          "title": "Optimization",
+          "text": "Daily bid adjustment based on live ROAS."
+        },
+        {
+          "title": "Scaling",
+          "text": "Vertical scaling constraints unlocked."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "questionText": "What do you want this campaign to achieve?",
+        "questionSubText": "",
+        "type": "achieve",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Lead / Registrations",
+            "subtitle": "",
+            "price": "35000"
+          },
+          {
+            "title": "Online Sales",
+            "subtitle": "",
+            "price": "35000"
+          },
+          {
+            "title": "Only Awareness / Branding",
+            "subtitle": "",
+            "price": "30000"
+          }
+        ]
+      },
+      {
+        "questionText": "Pick your preferred channels",
+        "questionSubText": "",
+        "type": "channels",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Meta Only",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Google Only",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Meta + Google",
+            "subtitle": "",
+            "price": "10000"
+          },
+          {
+            "title": "Meta + Google + Partners",
+            "subtitle": "",
+            "price": "20000"
+          }
+        ]
+      },
+      {
+        "questionText": "Monthly ad budget",
+        "questionSubText": "",
+        "type": "budget",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Upto ₹75,000",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Upto ₹3,00,000",
+            "subtitle": "",
+            "price": "10000"
+          },
+          {
+            "title": "Upto ₹10,00,000",
+            "subtitle": "",
+            "price": "25000"
+          },
+          {
+            "title": "Higher than 10 Lac",
+            "subtitle": "",
+            "price": ""
+          }
+        ]
+      },
+      {
+        "questionText": "Would you like to include Social Media Management along with your Ads campaign?",
+        "questionSubText": "",
+        "type": "include",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Sure, would love to explore",
+            "subtitle": "",
+            "price": "60000"
+          },
+          {
+            "title": "No, just ads for now",
+            "subtitle": "",
+            "price": ""
+          }
+        ]
+      },
+      {
+        "questionText": "Need Creative / Content Support",
+        "questionSubText": "",
+        "type": "Creative",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Nope, will provide assets",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Yes, needed from Agency",
+            "subtitle": "",
+            "price": "25000"
+          }
+        ]
+      }
+    ],
+    "customFields": [],
+    "faqs": [
+      {
+        "question": "How can Performance Marketing help my business grow?",
+        "answer": "Performance Marketing helps you reach the right audience, generate qualified leads, increase conversions, and maximize your return on investment. Every campaign is continuously optimized using real time data to drive measurable business growth and long term profitability."
+      },
+      {
+        "question": "Which advertising platforms do you specialize in?",
+        "answer": "We specialize in Meta Ads (Facebook & Instagram), Google Ads, YouTube Ads, LinkedIn Ads, and other leading digital advertising platforms. Our team builds platform specific strategies designed to maximize reach, engagement, and conversions."
+      },
+      {
+        "question": "How do you measure the success of a campaign?",
+        "answer": "We measure campaign performance using key metrics such as ROAS (Return on Ad Spend), Cost Per Acquisition (CPA), conversion rate, lead quality, website traffic, revenue generated, and overall return on investment."
+      },
+      {
+        "question": "How long does it take to see results from Performance Marketing?",
+        "answer": "Results vary depending on your industry, audience, competition, and campaign objectives. Most campaigns begin generating valuable insights within the first few weeks, with performance improving continuously through optimization and data driven refinements."
+      },
+      {
+        "question": "What industries does Bombay Blokes work with?",
+        "answer": "We work with startups, D2C brands, e commerce businesses, healthcare, hospitality, real estate, education, retail, lifestyle, and service based businesses, creating customized performance marketing strategies for every industry."
+      },
+      {
+        "question": "Do you manage both Meta Ads and Google Ads?",
+        "answer": "Yes. We provide complete end to end management for both Meta Ads and Google Ads, including strategy, audience research, campaign setup, creative optimization, budget management, A/B testing, conversion tracking, and ongoing performance reporting to maximize leads, sales, and ROI."
+      },
+      {
+        "question": "How much does a performance marketing campaign cost?",
+        "answer": "It depends on your business goals, target audience, advertising platforms, and campaign scope. Use the free Investment Guide above to get an instant starting estimate based on your requirements. No hidden fees and no surprise add ons."
+      },
+      {
+        "question": "What if the campaign doesn’t perform?",
+        "answer": "Every campaign is backed by transparent ROAS and CPA reporting, along with continuous testing and optimization. If something isn’t performing as expected, we quickly identify the issue, refine the strategy, and make data driven improvements instead of letting ad spend go to waste."
+      }
+    ]
+  },
+  "social-media-management": {
+    "slug": "social-media-management",
+    "name": "Social media",
+    "service": "social-media-marketing",
+    "metaTitle": "Social Media Marketing Services — Pricing & Expert Guidance | Bombay Blokes",
+    "metaDescription": "Get an instant rough estimate for managing your social media, plus expert guidance to grow it right. Built for brands across industries.",
+    "why": {
+      "title": "We build brands, not just content calendars",
+      "text": "Most agencies post content and call it a strategy. We don’t. Every social media plan is built around audience research, platform-specific content, and active community management backed by real ad-spend experience, not just creative templates."
+    },
+    "problem": {
+      "title": "Why brands stop growing",
+      "text": "Posting consistently isn’t enough. Without strategy, content rarely delivers meaningful business growth.",
+      "badTitle": "Common social media mistakes",
+      "bad": [
+        "Low engagement despite regular posting",
+        "No consistent brand identity",
+        "Content that doesn’t connect with audiences",
+        "Weak community engagement",
+        "No measurable business results"
+      ],
+      "goodTitle": "How we grow your brand",
+      "good": [
+        "Content strategies built around your audience",
+        "Strong, consistent brand positioning",
+        "Creative content that drives engagement",
+        "Active community management",
+        "Performance tracking with clear growth metrics"
+      ]
+    },
+    "process": {
+      "title": "Making brands impossible to ignore",
+      "text": "We help brands grow through strategic social media marketing, engaging content, and data driven campaigns that build awareness, strengthen communities, and drive measurable business growth.",
+      "steps": [
+        {
+          "title": "Brand audit",
+          "text": "Evaluating current social presence and voice."
+        },
+        {
+          "title": "Strategy",
+          "text": "Platform specific content pillars & planning."
+        },
+        {
+          "title": "Content creation",
+          "text": "Designing eye catching posts and videos."
+        },
+        {
+          "title": "Scheduling",
+          "text": "Automated publishing at peak engagement times."
+        },
+        {
+          "title": "Community",
+          "text": "Active engagement with followers and leads."
+        },
+        {
+          "title": "Analytics",
+          "text": "Tracking reach, engagement, and conversions."
+        },
+        {
+          "title": "Iteration",
+          "text": "Refining approach based on data insights."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "questionText": "Which platforms do you want us to manage?",
+        "questionSubText": "",
+        "type": "platforms",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "1 Platform",
+            "subtitle": "Insta",
+            "price": "60000"
+          },
+          {
+            "title": "2 Platform",
+            "subtitle": "Insta + Any 1",
+            "price": "75000"
+          },
+          {
+            "title": "3 Platform",
+            "subtitle": "Insta + Linkedin + Any 1",
+            "price": "90000"
+          }
+        ]
+      },
+      {
+        "questionText": "Frequency of posting?",
+        "questionSubText": "",
+        "type": "Frequency",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "15 Posts/Month",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "25 / month",
+            "subtitle": "",
+            "price": "10000"
+          },
+          {
+            "title": "Reels only (12)",
+            "subtitle": "",
+            "price": "15000"
+          }
+        ]
+      },
+      {
+        "questionText": "What’s your primary social media goal?",
+        "questionSubText": "",
+        "type": "goal",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Gain Followers",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Wider reach",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Generate Sales / Lead Gen",
+            "subtitle": "",
+            "price": ""
+          }
+        ]
+      },
+      {
+        "questionText": "How many days of content shoot do you require?",
+        "questionSubText": "",
+        "type": "days",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Half-Day",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Full Day",
+            "subtitle": "",
+            "price": "15000"
+          },
+          {
+            "title": "2 Days",
+            "subtitle": "",
+            "price": "25000"
+          }
+        ]
+      }
+    ],
+    "customFields": [
+      {
+        "visibility": {
+          "mode": "always"
+        },
+        "subtitle": "",
+        "placeholder": "Link",
+        "label": "Share your social media handle?",
+        "required": true,
+        "question": "Share your social media handle?",
+        "id": "custom-1781863728869",
+        "inputType": "url"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is social media marketing important for my business?",
+        "answer": "Social media helps your brand increase visibility, engage the right audience, build credibility, and drive meaningful business growth. A strong social presence creates lasting customer relationships while generating valuable leads and conversions."
+      },
+      {
+        "question": "Which social media platforms do you manage?",
+        "answer": "We manage Instagram, Facebook, LinkedIn, X (Twitter), YouTube, and other leading social platforms, creating platform specific strategies that maximize reach, engagement, and brand impact."
+      },
+      {
+        "question": "Do you create content for social media?",
+        "answer": "Yes. Our team handles everything from content strategy and creative design to copywriting, photography, videography, and short form video production, ensuring your brand remains consistent and engaging across all platforms."
+      },
+      {
+        "question": "How do you measure the success of social media campaigns?",
+        "answer": "We track key performance metrics such as reach, engagement, audience growth, website traffic, lead generation, and conversions, providing transparent reports that clearly demonstrate your return on investment."
+      },
+      {
+        "question": "Can social media marketing help generate leads and sales?",
+        "answer": "Absolutely. Our social media strategies are designed to build brand awareness, generate qualified leads, drive website traffic, increase customer engagement, and support long term business growth."
+      },
+      {
+        "question": "Why should I choose Bombay Blokes for social media marketing?",
+        "answer": "Bombay Blokes combines creative storytelling, data driven strategy, and platform expertise to create impactful social media campaigns that build communities, strengthen brand presence, and deliver measurable business results. We don’t just manage social media—we help brands grow through it."
+      },
+      {
+        "question": "How much does social media management actually cost?",
+        "answer": "It depends on the number of platforms, content requirements, posting frequency, and campaign scope. Use the free Investment Guide above to get an instant starting estimate based on your business needs. No hidden fees and no surprise add ons."
+      },
+      {
+        "question": "What if the content isn’t performing?",
+        "answer": "Every social media strategy includes ongoing performance tracking, audience insights, and continuous optimization. If content isn’t delivering the desired results, we refine the strategy, test new creative approaches, and improve performance using real data—not guesswork."
+      }
+    ]
+  },
+  "website-development-services": {
+    "slug": "website-development-services",
+    "name": "Website development",
+    "service": "website-development",
+    "metaTitle": "Website Development Pricing — Free Audit & Quote | Bombay Blokes",
+    "metaDescription": "Get a free audit of your website project — pricing, timeline, and expert guidance in 24 hours. Built for D2C, service, and retail brands across industries.",
+    "why": {
+      "title": "We engineer websites that perform, not just websites that exist",
+      "text": "Most agencies treat web development as a side service to their marketing work. We don’t. Every website goes through structured planning, clean architecture, rigorous QA, and a dedicated project manager so what you get isn’t just a deliverable, it’s a foundation built to scale with your business."
+    },
+    "problem": {
+      "title": "Why most websites fail",
+      "text": "A beautiful website means nothing if it doesn’t generate leads, build trust, or convert visitors into customers.",
+      "badTitle": "Common website problems",
+      "bad": [
+        "Outdated design that hurts credibility",
+        "Slow loading speeds increasing bounce rates",
+        "Poor mobile responsiveness across devices",
+        "Confusing navigation reducing conversions",
+        "Weak calls-to-action that fail to generate leads"
+      ],
+      "goodTitle": "How we solve them",
+      "good": [
+        "Modern UI/UX designed for conversions",
+        "Lightning-fast performance optimization",
+        "Mobile-first responsive development",
+        "Clear user journeys with intuitive navigation",
+        "Strategic CTAs that turn visitors into customers"
+      ]
+    },
+    "process": {
+      "title": "Design that speaks before you do",
+      "text": "Modern, responsive websites with intuitive UI/UX that engage users and drive business growth.",
+      "steps": [
+        {
+          "title": "Discovery call",
+          "text": "Aligning on business goals and requirements."
+        },
+        {
+          "title": "Research & planning",
+          "text": "Competitor analysis and site architecture."
+        },
+        {
+          "title": "UI/UX design",
+          "text": "Mapping user journeys & high fidelity mockups."
+        },
+        {
+          "title": "Development",
+          "text": "Building on blazing fast modern stacks."
+        },
+        {
+          "title": "Testing & QA",
+          "text": "Rigorous cross device testing."
+        },
+        {
+          "title": "Deployment",
+          "text": "Seamless handoff to production."
+        },
+        {
+          "title": "Maintenance",
+          "text": "Monthly retainer for speed & security."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "questionText": "What type of digital asset do you need?",
+        "questionSubText": "",
+        "type": "Type",
+        "isDependent": false,
+        "dependentOn": [],
+        "options": [
+          {
+            "title": "Landing Page",
+            "subtitle": "",
+            "price": "30000"
+          },
+          {
+            "title": "Business / Corporate Website",
+            "subtitle": "",
+            "price": "75000"
+          },
+          {
+            "title": "E-commerce Website",
+            "subtitle": "",
+            "price": "150000"
+          },
+          {
+            "title": "Mobile App",
+            "subtitle": "",
+            "price": "300000"
+          },
+          {
+            "title": "Custom Solution / Web Application",
+            "subtitle": "",
+            "price": ""
+          }
+        ]
+      },
+      {
+        "questionText": "How many pages do you require?",
+        "questionSubText": "",
+        "type": "Pages",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "questionIndex": 0,
+            "optionIndex": 1
+          }
+        ],
+        "options": [
+          {
+            "title": "Under 10",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "10–25",
+            "subtitle": "",
+            "price": "15000"
+          },
+          {
+            "title": "25–30",
+            "subtitle": "",
+            "price": "50000"
+          }
+        ]
+      },
+      {
+        "questionText": "What level of design do you prefer?",
+        "questionSubText": "",
+        "type": "design",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "optionIndex": 1,
+            "questionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "Professional Template",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Semi-Custom Design",
+            "subtitle": "",
+            "price": "20000"
+          },
+          {
+            "title": "Premium Custom UI/UX",
+            "subtitle": "",
+            "price": "40000"
+          }
+        ]
+      },
+      {
+        "questionText": "Who will handle content, images, and copy?",
+        "questionSubText": "",
+        "type": "Content",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "questionIndex": 0,
+            "optionIndex": 1
+          }
+        ],
+        "options": [
+          {
+            "title": "You’ll provide everything",
+            "subtitle": "",
+            "price": "0"
+          },
+          {
+            "title": "We’ll create copy + visuals",
+            "subtitle": "",
+            "price": "30000"
+          }
+        ]
+      },
+      {
+        "questionText": "How many products do you plan to list initially?",
+        "questionSubText": "",
+        "type": "Products",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "optionIndex": 2,
+            "questionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "Less than 50",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Up to 250",
+            "subtitle": "",
+            "price": "25000"
+          },
+          {
+            "title": "250 - 500",
+            "subtitle": "",
+            "price": "45000"
+          }
+        ]
+      },
+      {
+        "questionText": "What level of design do you prefer?",
+        "questionSubText": "",
+        "type": "design",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "questionIndex": 0,
+            "optionIndex": 2
+          }
+        ],
+        "options": [
+          {
+            "title": "Professional Template",
+            "subtitle": "faster & cost-efficient",
+            "price": ""
+          },
+          {
+            "title": "Custom UI/UX",
+            "subtitle": "designed from scratch",
+            "price": "45000"
+          },
+          {
+            "title": "Semi-Custom Design",
+            "subtitle": "",
+            "price": "25000"
+          }
+        ]
+      },
+      {
+        "questionText": "Which platform would you prefer? (If Business and Ecommerce website)",
+        "questionSubText": "",
+        "type": "platform",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "questionIndex": 0,
+            "optionIndex": 2
+          }
+        ],
+        "options": [
+          {
+            "title": "WordPress",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Shopify",
+            "subtitle": "",
+            "price": "30000"
+          },
+          {
+            "title": "Custom Development",
+            "subtitle": "",
+            "price": "60000"
+          }
+        ]
+      },
+      {
+        "questionText": "What level of design do you prefer?",
+        "questionSubText": "",
+        "type": "design",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "optionIndex": 0,
+            "questionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "Professional Template",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Premium Custom UI/UX",
+            "subtitle": "",
+            "price": "10000"
+          }
+        ]
+      },
+      {
+        "questionText": "Who will handle content, images, and copy?",
+        "questionSubText": "",
+        "type": "content",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "optionIndex": 2,
+            "questionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "You’ll provide everything",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "We’ll create copy + visuals",
+            "subtitle": "",
+            "price": "50000"
+          }
+        ]
+      },
+      {
+        "questionText": "Who will handle content, images, and copy?",
+        "questionSubText": "",
+        "type": "content",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "questionIndex": 0,
+            "optionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "You’ll provide everything",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "We’ll create copy + visuals",
+            "subtitle": "",
+            "price": "15000"
+          }
+        ]
+      },
+      {
+        "questionText": "Which framework would you prefer?",
+        "questionSubText": "",
+        "type": "framework",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "optionIndex": 3,
+            "questionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "Flutter",
+            "subtitle": "",
+            "price": ""
+          },
+          {
+            "title": "Native",
+            "subtitle": "",
+            "price": "60000"
+          }
+        ]
+      },
+      {
+        "questionText": "What is the primary purpose of your app?",
+        "questionSubText": "",
+        "type": "purpose",
+        "isDependent": true,
+        "dependentOn": [
+          {
+            "optionIndex": 3,
+            "questionIndex": 0
+          }
+        ],
+        "options": [
+          {
+            "title": "Informational",
+            "subtitle": "Content, Company Profile, Education, Portfolio, etc.",
+            "price": ""
+          },
+          {
+            "title": "Transactional / E-commerce",
+            "subtitle": "Bookings, Orders, Payments, Marketplace, etc.",
+            "price": "40000"
+          }
+        ]
+      }
+    ],
+    "customFields": [
+      {
+        "subtitle": "",
+        "inputType": "text",
+        "id": "custom-1781863651749",
+        "required": true,
+        "label": "Describe your requirement",
+        "question": "Describe your requirement",
+        "visibility": {
+          "optionIndex": 4,
+          "questionIndex": 0,
+          "mode": "conditional"
+        },
+        "placeholder": "Requirement"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does my business need a professionally designed website?",
+        "answer": "A professional website is often your customer’s first impression of your brand—whatever industry you’re in. It builds credibility, improves user experience, and directly impacts how many visitors convert into leads or customers."
+      },
+      {
+        "question": "Do you create custom website designs?",
+        "answer": "Yes. We design from scratch when the project calls for it. When speed matters more, we start from a proven theme and tailor it to your brand. The estimate above shows what each one costs."
+      },
+      {
+        "question": "Will my website be mobile friendly and responsive?",
+        "answer": "Absolutely. Every website we design is fully responsive, ensuring a seamless experience across desktops, tablets, and mobile devices for maximum engagement and performance."
+      },
+      {
+        "question": "Do you design websites with SEO in mind?",
+        "answer": "Yes. Our websites are built with SEO best practices, including clean site architecture, optimized page structure, fast loading speeds, and user friendly navigation to improve search engine visibility."
+      },
+      {
+        "question": "Can you redesign my existing website?",
+        "answer": "Yes. Whether your website needs a visual refresh or a complete transformation, we redesign websites to improve performance, user experience, functionality, and conversion rates while keeping your business goals at the forefront."
+      },
+      {
+        "question": "Why choose Bombay Blokes for web design?",
+        "answer": "We’ve built websites across fashion, F&B, wellness, retail, education, and service businesses—not just one industry playbook. Every project is tailored to your business goals, audience, and long term growth."
+      },
+      {
+        "question": "How much does a website actually cost?",
+        "answer": "It depends on your project scope, features, and business requirements. Use the free Investment Guide above to get an instant starting estimate based on your business type. No hidden fees and no surprise add ons."
+      },
+      {
+        "question": "What if I’m not happy with the design?",
+        "answer": "Every project includes structured revision rounds and a dedicated project manager, so you’re never stuck with a design you don’t love. We don’t move to the next stage until you’re completely satisfied and approve the design."
+      }
+    ],
+    "testimonials": [
+      {
+        "quote": "Young, energetic team with a sharp eye for modern design. Creative, fresh ideas delivered with a smooth, collaborative process.",
+        "name": "Monil Shah"
+      },
+      {
+        "quote": "BB built The Feline Foundation’s website and nailed the brief perfectly warm, impactful, and nothing like a typical non-profit site. It drives real fundraising and volunteering results.",
+        "name": "Pallavi Kamath"
+      },
+      {
+        "quote": "Incredible work on our website, especially the complex mascot animations. Patient, skilled team highly recommend for anything creative and technical.",
+        "name": "Jash Chheda"
+      },
+      {
+        "quote": "Transparent, fast, and high quality across both app development and marketing. A team that genuinely goes the extra mile and earns your trust.",
+        "name": "Akshat Adani"
+      },
+      {
+        "quote": "Helped us launch our e-commerce website from scratch with patience and expertise. Highly recommend Bombay Blokes for web development.",
+        "name": "Chirag Vora"
+      }
+    ]
+  }
+}
