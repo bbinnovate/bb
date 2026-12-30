@@ -578,9 +578,12 @@ export const PAGES = {
         "Take a look at the brands we’ve transformed. Your name could be next",
     },
     logos: {
-      names: ["JioHotstar", "Supersox", "Mr Blox", "Coella", "Teenbest"],
+      names: ["Coella", "Teenbest"],
       images: (
         [
+          [32, "JioHotstar"],
+          [33, "Supersox"],
+          [34, "Mr Blox"],
           [11, "Parle Agro"],
           [8, "Jack & Jones"],
           [16, "Vero Moda"],

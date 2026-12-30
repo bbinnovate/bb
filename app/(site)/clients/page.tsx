@@ -28,14 +28,6 @@ export default async function Clients() {
         className="bg-ink px-pad py-gap"
       >
         <ul className="grid grid-cols-3 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-6">
-          {t.logos.names.map((n, i) => (
-            <li
-              key={i}
-              className="flex h-20 items-center justify-center text-center text-[clamp(1.25rem,2vw,1.9rem)] leading-none font-extrabold text-paper condensed md:h-26"
-            >
-              {n}
-            </li>
-          ))}
           {t.logos.images.map((l, i) => (
             <li
               key={i}
@@ -46,6 +38,14 @@ export default async function Clients() {
                 sizes="200px"
                 className="max-h-full w-auto max-w-full object-contain mix-blend-screen"
               />
+            </li>
+          ))}
+          {t.logos.names.map((n, i) => (
+            <li
+              key={i}
+              className="flex h-20 items-center justify-center text-center text-[clamp(1.25rem,2vw,1.9rem)] leading-none font-extrabold text-paper condensed md:h-26"
+            >
+              {n}
             </li>
           ))}
           <li className="flex h-20 items-center justify-center md:h-26">
