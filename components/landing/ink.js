@@ -354,6 +354,9 @@ void main(){
   o=vec4(r,1.);
 }`;
 
+/** Gives the browser a turn: to scroll, tap or paint. */
+export const rest = (ms = 0) => new Promise((ok) => setTimeout(ok, ms));
+
 export class Ink {
   constructor(canvas, phone) {
     this.r = new T.WebGLRenderer({
@@ -422,6 +425,34 @@ export class Ink {
     this.rt.dispose();
     this.r.dispose();
     this.r.forceContextLoss();
+  }
+  // Shaders compile in the background and pictures go up one at a time, so the page never locks
+  // up while a scene gets ready. Three's own compileAsync throws if the page closes meanwhile.
+  async prepare(scene, cam, signal) {
+    const pics = new Set();
+    scene.traverse((o) => {
+      for (const k of ["uA", "uB"]) {
+        const t = o.material?.uniforms?.[k]?.value;
+        if (t) pics.add(t);
+      }
+    });
+    this.r.setRenderTarget(this.rt);
+    const left = this.r.compile(scene, cam);
+    this.r.setRenderTarget(null);
+    this.r.compile(this.q, this.qc).forEach((m) => left.add(m));
+    for (const t of pics) {
+      await rest();
+      if (signal.aborted) return;
+      this.r.initTexture(t);
+    }
+    for (;;) {
+      left.forEach((m) => {
+        if (this.r.properties.get(m).currentProgram.isReady()) left.delete(m);
+      });
+      if (!left.size) return;
+      await rest(10);
+      if (signal.aborted) return;
+    }
   }
   draw(scene, cam) {
     U.uHs.value = ((2 * Math.tan((cam.fov * Math.PI) / 360)) / this.h) * 6.5;

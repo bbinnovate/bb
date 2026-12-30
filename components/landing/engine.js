@@ -1,4 +1,4 @@
-import { Ink, T, U, release } from "./ink";
+import { Ink, T, U, release, rest } from "./ink";
 import { makeCity, makeVadaPav } from "./city";
 
 // Wires up the page inside `root` and returns a function that undoes all of it.
@@ -245,9 +245,10 @@ export function mount(root, copy) {
     new Promise((ok, no) =>
       new T.TextureLoader().load(
         u,
-        (t) => {
+        async (t) => {
           t.anisotropy = 8;
           t.colorSpace = T.NoColorSpace;
+          await t.image.decode().catch(() => {}); // unpack it off the main thread
           ok(t);
         },
         null,
@@ -317,11 +318,13 @@ export function mount(root, copy) {
         .map((i) => poster(i.getAttribute("src"))),
     ]);
     if (off.signal.aborted) return null;
-    const city = makeCity({ hero, end, cases, stall, dabba }, phone),
-      pav = makeVadaPav(font);
+    const city = makeCity({ hero, end, cases, stall, dabba }, phone);
+    // the second scene is further down the page: it is built once the first is up, or when reached
+    let pav;
+    const food = () => (pav ||= makeVadaPav(font));
     bin.push(() => {
-      for (const s of [city.scene, pav.scene])
-        s.traverse((o) => {
+      for (const s of [city, pav])
+        s?.scene.traverse((o) => {
           if (!o.isMesh) return;
           o.geometry.dispose();
           for (const k of ["uA", "uB"]) o.material.uniforms[k]?.value.dispose();
@@ -536,7 +539,7 @@ export function mount(root, copy) {
         b = steps[i + 1],
         u = clamp((y - a.y) / (b.y - a.y));
       const v = lerp(a.v, b.v, ease((u - 0.12) / 0.76));
-      pav.step(v, t);
+      food().step(v, t);
       const op = 1 - ease(v / 0.8);
       pcam.position.set(
         Math.sin(mouse.x * 0.5) * 9,
@@ -680,12 +683,22 @@ export function mount(root, copy) {
     }
     // with the still already on screen, take over from it. Without it, draw the scene on
     const still = $("#poster img");
+    await rest();
+    if (off.signal.aborted) return null;
+    await ink.prepare(city.scene, cam, off.signal);
+    if (off.signal.aborted) return null;
+    y = scrollY;
     measure();
     ink.u.uDraw.value =
       calm || (still.complete && still.naturalWidth) ? 1.6 : 0;
     frame(performance.now(), true);
     root.classList.add("gl");
-    const warm = setTimeout(() => {
+    const warm = setTimeout(async () => {
+      food();
+      await rest();
+      if (off.signal.aborted) return;
+      await ink.prepare(pav.scene, pcam, off.signal);
+      if (off.signal.aborted) return;
       ink.r.setRenderTarget(ink.rt);
       ink.r.render(pav.scene, pcam);
       ink.r.setRenderTarget(null);
@@ -717,7 +730,9 @@ export function mount(root, copy) {
       frame,
       ink,
       city,
-      pav,
+      get pav() {
+        return food();
+      },
       measure,
       get keys() {
         return keys;
