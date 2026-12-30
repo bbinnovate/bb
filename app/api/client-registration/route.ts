@@ -32,46 +32,50 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json(
         { error: "Missing required fields" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const agreementTimestampIST = agreementTimestamp
       ? new Intl.DateTimeFormat("en-IN", {
-        timeZone: "Asia/Kolkata",
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
-        timeZoneName: "short",
-      }).format(new Date(agreementTimestamp))
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+          timeZoneName: "short",
+        }).format(new Date(agreementTimestamp))
       : "N/A";
 
-
-    const formattedServices = services && services.length
-      ? services.length === 1
-        ? services[0]
-        : services.slice(0, -1).join(", ") + " & " + services[services.length - 1]
-      : "None";
+    const formattedServices =
+      services && services.length
+        ? services.length === 1
+          ? services[0]
+          : services.slice(0, -1).join(", ") +
+            " & " +
+            services[services.length - 1]
+        : "None";
 
     // 🔥 SAVE TO FIRESTORE
-    await adminDB().collection("clientApplications").add({
-      companyName,
-      industry,
-      gstin: gstin || "",
-      services,
-      contactPerson,
-      email,
-      phone,
-      address,
-      website: website || "",
-      termsVersion,
-      agreementTimestamp,
-      createdAt: FieldValue.serverTimestamp(),
-    });
+    await adminDB()
+      .collection("clientApplications")
+      .add({
+        companyName,
+        industry,
+        gstin: gstin || "",
+        services,
+        contactPerson,
+        email,
+        phone,
+        address,
+        website: website || "",
+        termsVersion,
+        agreementTimestamp,
+        createdAt: FieldValue.serverTimestamp(),
+      });
 
     const htmlTemplate = `
 <!DOCTYPE html>
@@ -253,7 +257,7 @@ export async function POST(request: NextRequest) {
     <strong>Website:</strong>
 
     <a 
-      href="${website || '#'}"
+      href="${website || "#"}"
       style="
         color:#555555 !important;
         text-decoration:underline !important;
@@ -398,7 +402,6 @@ export async function POST(request: NextRequest) {
 </html>
 `;
 
-
     // Send email to client
     const result = await sendEmail({
       to: email,
@@ -411,7 +414,7 @@ export async function POST(request: NextRequest) {
     if (result.error) {
       return NextResponse.json(
         { error: result.error.message },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -433,7 +436,12 @@ export async function POST(request: NextRequest) {
 
     await sendEmail({
       // to: "aryankuril09@gmail.com",
-      to: ["hello@bombayblokes.com", "bdm@bombayblokes.com", "siddique@bombayblokes.com", "accounts@bombayblokes.com"],
+      to: [
+        "hello@bombayblokes.com",
+        "bdm@bombayblokes.com",
+        "siddique@bombayblokes.com",
+        "accounts@bombayblokes.com",
+      ],
       subject: `New Client Registration - ${companyName}`,
       html: teamNotification,
       fromName: "BB Forms",
@@ -449,7 +457,7 @@ export async function POST(request: NextRequest) {
     console.error("Client registration error:", error);
     return NextResponse.json(
       { error: "Failed to process registration" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

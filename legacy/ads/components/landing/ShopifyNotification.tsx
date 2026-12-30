@@ -94,7 +94,7 @@ export default function ShopifyNotification() {
             amountText: order.amountText,
             orderId: `#${1082 + index}`,
           },
-        })
+        }),
       );
     }
   };
@@ -127,7 +127,11 @@ export default function ShopifyNotification() {
               {/* Single line text on mobile */}
               <div className="flex-1 min-w-0 truncate pr-1">
                 <p className="text-[12px] text-white/90 leading-tight truncate">
-                  <span className="font-bold text-white">{current.brand}</span> {t.textOnPhones} <span className="font-bold text-emerald-400">{current.amountText}</span>
+                  <span className="font-bold text-white">{current.brand}</span>{" "}
+                  {t.textOnPhones}{" "}
+                  <span className="font-bold text-emerald-400">
+                    {current.amountText}
+                  </span>
                 </p>
               </div>
 
@@ -184,7 +188,16 @@ export default function ShopifyNotification() {
                 </div>
 
                 <p className="text-[13.5px] text-white/90 leading-[1.35] font-normal tracking-tight">
-                  <span className="font-medium text-white">{current.brand}</span> {t.textStart} {current.itemsCount} {current.itemsCount === 1 ? t.itemOne : t.itemMany} {t.textMiddle} <span className="font-semibold text-white">{current.amountText}</span> {t.textEnd}
+                  <span className="font-medium text-white">
+                    {current.brand}
+                  </span>{" "}
+                  {t.textStart} {current.itemsCount}{" "}
+                  {current.itemsCount === 1 ? t.itemOne : t.itemMany}{" "}
+                  {t.textMiddle}{" "}
+                  <span className="font-semibold text-white">
+                    {current.amountText}
+                  </span>{" "}
+                  {t.textEnd}
                 </p>
               </div>
 

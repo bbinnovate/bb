@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.15) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(
+  threshold = 0.15,
+) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 

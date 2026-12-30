@@ -18,12 +18,8 @@ export function FinalCta() {
             className="pointer-events-none absolute -right-16 -bottom-24 h-72 w-72 rounded-full bg-accent-foreground/10 blur-3xl"
           />
           <div className="relative max-w-2xl">
-            <a className="mt-4 heading block ">
-              {t.title}
-            </a>
-            <p className="mt-5 max-w-xl subtitle black-text">
-              {t.text}
-            </p>
+            <a className="mt-4 heading block ">{t.title}</a>
+            <p className="mt-5 max-w-xl subtitle black-text">{t.text}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href={t.button.href}

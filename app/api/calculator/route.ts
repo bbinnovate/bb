@@ -4,7 +4,6 @@ import { sendEmail } from "@/lib/email-sender";
 import quotationTableHTML from "@/lib/quotationTableHTML";
 import { live } from "@/lib/cms";
 
-
 type SubmittedCustomField = {
   id?: string;
   label?: string;
@@ -58,15 +57,15 @@ const customFieldsHTML = (fields: SubmittedCustomField[]) => {
     <div style="margin-top:16px;">
       <h3>Additional Details</h3>
       ${fields
-      .map(
-        (field) => `
+        .map(
+          (field) => `
             <p>
               <strong>${escapeHTML(field.label)}:</strong>
               ${escapeHTML(field.value)}
             </p>
-          `
-      )
-      .join("")}
+          `,
+        )
+        .join("")}
     </div>
   `;
 };
@@ -110,9 +109,13 @@ export async function POST(request: NextRequest) {
     const safeQuote = Array.isArray(quote) ? quote : [];
     const safeTotal = typeof total === "number" ? total : 0;
     // The page shows "On request" when an answer has no price; the emails say the same.
-    const note = (await live()).estimators.find((e) => e.slug === serviceCalculator)?.note ?? "";
+    const note =
+      (await live()).estimators.find((e) => e.slug === serviceCalculator)
+        ?.note ?? "";
     const priceText = (n: number) =>
-      n > 0 ? `₹${n.toLocaleString("en-IN")}${note && ` (${note.toLowerCase().replace("gst", "GST")})`}` : "On request";
+      n > 0
+        ? `₹${n.toLocaleString("en-IN")}${note && ` (${note.toLowerCase().replace("gst", "GST")})`}`
+        : "On request";
 
     if (!serviceCalculator) {
       return NextResponse.json(
@@ -122,14 +125,14 @@ export async function POST(request: NextRequest) {
         },
         {
           status: 400,
-        }
+        },
       );
     }
 
     if (isFinalSubmit && !email) {
       return NextResponse.json(
         { success: false, message: "Email required for final submit" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -212,7 +215,6 @@ export async function POST(request: NextRequest) {
     /* =====================================================
        ADMIN DRAFT EMAIL (NO CONTACT DETAILS)
     ===================================================== */
-
 
     /* =====================================================
        USER EMAIL (FINAL SUBMIT ONLY)
@@ -333,7 +335,7 @@ export async function POST(request: NextRequest) {
     <td style="padding:6px 0;">
       <span style="display:inline-block; width:4px; height:4px; background:#000; border-radius:50%; margin-right:10px;"></span>
       <strong>Name:</strong>
-      <span style=" color:#555555 ; text-transform: capitalize;" >${name || 'N/A'} </span>
+      <span style=" color:#555555 ; text-transform: capitalize;" >${name || "N/A"} </span>
     </td>
   </tr>
 
@@ -341,7 +343,7 @@ export async function POST(request: NextRequest) {
     <td style="padding:6px 0;">
       <span style="display:inline-block; width:4px; height:4px; background:#000; border-radius:50%; margin-right:10px;"></span>
       <strong>Phone:</strong>
-      <span style=" color:#555555 ; text-transform: capitalize;" >${phone || 'N/A'} </span>
+      <span style=" color:#555555 ; text-transform: capitalize;" >${phone || "N/A"} </span>
     </td>
   </tr>
 
@@ -352,7 +354,7 @@ export async function POST(request: NextRequest) {
   <span style="display:inline-block; width:4px; height:4px; background:#000; border-radius:50%; margin-right:10px;"></span>
   <strong>Email:</strong>
   <a style="color:#555555 !important; text-decoration:none !important; margin-left:6px;">
-    ${email || 'N/A'}
+    ${email || "N/A"}
   </a>
 </td>
 </tr>
@@ -362,7 +364,7 @@ export async function POST(request: NextRequest) {
   <span style="display:inline-block; width:4px; height:4px; background:#000; border-radius:50%; margin-right:10px;"></span>
   <strong>Message/Link:</strong>
   <a style="color:#555555 !important; text-decoration:none !important; margin-left:6px;">
-     ${escapeHTML(message || 'N/A')}
+     ${escapeHTML(message || "N/A")}
   </a>
 </td>
 
@@ -370,8 +372,8 @@ export async function POST(request: NextRequest) {
 
 
 ${normalizedCustomFields
-            .map(
-              (field) => `
+  .map(
+    (field) => `
       <tr>
         <td style="padding:6px 0;">
           <span style="display:inline-block; width:4px; height:4px; background:#000; border-radius:50%; margin-right:10px;"></span>
@@ -379,9 +381,9 @@ ${normalizedCustomFields
           <span style="color:#555555; text-transform: capitalize;">${escapeHTML(field.value)}</span>
         </td>
       </tr>
-    `
-            )
-            .join("")}
+    `,
+  )
+  .join("")}
 
 </table>
 
@@ -396,7 +398,9 @@ ${normalizedCustomFields
                   </tr>
 
 
-${(safeTotal > 0 || safeQuote.length > 0) ? `
+${
+  safeTotal > 0 || safeQuote.length > 0
+    ? `
                   <!-- Quatation-->
                   <tr>
                     <td style="padding:8px 0 6px 0;">
@@ -409,20 +413,21 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
                       <table width="100%" style="font-size:14px;">
   <tbody>
     ${safeQuote
-              .map((item: { type: string; value: string; price: any; }, index: number) => {
-                const isLast = index === safeQuote.length - 1;
+      .map(
+        (item: { type: string; value: string; price: any }, index: number) => {
+          const isLast = index === safeQuote.length - 1;
 
-                return `
+          return `
           <tr>
            <td style="padding:8px; ${!isLast ? "border-bottom:1px solid #eee;" : ""}">
   ${item.type
-                    .split(" ")
-                    .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join(" ")} - 
+    .split(" ")
+    .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")} - 
   ${item.value
-                    .split(" ")
-                    .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join(" ")}
+    .split(" ")
+    .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")}
 </td>
 
 
@@ -431,8 +436,9 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
             </td>
           </tr>
         `;
-              })
-              .join("")}
+        },
+      )
+      .join("")}
   </tbody>
 </table>
 
@@ -482,7 +488,9 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
                       <div style="border-top:2px dotted #F4C882; width:100%;"></div>
                     </td>
                   </tr>
-` : ""}
+`
+    : ""
+}
 
 
                   <!-- Work CTA -->
@@ -624,7 +632,11 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
     if (isFinalSubmit) {
       await sendEmail({
         //  to: "aryankuril09@gmail.com",
-        to: ["hello@bombayblokes.com", "bdm@bombayblokes.com", "siddique@bombayblokes.com"],
+        to: [
+          "hello@bombayblokes.com",
+          "bdm@bombayblokes.com",
+          "siddique@bombayblokes.com",
+        ],
         subject: `Quote Generated by ${formatTitleCase(name)} for ${serviceNameTitle}`,
         html: `
           <p><strong>Name:</strong> ${formatTitleCase(name)}</p>
@@ -651,7 +663,7 @@ ${(safeTotal > 0 || safeQuote.length > 0) ? `
     console.error("❌ Calculator API Error:", error);
     return NextResponse.json(
       { success: false, message: "Server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

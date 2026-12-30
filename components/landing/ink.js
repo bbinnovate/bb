@@ -1,14 +1,19 @@
 // Ink renderer: draws a flat-shaded 3D scene as a wobbling pen drawing.
 // Pass 1 writes colour + hatching and normal + depth + part id. Pass 2 finds
 // the edges between parts and inks them.
-import * as T from 'three';
+import * as T from "three";
 T.ColorManagement.enabled = false;
 
-const col = h => ({ value: new T.Color(h) });
+const col = (h) => ({ value: new T.Color(h) });
 export const U = {
-  uPaper: col('#ffffff'), uInk: col('#12100c'), uAccent: col('#fab31e'), uSolid: col('#12100c'),
-  uNight: { value: 0 }, uTime: { value: 0 }, uHs: { value: .01 },
-  uBite: { value: Array.from({ length: 5 }, () => new T.Vector4(0, 0, 0, 0)) }
+  uPaper: col("#ffffff"),
+  uInk: col("#12100c"),
+  uAccent: col("#fab31e"),
+  uSolid: col("#12100c"),
+  uNight: { value: 0 },
+  uTime: { value: 0 },
+  uHs: { value: 0.01 },
+  uBite: { value: Array.from({ length: 5 }, () => new T.Vector4(0, 0, 0, 0)) },
 };
 
 // How far a bite reaches in a direction: a sphere with a scalloped, toothy rim.
@@ -133,17 +138,53 @@ void main(){
   oCol = vec4(c, hat); oGeo = vec4(V.xy, dep, id);
 }`;
 
-const blank = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
-export const KIND = { paper: 0, accent: 1, solid: 2, ink: 3, map: 4, inkmap: 5, facade: 6, slats: 7, road: 8, water: 9, lamp: 10, sun: 11, kerb: 12, pav: 20, vada: 21, thecha: 22, cut: 23 };
+const blank = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+blank.needsUpdate = true;
+export const KIND = {
+  paper: 0,
+  accent: 1,
+  solid: 2,
+  ink: 3,
+  map: 4,
+  inkmap: 5,
+  facade: 6,
+  slats: 7,
+  road: 8,
+  water: 9,
+  lamp: 10,
+  sun: 11,
+  kerb: 12,
+  pav: 20,
+  vada: 21,
+  thecha: 22,
+  cut: 23,
+};
 let cache = {};
 // called on unmount, so a later visit to the page starts clean
-export const release = () => { Object.values(cache).forEach(m => m.dispose()); cache = {}; penMat.dispose(); seed = 7 };
+export const release = () => {
+  Object.values(cache).forEach((m) => m.dispose());
+  cache = {};
+  penMat.dispose();
+  seed = 7;
+};
 export function mat(kind, own) {
   if (!own && cache[kind]) return cache[kind];
   const m = new T.ShaderMaterial({
-    glslVersion: T.GLSL3, vertexShader: VERT, fragmentShader: FRAG, side: T.DoubleSide,
+    glslVersion: T.GLSL3,
+    vertexShader: VERT,
+    fragmentShader: FRAG,
+    side: T.DoubleSide,
     defines: { KIND: KIND[kind] },
-    uniforms: { ...U, uA: { value: blank }, uB: { value: blank }, uF: { value: 0 }, uShade: { value: 1 }, uI: { value: 0 }, uInv: { value: INV }, ...own }
+    uniforms: {
+      ...U,
+      uA: { value: blank },
+      uB: { value: blank },
+      uF: { value: 0 },
+      uShade: { value: 1 },
+      uI: { value: 0 },
+      uInv: { value: INV },
+      ...own,
+    },
   });
   if (!own) cache[kind] = m;
   return m;
@@ -151,7 +192,14 @@ export function mat(kind, own) {
 
 // Pen strokes: segments with a minimum width in pixels, for cables, wires and struts.
 const penMat = new T.ShaderMaterial({
-  glslVersion: T.GLSL3, side: T.DoubleSide, uniforms: { ...U, uRes: { value: new T.Vector2(1, 1) }, uMin: { value: 1.4 }, uSway: { value: 0 } },
+  glslVersion: T.GLSL3,
+  side: T.DoubleSide,
+  uniforms: {
+    ...U,
+    uRes: { value: new T.Vector2(1, 1) },
+    uMin: { value: 1.4 },
+    uSway: { value: 0 },
+  },
   vertexShader: `in vec3 aB; in vec3 aS; uniform vec2 uRes; uniform float uMin,uTime,uSway; out float vD;
   void main(){
     vec3 pa=position, pb=aB;
@@ -165,44 +213,107 @@ const penMat = new T.ShaderMaterial({
     c.xy+=vec2(-dir.y,dir.x)*aS.y*px/uRes*c.w; c.z-=.0004*c.w; gl_Position=c; vD=d;
   }`,
   fragmentShader: `precision highp float; layout(location=0) out vec4 oCol; layout(location=1) out vec4 oGeo; in float vD; uniform vec3 uInk;
-  void main(){ oCol=vec4(uInk,0.); oGeo=vec4(0.,0.,vD,-1.); }`
+  void main(){ oCol=vec4(uInk,0.); oGeo=vec4(0.,0.,vD,-1.); }`,
 });
 export class Pen {
-  constructor() { this.a = []; this.b = []; this.s = []; this.x = [] }
-  line(a, b, w = .05) {
+  constructor() {
+    this.a = [];
+    this.b = [];
+    this.s = [];
+    this.x = [];
+  }
+  line(a, b, w = 0.05) {
     const k = this.a.length / 3;
-    for (const [e, sd] of [[0, -1], [0, 1], [1, -1], [1, 1]]) { this.a.push(...a); this.b.push(...b); this.s.push(e, sd, w) }
+    for (const [e, sd] of [
+      [0, -1],
+      [0, 1],
+      [1, -1],
+      [1, 1],
+    ]) {
+      this.a.push(...a);
+      this.b.push(...b);
+      this.s.push(e, sd, w);
+    }
     this.x.push(k, k + 1, k + 2, k + 2, k + 1, k + 3);
   }
-  poly(pts, w) { for (let i = 1; i < pts.length; i++) this.line(pts[i - 1], pts[i], w) }
+  poly(pts, w) {
+    for (let i = 1; i < pts.length; i++) this.line(pts[i - 1], pts[i], w);
+  }
   mesh(sway) {
-    const g = new T.BufferGeometry(), f = (n, v) => g.setAttribute(n, new T.Float32BufferAttribute(v, 3));
-    f('position', this.a); f('aB', this.b); f('aS', this.s); g.setIndex(this.x);
-    let m = penMat; if (sway) { m = penMat.clone(); m.uniforms = { ...penMat.uniforms, uSway: { value: sway }, uMin: { value: 2.6 } } }
-    const o = new T.Mesh(g, m); o.frustumCulled = false; return o;
+    const g = new T.BufferGeometry(),
+      f = (n, v) => g.setAttribute(n, new T.Float32BufferAttribute(v, 3));
+    f("position", this.a);
+    f("aB", this.b);
+    f("aS", this.s);
+    g.setIndex(this.x);
+    let m = penMat;
+    if (sway) {
+      m = penMat.clone();
+      m.uniforms = {
+        ...penMat.uniforms,
+        uSway: { value: sway },
+        uMin: { value: 2.6 },
+      };
+    }
+    const o = new T.Mesh(g, m);
+    o.frustumCulled = false;
+    return o;
   }
 }
 
 // Collects many parts into one draw call. Each part keeps its own id, so it gets its own outline.
-let seed = 7; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let seed = 7;
+export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 export class Batch {
-  constructor() { this.p = []; this.n = []; this.u = []; this.i = [] }
-  add(g, m, id = .02 + rnd() * .9) {
-    g = g.index ? g.toNonIndexed() : g.clone(); if (m) g.applyMatrix4(m);
-    const P = g.attributes.position.array, N = g.attributes.normal.array, V = g.attributes.uv ? g.attributes.uv.array : [];
-    for (let i = 0; i < P.length; i++) { this.p.push(P[i]); this.n.push(N[i]) }
-    for (let i = 0; i < P.length / 3; i++) { this.u.push(V[i * 2] || 0, V[i * 2 + 1] || 0); this.i.push(id) }
+  constructor() {
+    this.p = [];
+    this.n = [];
+    this.u = [];
+    this.i = [];
+  }
+  add(g, m, id = 0.02 + rnd() * 0.9) {
+    g = g.index ? g.toNonIndexed() : g.clone();
+    if (m) g.applyMatrix4(m);
+    const P = g.attributes.position.array,
+      N = g.attributes.normal.array,
+      V = g.attributes.uv ? g.attributes.uv.array : [];
+    for (let i = 0; i < P.length; i++) {
+      this.p.push(P[i]);
+      this.n.push(N[i]);
+    }
+    for (let i = 0; i < P.length / 3; i++) {
+      this.u.push(V[i * 2] || 0, V[i * 2 + 1] || 0);
+      this.i.push(id);
+    }
     return this;
   }
   mesh(m) {
-    const g = new T.BufferGeometry(), f = (n, v, k) => g.setAttribute(n, new T.Float32BufferAttribute(v, k));
-    f('position', this.p, 3); f('normal', this.n, 3); f('uv', this.u, 2); f('aId', this.i, 1);
+    const g = new T.BufferGeometry(),
+      f = (n, v, k) => g.setAttribute(n, new T.Float32BufferAttribute(v, k));
+    f("position", this.p, 3);
+    f("normal", this.n, 3);
+    f("uv", this.u, 2);
+    f("aId", this.i, 1);
     this.p = this.n = this.u = this.i = null;
     return new T.Mesh(g, m);
   }
 }
-export const M = (x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, sx = 1, sy = sx, sz = sx) =>
-  new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz));
+export const M = (
+  x = 0,
+  y = 0,
+  z = 0,
+  ry = 0,
+  rx = 0,
+  rz = 0,
+  sx = 1,
+  sy = sx,
+  sz = sx,
+) =>
+  new T.Matrix4().compose(
+    new T.Vector3(x, y, z),
+    new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)),
+    new T.Vector3(sx, sy, sz),
+  );
 
 const COMP = `
 precision highp float; in vec2 vUv; out vec4 o; uniform sampler2D tC,tG; uniform vec2 uRes; uniform float uR,uBoil,uDraw,uFog,uTwo;
@@ -245,31 +356,79 @@ void main(){
 
 export class Ink {
   constructor(canvas, phone) {
-    this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false });
-    if (!this.r.capabilities.isWebGL2 || !this.r.extensions.has('EXT_color_buffer_float') && !this.r.extensions.has('EXT_color_buffer_half_float')) throw Error('no float targets');
-    this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.autoClear = true; this.r.setClearColor(0, 0);
-    this.rt = new T.WebGLRenderTarget(4, 4, { count: 2, type: T.HalfFloatType, minFilter: T.NearestFilter, magFilter: T.NearestFilter });
+    this.r = new T.WebGLRenderer({
+      canvas,
+      antialias: false,
+      powerPreference: "high-performance",
+      alpha: false,
+    });
+    if (
+      !this.r.capabilities.isWebGL2 ||
+      (!this.r.extensions.has("EXT_color_buffer_float") &&
+        !this.r.extensions.has("EXT_color_buffer_half_float"))
+    )
+      throw Error("no float targets");
+    this.r.outputColorSpace = T.LinearSRGBColorSpace;
+    this.r.autoClear = true;
+    this.r.setClearColor(0, 0);
+    this.rt = new T.WebGLRenderTarget(4, 4, {
+      count: 2,
+      type: T.HalfFloatType,
+      minFilter: T.NearestFilter,
+      magFilter: T.NearestFilter,
+    });
     this.u = {
-      tC: { value: this.rt.textures[0] }, tG: { value: this.rt.textures[1] }, uRes: { value: penMat.uniforms.uRes.value }, uR: { value: 1 },
-      uBoil: { value: 0 }, uDraw: { value: 0 }, uFog: { value: 300 }, uTwo: { value: phone ? 0 : 1 }, uPaper: U.uPaper
+      tC: { value: this.rt.textures[0] },
+      tG: { value: this.rt.textures[1] },
+      uRes: { value: penMat.uniforms.uRes.value },
+      uR: { value: 1 },
+      uBoil: { value: 0 },
+      uDraw: { value: 0 },
+      uFog: { value: 300 },
+      uTwo: { value: phone ? 0 : 1 },
+      uPaper: U.uPaper,
     };
-    const q = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
-      glslVersion: T.GLSL3, uniforms: this.u, depthTest: false, depthWrite: false,
-      vertexShader: 'out vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: COMP
-    }));
-    q.frustumCulled = false; this.q = new T.Scene(); this.q.add(q); this.qc = new T.Camera();
+    const q = new T.Mesh(
+      new T.PlaneGeometry(2, 2),
+      new T.ShaderMaterial({
+        glslVersion: T.GLSL3,
+        uniforms: this.u,
+        depthTest: false,
+        depthWrite: false,
+        vertexShader:
+          "out vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }",
+        fragmentShader: COMP,
+      }),
+    );
+    q.frustumCulled = false;
+    this.q = new T.Scene();
+    this.q.add(q);
+    this.qc = new T.Camera();
     this.dpr = Math.min(devicePixelRatio || 1, phone ? 1.75 : 2);
   }
   size(w, h) {
-    this.w = w; this.h = h; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false);
-    const W = Math.floor(w * this.dpr), H = Math.floor(h * this.dpr);
-    this.rt.setSize(W, H); this.u.uRes.value.set(W, H); this.u.uR.value = Math.max(.85, this.dpr * .82); penMat.uniforms.uMin.value = Math.max(.8, this.dpr * .75);
+    this.w = w;
+    this.h = h;
+    this.r.setPixelRatio(this.dpr);
+    this.r.setSize(w, h, false);
+    const W = Math.floor(w * this.dpr),
+      H = Math.floor(h * this.dpr);
+    this.rt.setSize(W, H);
+    this.u.uRes.value.set(W, H);
+    this.u.uR.value = Math.max(0.85, this.dpr * 0.82);
+    penMat.uniforms.uMin.value = Math.max(0.8, this.dpr * 0.75);
   }
-  dispose() { this.rt.dispose(); this.r.dispose(); this.r.forceContextLoss() }
+  dispose() {
+    this.rt.dispose();
+    this.r.dispose();
+    this.r.forceContextLoss();
+  }
   draw(scene, cam) {
-    U.uHs.value = 2 * Math.tan(cam.fov * Math.PI / 360) / this.h * 6.5;
-    this.r.setRenderTarget(this.rt); this.r.render(scene, cam);
-    this.r.setRenderTarget(null); this.r.render(this.q, this.qc);
+    U.uHs.value = ((2 * Math.tan((cam.fov * Math.PI) / 360)) / this.h) * 6.5;
+    this.r.setRenderTarget(this.rt);
+    this.r.render(scene, cam);
+    this.r.setRenderTarget(null);
+    this.r.render(this.q, this.qc);
   }
 }
 export { T };

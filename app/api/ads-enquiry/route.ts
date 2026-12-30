@@ -54,7 +54,7 @@ function buildEmailBody(payload: EnquiryPayload) {
     `Growth goals: ${payload.goals || "-"}`,
     `Date: ${payload.date || "-"}`,
     `Time: ${payload.time || "-"}`,
-    `Source: ${payload.source || "landing-page"}`
+    `Source: ${payload.source || "landing-page"}`,
   );
   if (payload.utm_source) lines.push(`UTM Source: ${payload.utm_source}`);
   if (payload.utm_medium) lines.push(`UTM Medium: ${payload.utm_medium}`);
@@ -78,7 +78,9 @@ function escapeHtml(value: string) {
 
 function buildUserEmail(payload: EnquiryPayload) {
   const name = escapeHtml(formatTitleCase(payload.name || "there"));
-  const brand = escapeHtml(payload.brand || payload.website || payload.instagram || "-");
+  const brand = escapeHtml(
+    payload.brand || payload.website || payload.instagram || "-",
+  );
 
   return `
 <!DOCTYPE html>
@@ -178,9 +180,7 @@ function formatTitleCase(value: string) {
 
 function capitalizeFirstLetter(value: string) {
   const trimmed = value.trim();
-  return trimmed
-    ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
-    : trimmed;
+  return trimmed ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1) : trimmed;
 }
 function buildAdminEmail(payload: EnquiryPayload) {
   const isSocialMediaEnquiry = payload.source === "social-media-hero";
@@ -195,9 +195,11 @@ function buildAdminEmail(payload: EnquiryPayload) {
  <p><strong>Name:</strong> ${formatTitleCase(payload.name || "-")}</p>
     <p><strong>Phone:</strong> ${escapeHtml(payload.phone || "-")}</p>
     <p><strong>Email:</strong> ${escapeHtml(payload.email || "-")}</p>
-    ${isSocialMediaEnquiry
-      ? `<p><strong>Instagram / website:</strong> ${profile}</p>`
-      : `<p><strong>Brand / website / Instagram:</strong> ${escapeHtml(payload.brand || payload.website || payload.instagram || "-")}</p>`}
+    ${
+      isSocialMediaEnquiry
+        ? `<p><strong>Instagram / website:</strong> ${profile}</p>`
+        : `<p><strong>Brand / website / Instagram:</strong> ${escapeHtml(payload.brand || payload.website || payload.instagram || "-")}</p>`
+    }
     ${payload.hasDoneAds ? `<p><strong>Done ADS before:</strong> ${escapeHtml(payload.hasDoneAds)}</p>` : ""}
     ${payload.last3MonthsSpend ? `<p><strong>Last 3 months spend:</strong> ${escapeHtml(payload.last3MonthsSpend)}</p>` : ""}
     <p><strong>Monthly ad budget:</strong> ${escapeHtml(payload.budget || "-")}</p>
@@ -216,13 +218,16 @@ export async function POST(req: Request) {
     if (!body.name?.trim() || !body.email?.trim() || !body.phone?.trim()) {
       return NextResponse.json(
         { ok: false, error: "Name, email and phone are required." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (!emailPattern.test(body.email)) {
-      return NextResponse.json({ ok: false, error: "Invalid email address." }, { status: 400 });
+      return NextResponse.json(
+        { ok: false, error: "Invalid email address." },
+        { status: 400 },
+      );
     }
 
     const now = new Date();
@@ -239,8 +244,10 @@ export async function POST(req: Request) {
 
     const utm_source = body.utm_source?.trim() || body.utmSource?.trim() || "";
     const utm_medium = body.utm_medium?.trim() || body.utmMedium?.trim() || "";
-    const utm_campaign = body.utm_campaign?.trim() || body.utmCampaign?.trim() || "";
-    const utm_content = body.utm_content?.trim() || body.utmContent?.trim() || "";
+    const utm_campaign =
+      body.utm_campaign?.trim() || body.utmCampaign?.trim() || "";
+    const utm_content =
+      body.utm_content?.trim() || body.utmContent?.trim() || "";
     const utm_term = body.utm_term?.trim() || body.utmTerm?.trim() || "";
 
     const hasDoneAds =
@@ -253,7 +260,8 @@ export async function POST(req: Request) {
       body.last_3_months_spend?.trim() ||
       body["Last 3 Months Spend"]?.trim() ||
       "";
-    const last3MonthsSpend = hasDoneAds.toLowerCase() === "no" ? "" : rawLastSpend;
+    const last3MonthsSpend =
+      hasDoneAds.toLowerCase() === "no" ? "" : rawLastSpend;
 
     const payload: EnquiryPayload & Record<string, any> = {
       name: body.name.trim(),
@@ -271,8 +279,10 @@ export async function POST(req: Request) {
       budget: body.budget?.trim() || "",
       challenge: body.challenge?.trim() || "",
       goals: body.goals?.trim() || "",
-      date: body.date || now.toLocaleDateString("en-IN", { dateStyle: "medium" }),
-      time: body.time || now.toLocaleTimeString("en-IN", { timeStyle: "short" }),
+      date:
+        body.date || now.toLocaleDateString("en-IN", { dateStyle: "medium" }),
+      time:
+        body.time || now.toLocaleTimeString("en-IN", { timeStyle: "short" }),
       source: body.source || "ads-landing",
       service,
       utm_source,
@@ -287,16 +297,21 @@ export async function POST(req: Request) {
       utmTerm: utm_term,
     };
 
-    console.log("[ADS ENQUIRY PAYLOAD SENT TO WEBHOOK]:", JSON.stringify(payload, null, 2));
+    console.log(
+      "[ADS ENQUIRY PAYLOAD SENT TO WEBHOOK]:",
+      JSON.stringify(payload, null, 2),
+    );
 
     // ============================
     // 🔥 SAVE TO FIRESTORE DATABASE
     // ============================
     try {
-      await adminDB().collection("adsEnquiries").add({
-        ...payload,
-        createdAt: FieldValue.serverTimestamp(),
-      });
+      await adminDB()
+        .collection("adsEnquiries")
+        .add({
+          ...payload,
+          createdAt: FieldValue.serverTimestamp(),
+        });
     } catch (dbError) {
       console.error("Firestore save error (adsEnquiries):", dbError);
     }
@@ -317,7 +332,7 @@ export async function POST(req: Request) {
         if (!sheetResponse.ok) {
           console.error(
             "Google Sheet save failed:",
-            await sheetResponse.text()
+            await sheetResponse.text(),
           );
         }
       } catch (sheetError) {
@@ -340,9 +355,10 @@ export async function POST(req: Request) {
       // to: "aryan@bombayblokes.com",
       to: [
         // "hello@bombayblokes.com",
-         "bdm@bombayblokes.com", 
-         "siddique@bombayblokes.com" ,
-         "aryankuril09@gmail.com"],
+        "bdm@bombayblokes.com",
+        "siddique@bombayblokes.com",
+        "aryankuril09@gmail.com",
+      ],
       subject: `New Lead From - ${formatTitleCase(payload.name || "-")} for ${formatTitleCase(payload.service || "-")}`,
       html: buildAdminEmail(payload),
       fromName: "BB Forms",
@@ -352,23 +368,27 @@ export async function POST(req: Request) {
 
     const ONE_SIGNAL_API_KEY = process.env.ONE_SIGNAL_API_KEY;
     const ONE_SIGNAL_APP_ID = process.env.ONE_SIGNAL_APP_ID;
-    const ONE_SIGNAL_EMAIL_SEGMENT = process.env.ONE_SIGNAL_EMAIL_SEGMENT || "Employees";
+    const ONE_SIGNAL_EMAIL_SEGMENT =
+      process.env.ONE_SIGNAL_EMAIL_SEGMENT || "Employees";
 
     if (ONE_SIGNAL_API_KEY && ONE_SIGNAL_APP_ID) {
-      const response = await fetch("https://onesignal.com/api/v1/notifications", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json;charset=utf-8",
-          Authorization: `Basic ${ONE_SIGNAL_API_KEY}`,
+      const response = await fetch(
+        "https://onesignal.com/api/v1/notifications",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json;charset=utf-8",
+            Authorization: `Basic ${ONE_SIGNAL_API_KEY}`,
+          },
+          body: JSON.stringify({
+            app_id: ONE_SIGNAL_APP_ID,
+            headings: { en: "New Audit Request | Bombay Blokes" },
+            contents: { en: message },
+            included_segments: [ONE_SIGNAL_EMAIL_SEGMENT],
+            data: payload,
+          }),
         },
-        body: JSON.stringify({
-          app_id: ONE_SIGNAL_APP_ID,
-          headings: { en: "New Audit Request | Bombay Blokes" },
-          contents: { en: message },
-          included_segments: [ONE_SIGNAL_EMAIL_SEGMENT],
-          data: payload,
-        }),
-      });
+      );
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -383,8 +403,11 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("ads-enquiry error:", err);
     return NextResponse.json(
-      { ok: false, error: err instanceof Error ? err.message : "Unknown error" },
-      { status: 500 }
+      {
+        ok: false,
+        error: err instanceof Error ? err.message : "Unknown error",
+      },
+      { status: 500 },
     );
   }
 }

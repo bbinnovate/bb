@@ -28,11 +28,16 @@ export async function POST(request: NextRequest) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     const asList = (v: unknown) =>
-      Array.isArray(v) ? v.map((x) => String(x).slice(0, 300)).slice(0, 10) : [];
+      Array.isArray(v)
+        ? v.map((x) => String(x).slice(0, 300)).slice(0, 10)
+        : [];
     const pm =
       performanceMarketing && typeof performanceMarketing === "object"
         ? {
-            experience: String(performanceMarketing.experience ?? "").slice(0, 100),
+            experience: String(performanceMarketing.experience ?? "").slice(
+              0,
+              100,
+            ),
             platforms: asList(performanceMarketing.platforms),
             objectives: asList(performanceMarketing.objectives),
             adBudget: String(performanceMarketing.adBudget ?? "").slice(0, 100),
@@ -40,15 +45,15 @@ export async function POST(request: NextRequest) {
         : null;
 
     const formatName = (name: string) =>
-  name
-    .trim()
-    .toLowerCase()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+      name
+        .trim()
+        .toLowerCase()
+        .replace(/\b\w/g, (char) => char.toUpperCase());
 
     if (!ticketName || !email || !phone) {
       return NextResponse.json(
         { error: "Missing required fields" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -63,7 +68,7 @@ export async function POST(request: NextRequest) {
         const uploadedFile = await uploadFileToFirebase(
           cvBuffer,
           cv.filename,
-          "cvs"
+          "cvs",
         );
         cvUrl = uploadedFile.url;
         cvFilename = uploadedFile.filename;
@@ -74,7 +79,7 @@ export async function POST(request: NextRequest) {
           uploadError instanceof Error ? uploadError.message : "Unknown error";
         return NextResponse.json(
           { error: `Failed to upload CV: ${errorMessage}` },
-          { status: 500 }
+          { status: 500 },
         );
       }
     }
@@ -87,9 +92,7 @@ export async function POST(request: NextRequest) {
     //   <p>— Bombay Blokes</p>
     // `;
 
-
-
-        const htmlTemplate = `
+    const htmlTemplate = `
 <!DOCTYPE html>
 <html>
   <head>
@@ -444,7 +447,7 @@ export async function POST(request: NextRequest) {
     await sendEmail({
       // to: "aryankuril09@gmail.com",
       to: "careers@bombayblokes.com",
-subject: `Job Application - ${ticketName ? formatName(ticketName) : ticketName} for ${jobTitle}`,
+      subject: `Job Application - ${ticketName ? formatName(ticketName) : ticketName} for ${jobTitle}`,
       html: teamNotification,
       fromName: "BB Forms",
       fromAddress: "careers@bombayblokes.com",

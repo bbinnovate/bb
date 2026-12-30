@@ -18,7 +18,7 @@ export default function Mobilecta() {
       },
       {
         threshold: 0,
-      }
+      },
     );
 
     observer.observe(section);
@@ -30,17 +30,14 @@ export default function Mobilecta() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between gap-3 rounded-t-[25px] bg-black/55 px-4 py-2.5 backdrop-blur-sm lg:hidden">
-      <span className="text-sm font-medium text-white">
-        {t.text}
-      </span>
-
+      <span className="text-sm font-medium text-white">{t.text}</span>
 
       <a
-  href={t.button.href}
-  className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-bold tracking-wide text-secondary-foreground uppercase"
->
-  {t.button.label}
-</a>
+        href={t.button.href}
+        className="shrink-0 rounded-full bg-secondary px-4 py-2 text-xs font-bold tracking-wide text-secondary-foreground uppercase"
+      >
+        {t.button.label}
+      </a>
     </div>
   );
 }

@@ -8,15 +8,11 @@ export function Process() {
 
   return (
     <section id="process" className="container py-8 sm:py-8 lg:py-8">
-     <Reveal className="mx-auto text-center">
-  <p className="text-eyebrow subtitle">
-    {t.eyebrow}
-  </p>
+      <Reveal className="mx-auto text-center">
+        <p className="text-eyebrow subtitle">{t.eyebrow}</p>
 
-  <a className="mx-auto mt-4 block max-w-5xl heading">
-    {t.title}
-  </a>
-</Reveal>
+        <a className="mx-auto mt-4 block max-w-5xl heading">{t.title}</a>
+      </Reveal>
 
       <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
         {t.steps.map((s, i) => (
@@ -26,8 +22,8 @@ export function Process() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="mt-4 block h-px w-10 bg-accent transition-all duration-500 group-hover:w-20" />
-<h6 className="mt-4 text-black">{s.title}</h6>
-               <p className="mt-2 subtitle text-black">{s.text}</p>
+              <h6 className="mt-4 text-black">{s.title}</h6>
+              <p className="mt-2 subtitle text-black">{s.text}</p>
             </div>
           </Reveal>
         ))}

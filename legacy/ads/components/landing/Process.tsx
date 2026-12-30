@@ -7,16 +7,15 @@ export function Process() {
   const t = usePaid().process;
 
   return (
-    <section id="process" className="bg-ink text-background border-y py-6 sm:py-8 lg:py-8">
+    <section
+      id="process"
+      className="bg-ink text-background border-y py-6 sm:py-8 lg:py-8"
+    >
       <div className="container">
         <Reveal className="   text-center">
           <span className="eyebrow subtitle">{t.eyebrow}</span>
-          <a className="mt-3 heading block">
-            {t.title}
-          </a>
-          <p className="mt-3 subtitle text-background/70">
-            {t.text}
-          </p>
+          <a className="mt-3 heading block">{t.title}</a>
+          <p className="mt-3 subtitle text-background/70">{t.text}</p>
         </Reveal>
 
         <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-background/15  sm:grid-cols-2 lg:grid-cols-4">
@@ -31,7 +30,7 @@ export function Process() {
                 <div className="mt-6 h-0.5 w-8 bg-secondary transition-all duration-300 group-hover:w-16" />
               </div>
             </Reveal>
-          ))}   
+          ))}
           <li className="bg-ink">
             <a
               href={t.button.href}

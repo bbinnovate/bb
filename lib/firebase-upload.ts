@@ -16,7 +16,7 @@ export interface UploadedFile {
 export async function uploadFileToFirebase(
   file: Buffer | Uint8Array,
   filename: string,
-  folder: string = "cvs"
+  folder: string = "cvs",
 ): Promise<UploadedFile> {
   try {
     // Create a unique filename with timestamp to avoid collisions

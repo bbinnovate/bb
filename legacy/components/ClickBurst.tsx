@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-
 interface Burst {
   id: number;
   x: number;

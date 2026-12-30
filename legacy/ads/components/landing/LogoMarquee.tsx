@@ -11,7 +11,6 @@ export default function LogoMarquee() {
       className="overflow-hidden border-y bg-sand py-6 sm:py-8 lg:py-8"
     >
       <div className="container">
-
         {/* Heading */}
         <div className="mb-8 mx-auto w-full text-center">
           <h6 className="inline-block text-center font-outfit leading-tight text-black">
@@ -36,7 +35,6 @@ export default function LogoMarquee() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { Reveal } from "@/legacy/ads/components/Reveal";
 import Image from "next/image";
@@ -10,39 +10,28 @@ export function WhyUs() {
 
   return (
     <section id="results" className=" container  py-6 sm:py-8 lg:py-8">
-
-
-        <Reveal className="  text-center">
-
-    <span className="eyebrow subtitle">{t.eyebrow}</span>
-         <a className=" heading mt-3 block">
-            {t.title}
-          </a>
-          <p className="black-text mt-3 subtitle">
-           {t.text}
-          </p>
-</Reveal>
+      <Reveal className="  text-center">
+        <span className="eyebrow subtitle">{t.eyebrow}</span>
+        <a className=" heading mt-3 block">{t.title}</a>
+        <p className="black-text mt-3 subtitle">{t.text}</p>
+      </Reveal>
 
       <div className="mt-10 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-
-        
-        <Reveal >
-      
-
+        <Reveal>
           <div className="mt-9 grid grid-cols-2 gap-4">
             {t.stats.map((s, i) => {
               const Icon = iconOf(s.icon);
 
               return (
-              <Reveal key={i} delay={i * 90}>
-                <div className="card-soft h-full p-5">
-                  <Icon className="size-5 text-secondary" />
-                  <div className="font-display mt-4 text-3xl font-extrabold sm:text-4xl">
-                    {s.value}
+                <Reveal key={i} delay={i * 90}>
+                  <div className="card-soft h-full p-5">
+                    <Icon className="size-5 text-secondary" />
+                    <div className="font-display mt-4 text-3xl font-extrabold sm:text-4xl">
+                      {s.value}
+                    </div>
+                    <div className="black-text mt-1 subtitle">{s.label}</div>
                   </div>
-                  <div className="black-text mt-1 subtitle">{s.label}</div>
-                </div>
-              </Reveal>
+                </Reveal>
               );
             })}
           </div>
@@ -56,14 +45,13 @@ export function WhyUs() {
         </Reveal>
 
         <Reveal delay={120} className="relative">
-         <Image
-  src={t.image.src}
-  alt={t.image.alt}
-  width={1200}
-  height={900}
-  className="border-border w-full rounded-3xl border object-cover shadow-lift"
-/>
-        
+          <Image
+            src={t.image.src}
+            alt={t.image.alt}
+            width={1200}
+            height={900}
+            className="border-border w-full rounded-3xl border object-cover shadow-lift"
+          />
         </Reveal>
       </div>
     </section>

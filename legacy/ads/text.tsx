@@ -11,8 +11,20 @@ type Shared = typeof ADS.adsShared;
 const Page = createContext<Paid | Social | null>(null);
 const Both = createContext<Shared | null>(null);
 
-export function AdsText({ page, shared, children }: { page: Paid | Social; shared: Shared; children: ReactNode }) {
-  return <Page.Provider value={page}><Both.Provider value={shared}>{children}</Both.Provider></Page.Provider>;
+export function AdsText({
+  page,
+  shared,
+  children,
+}: {
+  page: Paid | Social;
+  shared: Shared;
+  children: ReactNode;
+}) {
+  return (
+    <Page.Provider value={page}>
+      <Both.Provider value={shared}>{children}</Both.Provider>
+    </Page.Provider>
+  );
 }
 
 export const usePaid = () => useContext(Page) as Paid;

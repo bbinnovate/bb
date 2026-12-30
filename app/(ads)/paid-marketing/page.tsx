@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteNav } from "@/legacy/ads/components/landing/SiteNav";
 import { Hero } from "@/legacy/ads/components/landing/Hero";
-import  LogoMarquee  from "@/legacy/ads/components/landing/LogoMarquee";
+import LogoMarquee from "@/legacy/ads/components/landing/LogoMarquee";
 import { Services } from "@/legacy/ads/components/landing/Services";
 import Problems from "@/legacy/ads/components/landing/Problems";
 import Creativeproblem from "@/legacy/ads/components/landing/Creativeproblem";
@@ -10,7 +10,7 @@ import { WhyUs } from "@/legacy/ads/components/landing/WhyUs";
 import { Process } from "@/legacy/ads/components/landing/Process";
 import { Testimonials } from "@/legacy/ads/components/landing/Testimonials";
 import { FAQ } from "@/legacy/ads/components/landing/FAQ";
-import { FinalCTA , Footer} from "@/legacy/ads/components/landing/FinalCTA";
+import { FinalCTA, Footer } from "@/legacy/ads/components/landing/FinalCTA";
 import Mobilecta from "@/legacy/ads/components/landing/Mobilecta";
 import SectionPopup from "@/legacy/ads/components/landing/SectionPopup";
 import ShopifyNotification from "@/legacy/ads/components/landing/ShopifyNotification";
@@ -23,7 +23,17 @@ export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description, image } = (await content()).page.adsPaid.seo;
-  return { title, description, openGraph: { title: "Bombay Blokes", siteName: "Bombay Blokes", locale: "en_IN", type: "website", images: image.src ? [image.src] : [] } };
+  return {
+    title,
+    description,
+    openGraph: {
+      title: "Bombay Blokes",
+      siteName: "Bombay Blokes",
+      locale: "en_IN",
+      type: "website",
+      images: image.src ? [image.src] : [],
+    },
+  };
 }
 
 export default async function PaidMarketingPage() {
@@ -38,14 +48,14 @@ export default async function PaidMarketingPage() {
         <WhyUs />
         <CaseStudies />
         <Problems />
-        <Creativeproblem/>
+        <Creativeproblem />
         <Services />
         <Process />
         <Testimonials />
         <FAQ />
         <FinalCTA />
         <Footer />
-        <Mobilecta/>
+        <Mobilecta />
         <SectionPopup />
         <ShopifyNotification />
       </main>

@@ -11,22 +11,24 @@ export async function POST(request: NextRequest) {
     if (!name || !email || !phone) {
       return NextResponse.json(
         { error: "Missing required fields" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // ============================
     // 🔥 SAVE TO FIRESTORE
     // ============================
-    await adminDB().collection("contactSubmissions").add({
-      name,
-      email,
-      phone,
-      company: company || "",
-      message: message || "",
-      services: services || [],
-      createdAt: FieldValue.serverTimestamp(),
-    });
+    await adminDB()
+      .collection("contactSubmissions")
+      .add({
+        name,
+        email,
+        phone,
+        company: company || "",
+        message: message || "",
+        services: services || [],
+        createdAt: FieldValue.serverTimestamp(),
+      });
 
     const formatTitleCase = (value: string) =>
       value
@@ -47,8 +49,8 @@ export async function POST(request: NextRequest) {
         ? services.length === 1
           ? services[0]
           : services.slice(0, -1).join(", ") +
-          " & " +
-          services[services.length - 1]
+            " & " +
+            services[services.length - 1]
         : "None";
 
     // ============================
@@ -180,13 +182,15 @@ export async function POST(request: NextRequest) {
                             <span style="display:inline-block; width:4px; height:4px; background:#000; border-radius:50%; margin-right:10px;"></span>
                             <strong>Name:</strong>
                           <span style="color:#555555; margin-left:6px; text-transform: capitalize;">
-  ${name
-        ? name
+  ${
+    name
+      ? name
           .toLowerCase()
           .split(" ")
           .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
           .join(" ")
-        : ""}
+      : ""
+  }
 </span>
 
 
@@ -224,11 +228,10 @@ export async function POST(request: NextRequest) {
                             <strong>Message:</strong>
                           <span style="color:#555555; margin-left:6px; text-transform: capitalize;">
   ${(message || "No message")
-        .toLowerCase()
-        .split(" ")
-        .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ")
-      }
+    .toLowerCase()
+    .split(" ")
+    .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ")}
 </span>
 
 
@@ -382,7 +385,6 @@ export async function POST(request: NextRequest) {
 </html>
 `;
 
-
     // ============================
     // SEND EMAIL TO USER
     // ============================
@@ -408,7 +410,11 @@ export async function POST(request: NextRequest) {
 `;
 
     await sendEmail({
-      to: ["hello@bombayblokes.com", "bdm@bombayblokes.com", "siddique@bombayblokes.com"],
+      to: [
+        "hello@bombayblokes.com",
+        "bdm@bombayblokes.com",
+        "siddique@bombayblokes.com",
+      ],
       subject: `Contact Form Submitted by ${name ? formatTitleCase(name) : name}`,
       html: teamNotification,
       fromName: "BB Forms",
@@ -424,7 +430,7 @@ export async function POST(request: NextRequest) {
     console.error("Contact form error:", error);
     return NextResponse.json(
       { error: "Failed to submit contact form" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

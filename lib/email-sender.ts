@@ -26,8 +26,15 @@ export async function sendEmail(options: {
     // Send to each recipient via OneSignal
     const results = await Promise.all(
       recipients.map((recipient) =>
-        sendOneSignalEmail(recipient, subject, html, fromName, fromAddress, replyTo)
-      )
+        sendOneSignalEmail(
+          recipient,
+          subject,
+          html,
+          fromName,
+          fromAddress,
+          replyTo,
+        ),
+      ),
     );
 
     // Check if any emails failed
@@ -57,7 +64,7 @@ async function sendOneSignalEmail(
   htmlBody: string,
   fromName: string = "Bombay Blokes",
   fromAddress: string = "hello@bombayblokes.com",
-  replyTo?: string
+  replyTo?: string,
 ) {
   try {
     const response = await fetch("https://onesignal.com/api/v1/notifications", {
@@ -83,7 +90,11 @@ async function sendOneSignalEmail(
     if (response.ok) {
       return { data, error: null };
     } else {
-      console.error("OneSignal refused an email:", response.status, JSON.stringify(data.errors ?? data));
+      console.error(
+        "OneSignal refused an email:",
+        response.status,
+        JSON.stringify(data.errors ?? data),
+      );
       return {
         data: null,
         error: { message: data.errors?.[0] || "Email sending failed" },

@@ -28,9 +28,13 @@ export function SiteNav() {
   // Listen ONLY to live Shopify order received events to bump navbar money!
   useEffect(() => {
     const handleShopifyOrder = (e: Event) => {
-      const customEvent = e as CustomEvent<{ amount: number; amountText: string }>;
+      const customEvent = e as CustomEvent<{
+        amount: number;
+        amountText: string;
+      }>;
       const amount = customEvent.detail?.amount || 25000;
-      const amountText = customEvent.detail?.amountText || `₹${amount.toLocaleString("en-IN")}`;
+      const amountText =
+        customEvent.detail?.amountText || `₹${amount.toLocaleString("en-IN")}`;
 
       // 1. Bump revenue strictly when notification arrives
       setRevenue((prev) => prev + amount);
@@ -49,26 +53,29 @@ export function SiteNav() {
     };
 
     window.addEventListener("shopify-order-received", handleShopifyOrder);
-    return () => window.removeEventListener("shopify-order-received", handleShopifyOrder);
+    return () =>
+      window.removeEventListener("shopify-order-received", handleShopifyOrder);
   }, []);
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "bg-background/85 border-b backdrop-blur-xl" : "border-b border-transparent",
+        scrolled
+          ? "bg-background/85 border-b backdrop-blur-xl"
+          : "border-b border-transparent",
       )}
     >
       <nav className="container flex h-16 items-center justify-between gap-3 md:h-20">
-         <Link href="/social-media-marketing">
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={210}
-                  height={80}
-                  className="object-cover transition-opacity duration-300"
-                />
-              </Link>
+        <Link href="/social-media-marketing">
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            width={210}
+            height={80}
+            className="object-cover transition-opacity duration-300"
+          />
+        </Link>
 
         <div className="hidden items-center gap-8 lg:flex">
           {links.map((l, i) => (
@@ -86,12 +93,13 @@ export function SiteNav() {
           {/* Brand Color Navbar Money Badge with Money Icon */}
           <div
             className={`relative flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-secondary text-secondary-foreground font-bold text-xs sm:text-sm shadow-md border border-black/10 transition-all duration-300 ${
-              isFlashing
-                ? "scale-110 ring-4 ring-black/20 shadow-xl"
-                : ""
+              isFlashing ? "scale-110 ring-4 ring-black/20 shadow-xl" : ""
             }`}
           >
-            <Banknote className="w-4 h-4 text-black shrink-0" strokeWidth={2.5} />
+            <Banknote
+              className="w-4 h-4 text-black shrink-0"
+              strokeWidth={2.5}
+            />
             <span className="text-black/80 font-bold hidden xs:inline text-[11px] uppercase tracking-wider">
               {revenueLabel}
             </span>

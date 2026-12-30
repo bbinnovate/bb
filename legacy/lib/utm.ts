@@ -31,10 +31,14 @@ export function getUtmParams(): UtmParams {
 
   const searchParams = new URLSearchParams(window.location.search);
 
-  const utm_source = searchParams.get("utm_source") ?? storedUtms.utm_source ?? "";
-  const utm_medium = searchParams.get("utm_medium") ?? storedUtms.utm_medium ?? "";
-  const utm_campaign = searchParams.get("utm_campaign") ?? storedUtms.utm_campaign ?? "";
-  const utm_content = searchParams.get("utm_content") ?? storedUtms.utm_content ?? "";
+  const utm_source =
+    searchParams.get("utm_source") ?? storedUtms.utm_source ?? "";
+  const utm_medium =
+    searchParams.get("utm_medium") ?? storedUtms.utm_medium ?? "";
+  const utm_campaign =
+    searchParams.get("utm_campaign") ?? storedUtms.utm_campaign ?? "";
+  const utm_content =
+    searchParams.get("utm_content") ?? storedUtms.utm_content ?? "";
   const utm_term = searchParams.get("utm_term") ?? storedUtms.utm_term ?? "";
 
   const currentUtms: UtmParams = {

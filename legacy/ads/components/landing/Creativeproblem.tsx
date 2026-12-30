@@ -11,21 +11,13 @@ export default function Problems() {
   return (
     <section className="container mb-8 relative overflow-hidden">
       <div className="relative z-10">
-
         <div className="text-center">
-
-           <a className="heading block black-text">
-           {t.title}{" "}
-            <span className="text-highlight">
-              {t.titleHighlight}
-            </span>
+          <a className="heading block black-text">
+            {t.title} <span className="text-highlight">{t.titleHighlight}</span>
           </a>
-         
-        
         </div>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 gap-8 items-stretch justify-center lg:mt-10 mt-5">
-
           {/* BAD SIDE */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -88,7 +80,6 @@ export default function Problems() {
               ))}
             </ul>
           </motion.div>
-
         </div>
       </div>
     </section>

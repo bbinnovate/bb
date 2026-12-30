@@ -1,5 +1,4 @@
-
-"use client"
+"use client";
 import { post } from "@/legacy/ads/send";
 import { useState } from "react";
 import { ArrowRight, Check, Star, TrendingUp } from "lucide-react";
@@ -8,7 +7,6 @@ import { ChevronDown } from "lucide-react";
 import { getUtmParams } from "@/legacy/lib/utm";
 import { plain } from "@/lib/cms/marks";
 import { usePaid } from "@/legacy/ads/text";
-
 
 export function Hero() {
   const { hero: t, form: f } = usePaid();
@@ -20,8 +18,12 @@ export function Hero() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const hasDoneAdsVal = (hasDoneAds || String(formData.get("hasDoneAds") || "")).trim();
-    const last3MonthsSpendVal = String(formData.get("last3MonthsSpend") || "").trim();
+    const hasDoneAdsVal = (
+      hasDoneAds || String(formData.get("hasDoneAds") || "")
+    ).trim();
+    const last3MonthsSpendVal = String(
+      formData.get("last3MonthsSpend") || "",
+    ).trim();
 
     // the options' words come from the CMS, whose preview adds invisible characters to them
     const option = (name: string) => {
@@ -56,11 +58,12 @@ export function Hero() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || f.messages.errorText);
 
-       // Redirect only after successful submission
-  window.location.href = "/thank-you";
+      // Redirect only after successful submission
+      window.location.href = "/thank-you";
     } catch (error) {
       toast.error(f.messages.errorTitle, {
-        description: error instanceof Error ? error.message : f.messages.errorUnknown,
+        description:
+          error instanceof Error ? error.message : f.messages.errorUnknown,
       });
     } finally {
       setSending(false);
@@ -68,7 +71,10 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className=" relative overflow-hidden  lg:pb-16 md:pb-24 pb-6 md:pt-36 pt-28">
+    <section
+      id="top"
+      className=" relative overflow-hidden  lg:pb-16 md:pb-24 pb-6 md:pt-36 pt-28"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 -right-40 size-[38rem] rounded-full bg-secondary/25 blur-[120px]"
@@ -88,26 +94,31 @@ export function Hero() {
             {t.eyebrow}
           </div>
 
-       <span
-  className="mt-6 block text-[1.9rem] font-extrabold sm:text-[2.8rem] lg:text-[3.2rem]"
-  style={{
-    fontFamily: '"Bricolage Grotesque", sans-serif',
-    fontWeight: 800,
-    lineHeight: 1.1,
-  }}
->
-  {t.title}{" "}
-  <span className="highlight-amber">{t.titleHighlight}</span>{t.titleEnd}
-</span>
-          <p className=" subtitle text-black mt-6 max-w-xl">
-           {t.text}
-          </p>
+          <span
+            className="mt-6 block text-[1.9rem] font-extrabold sm:text-[2.8rem] lg:text-[3.2rem]"
+            style={{
+              fontFamily: '"Bricolage Grotesque", sans-serif',
+              fontWeight: 800,
+              lineHeight: 1.1,
+            }}
+          >
+            {t.title}{" "}
+            <span className="highlight-amber">{t.titleHighlight}</span>
+            {t.titleEnd}
+          </span>
+          <p className=" subtitle text-black mt-6 max-w-xl">{t.text}</p>
 
           <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
             {t.items.map((item, i) => (
-              <li key={i} className="flex items-start gap-2.5 subtitle font-medium">
+              <li
+                key={i}
+                className="flex items-start gap-2.5 subtitle font-medium"
+              >
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
-                  <Check className="size-3 text-secondary-foreground" strokeWidth={3} />
+                  <Check
+                    className="size-3 text-secondary-foreground"
+                    strokeWidth={3}
+                  />
                 </span>
                 {item}
               </li>
@@ -118,26 +129,31 @@ export function Hero() {
             <div className="flex items-center gap-2">
               <div className="flex">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-4 fill-secondary text-secondary" />
+                  <Star
+                    key={i}
+                    className="size-4 fill-secondary text-secondary"
+                  />
                 ))}
               </div>
               <span className="text-muted-foreground subtitle">
-                <strong className="text-foreground">{t.rating}</strong> {t.ratingText}
+                <strong className="text-foreground">{t.rating}</strong>{" "}
+                {t.ratingText}
               </span>
             </div>
             <div className="flex items-center gap-2 subtitle">
               <TrendingUp className="size-4 text-secondary" />
               <span className="text-muted-foreground">
-                <strong className="text-foreground">{t.projects}</strong> {t.projectsText}
+                <strong className="text-foreground">{t.projects}</strong>{" "}
+                {t.projectsText}
               </span>
             </div>
           </div>
 
-<div className="lg:flex hidden gap-4 sm:gap-5 mt-10">
-  {t.badges.map((badge, i) => (
-  <div
-    key={i}
-    className="
+          <div className="lg:flex hidden gap-4 sm:gap-5 mt-10">
+            {t.badges.map((badge, i) => (
+              <div
+                key={i}
+                className="
       flex
       flex-shrink-0
       items-center
@@ -160,25 +176,23 @@ export function Hero() {
       lg:w-[190px]
       lg:h-[100px]
     "
-  >
-    <img
-      src={badge.src}
-      alt={badge.alt}
-      className="h-full w-full object-contain"
-    />
-  </div>
-  ))}
-</div>
+              >
+                <img
+                  src={badge.src}
+                  alt={badge.alt}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
 
-<a
-  href={t.button.href}
-  className="lg:hidden group bg-ink text-background mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-bold transition-transform hover:-translate-y-0.5"
->
-  {t.button.label}
-  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-</a>
-
-
+          <a
+            href={t.button.href}
+            className="lg:hidden group bg-ink text-background mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-bold transition-transform hover:-translate-y-0.5"
+          >
+            {t.button.label}
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
         </div>
 
         {/* Lead form */}
@@ -190,7 +204,7 @@ export function Hero() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-               <h6>{f.title}</h6>
+                <h6>{f.title}</h6>
               </div>
               <span className="shrink-0 rounded-full bg-secondary px-3 py-1 text-[0.65rem] font-bold tracking-wide text-secondary-foreground uppercase">
                 {f.badge}
@@ -200,23 +214,23 @@ export function Hero() {
             <div className="mt-6 grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={f.nameLabel}>
-  <input
-    required
-    name="name"
-    placeholder={f.namePlaceholder}
-    className={`${inputCls} `}
-  />
-</Field>
+                  <input
+                    required
+                    name="name"
+                    placeholder={f.namePlaceholder}
+                    className={`${inputCls} `}
+                  />
+                </Field>
 
-<Field label={f.phoneLabel}>
-  <input
-    required
-    name="phone"
-    type="tel"
-    placeholder={f.phonePlaceholder}
-    className={`${inputCls} `}
-  />
-</Field>
+                <Field label={f.phoneLabel}>
+                  <input
+                    required
+                    name="phone"
+                    type="tel"
+                    placeholder={f.phonePlaceholder}
+                    className={`${inputCls} `}
+                  />
+                </Field>
               </div>
 
               <Field label={f.emailLabel}>
@@ -225,7 +239,8 @@ export function Hero() {
                   name="email"
                   type="email"
                   placeholder={f.emailPlaceholder}
- className={`${inputCls} `}                />
+                  className={`${inputCls} `}
+                />
               </Field>
 
               <Field label={f.brandLabel}>
@@ -237,7 +252,9 @@ export function Hero() {
                 />
               </Field>
 
-              <div className={`grid gap-4 ${hasDoneAds === "Yes" ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}>
+              <div
+                className={`grid gap-4 ${hasDoneAds === "Yes" ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}
+              >
                 <Field label={f.adsBeforeLabel}>
                   <div className="relative">
                     <select
@@ -274,52 +291,52 @@ export function Hero() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-  <Field label={f.budgetLabel}>
-    <div className="relative">
-      <select
-        required
-        name="budget"
-        defaultValue=""
-        className={`${inputCls} appearance-none pr-11`}
-      >
-        <option value="" disabled>
-          {f.budgetPlaceholder}
-        </option>
-        {f.budgetOptions.map((o, i) => (
-          <option key={i}>{o}</option>
-        ))}
-      </select>
+                <Field label={f.budgetLabel}>
+                  <div className="relative">
+                    <select
+                      required
+                      name="budget"
+                      defaultValue=""
+                      className={`${inputCls} appearance-none pr-11`}
+                    >
+                      <option value="" disabled>
+                        {f.budgetPlaceholder}
+                      </option>
+                      {f.budgetOptions.map((o, i) => (
+                        <option key={i}>{o}</option>
+                      ))}
+                    </select>
 
-      <ChevronDown
-        className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black"
-        strokeWidth={2}
-      />
-    </div>
-  </Field>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black"
+                      strokeWidth={2}
+                    />
+                  </div>
+                </Field>
 
-  <Field label={f.challengeLabel}>
-    <div className="relative">
-      <select
-        required
-        name="challenge"
-        defaultValue=""
-        className={`${inputCls} appearance-none pr-11`}
-      >
-        <option value="" disabled>
-          {f.challengePlaceholder}
-        </option>
-        {f.challengeOptions.map((o, i) => (
-          <option key={i}>{o}</option>
-        ))}
-      </select>
+                <Field label={f.challengeLabel}>
+                  <div className="relative">
+                    <select
+                      required
+                      name="challenge"
+                      defaultValue=""
+                      className={`${inputCls} appearance-none pr-11`}
+                    >
+                      <option value="" disabled>
+                        {f.challengePlaceholder}
+                      </option>
+                      {f.challengeOptions.map((o, i) => (
+                        <option key={i}>{o}</option>
+                      ))}
+                    </select>
 
-      <ChevronDown
-        className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black"
-        strokeWidth={2}
-      />
-    </div>
-  </Field>
-</div>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-black"
+                      strokeWidth={2}
+                    />
+                  </div>
+                </Field>
+              </div>
 
               <Field label={f.goalsLabel}>
                 <textarea
@@ -329,7 +346,6 @@ export function Hero() {
                   className={`${inputCls} resize-none`}
                 />
               </Field>
-
             </div>
 
             <button
@@ -346,8 +362,6 @@ export function Hero() {
             </p>
           </form>
         </div>
-
-       
       </div>
     </section>
   );
@@ -355,10 +369,18 @@ export function Hero() {
 
 const inputCls =
   "w-full rounded-xl border border-border bg-background px-4 py-3 outline-none transition-all !placeholder:text-[14px] placeholder:font-normal placeholder:font-[inherit] placeholder:text-muted-foreground focus:border-secondary focus:ring-4 focus:ring-secondary/20";
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <label className="block">
-      <span className="text-muted-foreground mb-1.5 block subtitle">{label}</span>
+      <span className="text-muted-foreground mb-1.5 block subtitle">
+        {label}
+      </span>
       {children}
     </label>
   );

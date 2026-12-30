@@ -89,9 +89,8 @@ export function CreativeWall() {
          */
         if (slideWidthRef.current > 0) {
           const index =
-            Math.floor(
-              offsetRef.current / slideWidthRef.current
-            ) % reels.length;
+            Math.floor(offsetRef.current / slideWidthRef.current) %
+            reels.length;
 
           setCurrentIndex(Math.min(index, maxIndex));
         }
@@ -122,9 +121,7 @@ export function CreativeWall() {
 
     updatePosition();
 
-    setCurrentIndex((prev) =>
-      prev >= maxIndex ? 0 : prev + 1
-    );
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
   const previousSlide = () => {
@@ -138,9 +135,7 @@ export function CreativeWall() {
 
     updatePosition();
 
-    setCurrentIndex((prev) =>
-      prev <= 0 ? maxIndex : prev - 1
-    );
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
   useEffect(() => {
@@ -174,44 +169,37 @@ export function CreativeWall() {
         <div className="">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="mx-auto text-center">
-  <p className="text-eyebrow subtitle">
-    {t.eyebrow}
-  </p>
+              <p className="text-eyebrow subtitle">{t.eyebrow}</p>
 
-  <a className="mx-auto mt-3 block heading">
-    {t.title}
-  </a>
+              <a className="mx-auto mt-3 block heading">{t.title}</a>
 
-  <p className="mx-auto mt-3 max-w-xl subtitle black-text">
-    {t.text}
-  </p>
-</div>
-
-           
+              <p className="mx-auto mt-3 max-w-xl subtitle black-text">
+                {t.text}
+              </p>
+            </div>
           </div>
         </div>
 
+        {/* Arrows */}
+        <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label={t.previousButton}
+            onClick={previousSlide}
+            className="grid h-11 w-11 place-items-center rounded-full border bg-background transition-all duration-300 hover:bg-secondary active:scale-95"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
 
-         {/* Arrows */}
-            <div className="flex gap-2">
-              <button
-                type="button"
-                aria-label={t.previousButton}
-                onClick={previousSlide}
-                className="grid h-11 w-11 place-items-center rounded-full border bg-background transition-all duration-300 hover:bg-secondary active:scale-95"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                aria-label={t.nextButton}
-                onClick={nextSlide}
-                className="grid h-11 w-11 place-items-center rounded-full border bg-background transition-all duration-300 hover:bg-secondary active:scale-95"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+          <button
+            type="button"
+            aria-label={t.nextButton}
+            onClick={nextSlide}
+            className="grid h-11 w-11 place-items-center rounded-full border bg-background transition-all duration-300 hover:bg-secondary active:scale-95"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
 
         {/* Reel Slider */}
         <div
@@ -220,10 +208,7 @@ export function CreativeWall() {
           onMouseEnter={stopContinuousSlider}
           onMouseLeave={resumeContinuousSlider}
         >
-          <div
-            ref={trackRef}
-            className="flex will-change-transform"
-          >
+          <div ref={trackRef} className="flex will-change-transform">
             {[...reels, ...reels].map((reel, index) => (
               <div
                 key={`${index}-${reel.video}`}
@@ -237,20 +222,21 @@ export function CreativeWall() {
                   lg:px-2
                 "
               >
-                
-                  <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-black shadow-sm">
-                    <video
-                      data-cms={beside(t.title, `reels.${index % reels.length}.video`)}
-                      src={reel.video}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="auto"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                
+                <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-black shadow-sm">
+                  <video
+                    data-cms={beside(
+                      t.title,
+                      `reels.${index % reels.length}.video`,
+                    )}
+                    src={reel.video}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -258,30 +244,27 @@ export function CreativeWall() {
 
         {/* Dots */}
         <div className="mt-7 flex justify-center gap-2">
-          {Array.from({ length: maxIndex + 1 }).map(
-            (_, index) => (
-              <button
-                key={index}
-                type="button"
-                aria-label={t.dotButton.replace("{number}", String(index + 1))}
-                onClick={() => {
-                  measureSlider();
+          {Array.from({ length: maxIndex + 1 }).map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={t.dotButton.replace("{number}", String(index + 1))}
+              onClick={() => {
+                measureSlider();
 
-                  offsetRef.current =
-                    index * slideWidthRef.current;
+                offsetRef.current = index * slideWidthRef.current;
 
-                  updatePosition();
+                updatePosition();
 
-                  setCurrentIndex(index);
-                }}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  currentIndex === index
-                    ? "w-7 bg-foreground"
-                    : "w-1.5 bg-muted-foreground/30"
-                }`}
-              />
-            )
-          )}
+                setCurrentIndex(index);
+              }}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                currentIndex === index
+                  ? "w-7 bg-foreground"
+                  : "w-1.5 bg-muted-foreground/30"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>
