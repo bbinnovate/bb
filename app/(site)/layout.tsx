@@ -4,6 +4,7 @@ import Preview from "@/components/cms/preview";
 import Analytics from "@/components/site/analytics";
 import PassingTrain from "@/components/site/passing-train";
 import Smooth from "@/components/site/smooth";
+import { OPEN } from "@/lib/cms/open";
 import { anek, deva } from "@/lib/fonts";
 import "./globals.css";
 
@@ -24,7 +25,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const draft = (await draftMode()).isEnabled;
+  const draft = OPEN && (await draftMode()).isEnabled;
   return (
     <html
       lang="en-IN"

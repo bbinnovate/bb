@@ -1,10 +1,12 @@
 import { cookies, draftMode } from "next/headers";
 import { adminAuth, connected } from "@/lib/firebase-admin";
 import { COOKIE, DAYS, fail, reply, roleOf, sameSite } from "@/lib/cms/access";
+import { OPEN } from "@/lib/cms/open";
 
 /** Swaps a fresh Firebase sign-in for this site's own cookie, which scripts on the page can't read. */
 export async function POST(req: Request) {
   if (!sameSite(req)) return fail(403, "This request came from another site.");
+  if (!OPEN) return fail(403, "The admin panel isn’t open yet.");
   if (!connected()) return fail(503, "The database isn’t connected here.");
   const { idToken } = await req.json().catch(() => ({}));
   try {

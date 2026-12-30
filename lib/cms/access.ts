@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { adminAuth, adminDB, connected } from "@/lib/firebase-admin";
+import { OPEN } from "./open";
 import { ACCESS } from "./store";
 
 export type Role = "owner" | "admin" | "editor";
@@ -17,6 +18,7 @@ export async function roleOf(uid: string): Promise<Role | null> {
 }
 /** Whoever is signed in to the CMS, checked against the access list each time. */
 export async function me(): Promise<Me | null> {
+  if (!OPEN) return null;
   const cookie = (await cookies()).get(COOKIE)?.value;
   if (!cookie || !connected()) return null;
   try {
@@ -44,6 +46,7 @@ export const guard =
   async (req: Request) => {
     if (req.method != "GET" && !sameSite(req))
       return fail(403, "This request came from another site.");
+    if (!OPEN) return fail(403, "The admin panel isn’t open yet.");
     const who = await me();
     if (!who)
       return fail(

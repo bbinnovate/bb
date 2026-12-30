@@ -5,6 +5,7 @@ import type { ADS } from "@/content/ads";
 import type { PAGES } from "@/content/pages";
 import { base, kindOf, over, type Kind } from "./base";
 import { mark } from "./marks";
+import { OPEN } from "./open";
 import { DRAFTS, legacy, published, readAll, type Doc } from "./store";
 import type { Case, Estimator, Job, Post, Service, Team } from "./types";
 
@@ -100,7 +101,7 @@ export const live = cache(async () => {
 });
 /** What this visitor sees: unpublished work too, inside the CMS preview. */
 export const content = cache(async () => {
-  if (!(await draftMode()).isEnabled) return live();
+  if (!OPEN || !(await draftMode()).isEnabled) return live();
   const [d, p, old] = await Promise.all([
     readAll(DRAFTS),
     published(),

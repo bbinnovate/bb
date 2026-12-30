@@ -7,6 +7,7 @@ import Analytics from "@/components/site/analytics";
 import ClickBurst from "@/legacy/components/ClickBurst";
 import PageLoader from "@/legacy/components/PageLoader";
 import SmoothScroll from "@/legacy/components/SmoothScroll";
+import { OPEN } from "@/lib/cms/open";
 import "@/legacy/legacy.css";
 
 // Paid ad landing pages, unchanged from the previous site. Their styles load only here.
@@ -35,7 +36,7 @@ export default async function AdsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const draft = (await draftMode()).isEnabled;
+  const draft = OPEN && (await draftMode()).isEnabled;
   return (
     <html lang="en" data-draft={draft || undefined} className={miso.variable}>
       <body>
