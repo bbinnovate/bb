@@ -127,8 +127,8 @@ export const PAGES = {
     work: [
       seen(
         "SCS Sports",
-        "₹0 to ₹40L+ a month online",
-        "37 years in sports retail and nothing sold online. Eight months later, this. Return on ad spend reached 12x.",
+        "Offline for decades, now selling online",
+        "A legacy name in sports retail, with nothing sold online. We built the whole marketing engine: strategy, creatives and media buying.",
         "Meta ads, social media, SEO",
         pic("/lp/case-scs.webp", "SCS Sports Instagram feed on a phone"),
         link(
@@ -175,28 +175,28 @@ export const PAGES = {
       title: "ROI is our finish line, not likes",
       rows: [
         {
-          name: "SCS Sports",
+          name: "Sports Retail",
           from: "₹0",
           to: "₹40L+",
           text: "Online sales a month, in 8 months. Return on ad spend reached 12x.",
           href: "/work/performance-marketing/scssports",
         },
         {
-          name: "Chatterbox Labels",
+          name: "Personalised Gifts",
           from: "₹12L",
           to: "₹30L+",
           text: "Sales a month. Return on ad spend held above 3x while spend went up.",
           href: "/work/performance-marketing/chatterboxlabels",
         },
         {
-          name: "Dancing Leaf",
+          name: "Premium Tea",
           from: "₹5L",
           to: "₹10L+",
           text: "Sales a month, in under 6 months. Return on ad spend steady at 3x+.",
           href: "/work/performance-marketing/dancingleaf",
         },
         {
-          name: "J.K. Diamonds Institute",
+          name: "Gem & Jewellery Education",
           from: "",
           to: "+30%",
           text: "High-quality leads, with no extra budget.",
