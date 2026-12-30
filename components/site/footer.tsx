@@ -55,8 +55,10 @@ export default async function Footer() {
     <footer data-tone="dark" className="bg-ink px-pad pt-16 pb-8 text-paper">
       <Image {...size(logos.light)} unoptimized className="w-full" />
       <div className="mt-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-        <p className="lede max-w-[24em]">
-          <Rich linkClass="">{footer.contact}</Rich>
+        <p className="whitespace-pre-line leading-[1.8]">
+          <Rich linkClass="font-semibold no-underline hover:underline">
+            {footer.contact}
+          </Rich>
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6.5">
           {footer.links.map((l, i) => (

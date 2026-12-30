@@ -67,7 +67,7 @@ export const PAGES = {
     ],
     footer: {
       contact:
-        "For projects, {email} or {phone}. For jobs, {jobsEmail} or {jobsPhone}.",
+        "For projects, {email} or {phone}.\nFor jobs, {jobsEmail} or {jobsPhone}.",
       links: [
         link("Instagram", "https://www.instagram.com/bombay_blokes"),
         link(
