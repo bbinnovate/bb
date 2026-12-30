@@ -313,11 +313,76 @@
 .lp .hero h1 {
   z-index: -2;
 }
-.lp.gl .dash {
+.lp .deck {
+  position: relative;
+  width: 100%;
+}
+.lp.gl .deck {
   position: fixed;
   left: 0;
   bottom: 0;
   will-change: transform;
+}
+/* a small tab standing on the bar */
+.lp .more {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 3px 16px 0;
+  background: var(--black);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.lp .more::before {
+  content: "";
+  position: absolute;
+  inset: -8px -8px 0;
+}
+.lp .more::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid var(--gold);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+  animation: more 1.6s ease-in-out infinite;
+}
+.lp .more:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+.lp .more:hover::after {
+  border-color: var(--black);
+}
+@keyframes more {
+  0%,
+  100% {
+    translate: 0 -5px;
+  }
+  50% {
+    translate: 0 0;
+  }
+}
+/* touch screens, brand box in use: only the box, so the hoarding still fits above the keyboard */
+.lp.typing .dash > div,
+.lp.typing .more {
+  display: none;
+}
+.lp.typing .dash {
+  padding-block: 12px;
+}
+/* the page is scrolled underneath: keep the next section from covering the box */
+.lp.typing .hero {
+  z-index: 2;
 }
 .lp .hero h1 {
   position: absolute;
@@ -397,9 +462,16 @@
   border: 3px solid var(--black);
   flex: none;
 }
-.lp #paint .btn:hover {
-  background: var(--black);
-  color: var(--white);
+@media (hover: hover) {
+  .lp #paint .btn:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+}
+@media (hover: none) {
+  .lp #paint .btn:hover {
+    background: var(--gold);
+  }
 }
 .lp .stop {
   min-height: 150vh;
@@ -1148,6 +1220,9 @@
 @media (prefers-reduced-motion: reduce) {
   .lp * {
     transition: none !important;
+  }
+  .lp .more::after {
+    animation: none;
   }
 }
 

@@ -198,6 +198,7 @@ const SAY: Record<string, string> = {
   names: "Client names",
   paintLabel: "Label above the brand box",
   painted: "After painting",
+  scroll: "Button that scrolls down",
   named: "With a visitor’s brand",
   last: "Last hoarding",
   lastNamed: "Last hoarding with a brand",

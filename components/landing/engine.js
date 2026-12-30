@@ -398,7 +398,10 @@ export function mount(root, copy) {
       cam.fov = tall ? 58 : 42;
       pcam.fov = tall ? 40 : 30;
       const B = city.boards,
-        bar = $(".dash").offsetHeight / ch,
+        // on short screens the hoarding also makes room for the "keep scrolling" tab
+        bar =
+          ($(".dash").offsetHeight + (H < 700 ? $(".more").offsetHeight : 0)) /
+          ch,
         key = (y, b, tx, ty, fw, fh) => ({
           y,
           s: b.s - dist(b, fw, fh),
@@ -567,14 +570,124 @@ export function mount(root, copy) {
       });
     };
     // the intro bar drops out of the way on the first scroll, instead of riding up through the scene
-    const dash = $(".dash");
-    let drop = -1;
-    dash.addEventListener("focusin", () => {
+    const deck = $(".deck"),
+      more = $(".more"),
+      box = $("#brand"),
+      vv = window.visualViewport,
+      touch = vv && matchMedia("(pointer:coarse)").matches;
+    let drop = -1,
+      typing = false,
+      since = 0,
+      lift = 0,
+      shift = 0;
+    on(deck, "focusin", () => {
       if (drop > 0.5) scrollTo(0, 0);
     });
-    const lower = () => {
+    on(more, "click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      scrollTo({ top: keys[1].y, behavior: calm ? "auto" : "smooth" });
+    });
+    // Phones scroll the page to make room for the keyboard. While the brand box is in use the scene
+    // ignores that: the box stands on the keyboard and the hoarding stays in view above it.
+    const type = () => {
+        if (typing) return;
+        typing = true;
+        since = performance.now();
+        root.classList.add("typing");
+      },
+      settle = () => {
+        typing = false;
+        drop = -1;
+        root.classList.remove("typing");
+      },
+      aim = (up, by, top = 0) => {
+        lift = up;
+        shift = by;
+        // moved by layout, not transform: iOS draws the cursor itself and only follows layout
+        deck.style.transform = "";
+        deck.style.bottom = up ? `${up}px` : "";
+        head.style.transform = top ? `translateY(${top}px)` : "";
+        holder.style.transform = by ? `translateY(${by}px)` : "";
+      },
+      // where the bar and the scene belong: [up, by, top]
+      place = () => {
+        const open = vv.height < H * 0.85;
+        // until the keyboard is up, guess that it takes half the screen. A real keyboard never shows one
+        if (!typing || (!open && performance.now() - since > 1000))
+          return [0, 0, 0];
+        // iOS measures from the top of what is visible, Android from the top of the page's window.
+        // Where the scene's fixed box sits tells the two apart
+        const base = holder.getBoundingClientRect().top - shift,
+          top = base + vv.offsetTop,
+          r = deck.getBoundingClientRect(),
+          up = Math.max(
+            0,
+            r.bottom + lift - top - (open ? vv.height : H * 0.5),
+          ),
+          mid = (top + head.offsetHeight + r.top + lift - up) / 2;
+        return [up, mid - base - keys[0].ty * cvs.clientHeight, vv.offsetTop];
+      },
+      hold = (dt) => {
+        const [up, by, top] = place(),
+          k = calm ? 1 : 1 - Math.exp(-dt * 16),
+          near = Math.abs(up - lift) + Math.abs(by - shift) < 1;
+        if (near) aim(up, by, top);
+        else aim(lerp(lift, up, k), lerp(shift, by, k), top);
+      };
+    if (touch) {
+      on(box, "focus", type);
+      on(box, "blur", () =>
+        setTimeout(() => {
+          const e = document.activeElement;
+          if (e == box || !typing) return;
+          settle();
+          // gone to another field: let the page follow it. Otherwise back to the full hoarding
+          if (e?.matches("input,textarea")) aim(0, 0);
+          else scrollTo(0, 0);
+        }, 60),
+      );
+      // iOS only leaves the page still if the box is already clear of the keyboard when it is
+      // focused. So on a tap: lift it, focus it, and put it back to rise into place
+      let from;
+      if (CSS.supports("-webkit-touch-callout", "none")) {
+        on(deck, "touchstart", (e) => (from = e.touches[0].clientY), {
+          passive: true,
+        });
+        on(deck, "touchend", (e) => {
+          if (
+            typing ||
+            !e.target.closest("#brand,#paint label") ||
+            Math.abs(e.changedTouches[0].clientY - from) > 10
+          )
+            return;
+          e.preventDefault();
+          type();
+          aim(...place());
+          box.focus({ preventScroll: true });
+          aim(0, 0);
+        });
+      }
+      on(
+        window,
+        "touchmove",
+        (e) => {
+          if (!typing || deck.contains(e.target)) return;
+          settle();
+          aim(0, 0);
+          box.blur();
+        },
+        { passive: true },
+      );
+      if (document.activeElement == box) type();
+    }
+    const lower = (dt) => {
+      if (typing || lift || shift) return hold(dt);
       const d = clamp(scrollY / (H * 0.35));
-      if (d != drop) dash.style.transform = `translateY(${(drop = d) * 101}%)`;
+      if (d == drop) return;
+      deck.style.transform = `translateY(${(drop = d) * 101}%)`;
+      more.style.opacity = clamp(1 - d * 3);
+      more.style.visibility = d > 0.33 ? "hidden" : "";
     };
 
     let hp0 = "";
@@ -613,7 +726,7 @@ export function mount(root, copy) {
       const dt = Math.min(0.06, (now - t0) / 1000);
       t0 = now;
       if (!calm) T0 += dt;
-      const target = scrollY;
+      const target = typing ? 0 : scrollY;
       y = force || calm ? target : lerp(y, target, 1 - Math.exp(-dt * 9));
       mouse.x = lerp(mouse.x, calm ? 0 : mouse.tx, 0.05);
       mouse.y = lerp(mouse.y, calm ? 0 : mouse.ty, 0.05);
@@ -675,7 +788,7 @@ export function mount(root, copy) {
       } else slow = 0.016;
       tone();
       fade();
-      lower();
+      lower(dt);
       const st = $("#stations").getBoundingClientRect();
       if (st.top < H && st.bottom > 0)
         $("#train").style.transform =

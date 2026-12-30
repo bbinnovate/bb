@@ -112,6 +112,7 @@ export const PAGES = {
       placeholder: "Your brand name",
       button: "Paint it",
       painted: "Looks good up there. [Start the project](#start)",
+      scroll: "Keep scrolling",
     },
     hoarding: {
       lines: [

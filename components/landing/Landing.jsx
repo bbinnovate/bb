@@ -107,29 +107,34 @@ export default async function Landing() {
             <source media="(max-width:760px)" srcSet="/lp/poster-m.webp" />
             <img src="/lp/poster-d.webp" width={1440} height={900} alt="" />
           </picture>
-          <div className="dash">
-            <div>
-              <p className="offer">{hero.offer}</p>
-              <p className="names">{hero.names}</p>
-            </div>
-            <form id="paint">
-              <label htmlFor="brand">{hero.paintLabel}</label>
-              <p id="up" hidden>
-                <Rich linkClass="">{hero.painted}</Rich>
-              </p>
+          <div className="deck">
+            <div className="dash">
               <div>
-                <input
-                  id="brand"
-                  name="organization"
-                  maxLength={22}
-                  autoComplete="organization"
-                  placeholder={hero.placeholder}
-                />
-                <button className="btn" type="submit">
-                  {hero.button}
-                </button>
+                <p className="offer">{hero.offer}</p>
+                <p className="names">{hero.names}</p>
               </div>
-            </form>
+              <form id="paint">
+                <label htmlFor="brand">{hero.paintLabel}</label>
+                <p id="up" hidden>
+                  <Rich linkClass="">{hero.painted}</Rich>
+                </p>
+                <div>
+                  <input
+                    id="brand"
+                    name="organization"
+                    maxLength={22}
+                    autoComplete="organization"
+                    placeholder={hero.placeholder}
+                  />
+                  <button className="btn" type="submit">
+                    {hero.button}
+                  </button>
+                </div>
+              </form>
+            </div>
+            <a className="more" href="#work">
+              {hero.scroll}
+            </a>
           </div>
           <p id="painted" className="vh" role="status"></p>
         </section>
