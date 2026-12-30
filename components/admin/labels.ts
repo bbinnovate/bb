@@ -176,7 +176,7 @@ export const docAt = (path: string, docs: Record<string, Doc>) =>
   );
 
 const SAY: Record<string, string> = {
-  nav: "Links at the top",
+  nav: "Top bar",
   type: "Short name, used in the estimate email",
   seo: "Search and sharing",
   board: "Station board",

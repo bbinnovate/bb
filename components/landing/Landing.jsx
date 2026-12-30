@@ -83,10 +83,8 @@ export default async function Landing() {
           )}
         </a>
         <nav aria-label="Main">
-          {nav.links.map((l, i) => (
-            <a key={i} href={l.href}>
-              {l.label}
-            </a>
+          {site.header.links.map((l, i) => (
+            <Go key={i} l={l} />
           ))}
         </nav>
         <a className="btn small" href="#start">

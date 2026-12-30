@@ -99,13 +99,6 @@ export const PAGES = {
       "Looking for a Digital Marketing agency in Mumbai? Want a partner that’s dedicated to your success? Choose Bombay Blokes for customized and result-driven Digital Solutions. Visit us now!",
     ),
     nav: {
-      links: [
-        link("Work", "#work"),
-        link("Services", "#services"),
-        link("Studios", "#studios"),
-        link("Clients", "#clients"),
-        link("About", "#about"),
-      ],
       button: "Start a project",
       skip: "Skip to our work",
     },
