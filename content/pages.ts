@@ -292,7 +292,7 @@ export const PAGES = {
           "Manba Finance",
           "Newspaper front pages carrying Manba Finance ads",
         ],
-        ["obuka", "Obuka", "Boy kicking a football on a purple poster"],
+        ["trainiks", "Trainiks", "Boy kicking a football on a purple poster"],
         [
           "mbmehta",
           "M. B. Mehta & Co.",
@@ -631,7 +631,7 @@ export const PAGES = {
         ["Divine Solitaire", "divine"],
         ["Manba Finance", "manba"],
         ["M. B. Mehta & Co.", "mbmehta"],
-        ["Obuka", "obuka"],
+        ["Trainiks", "trainiks"],
         ["RicRac Kids", "ricrac"],
         ["SCS Sports", "scs"],
       ].map(([name, f]) => ({ name, image: pic(`/lp/p-${f}.webp`) })),

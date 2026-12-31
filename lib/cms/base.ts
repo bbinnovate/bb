@@ -128,6 +128,13 @@ export type Kind =
   "page" | "service" | "case" | "post" | "job" | "estimator" | "list";
 export const kindOf = (id: string) => id.split("__")[0] as Kind;
 
+// Closed by the team but still open in the old careers list. The CMS can show them again.
+const CLOSED = [
+  "HlPOv9BeFlH9lMtvDiQ0", // Copy Writer
+  "G1cVSePfNbfZwVtSgDKx", // SEO - Senior Specialist
+  "FJZYcAjBKjVtZb8hJiMa", // Social Media Marketing - Intern
+];
+
 /** Every document the CMS can edit, by id, in the order lists show them. */
 export function base(old: Legacy): Record<string, Doc> {
   const all: Record<string, Doc> = {};
@@ -178,7 +185,7 @@ export function base(old: Legacy): Record<string, Doc> {
       title: reword(String(j.title)),
       team: j.category ?? "",
       immediate: !!j.isImmediate,
-      show: open(j),
+      show: open(j) && !CLOSED.includes(j._id),
       slug: j.slug ?? "",
       blocks: reword(blocks(j.description)),
     } satisfies Omit<Job, "_id">);
