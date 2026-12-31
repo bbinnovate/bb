@@ -59,7 +59,6 @@ export default async function Landing() {
     plain(
       JSON.stringify({
         hoarding: t.hoarding,
-        phone: site.contact.phone,
         email: site.contact.email,
         play: studios.play,
         pause: studios.pause,

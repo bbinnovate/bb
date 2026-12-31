@@ -237,6 +237,8 @@ const SAY: Record<string, string> = {
   category: "Category",
   date: "Date",
   phoneLink: "Phone for dialling",
+  phone2: "Second phone",
+  phone2Link: "Second phone for dialling",
   jobsPhoneLink: "Jobs phone for dialling",
   nextStation: "“Next station” line",
   askBar: "Closing buttons",
@@ -277,6 +279,8 @@ export const say = (k: string) =>
         .replace(/^./, (c) => c.toUpperCase()));
 export const HINT: Record<string, string> = {
   phoneLink: "With +91 and no spaces",
+  phone2: "Only on the Contact page. Leave empty to hide it",
+  phone2Link: "With +91 and no spaces",
   jobsPhoneLink: "With +91 and no spaces",
   inSentence: "As in “See how we do web development”",
   first: "These lead the page, in this order. The rest follow.",

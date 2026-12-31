@@ -227,9 +227,8 @@ export function mount(root, copy) {
       x.fillStyle = "#fab31e";
       x.font = F(fh * 0.56, "normal");
       x.textBaseline = "middle";
-      x.fillText(says.footer, pad, H - fh * 0.44);
-      x.textAlign = "right";
-      x.fillText(copy.phone, W - pad, H - fh * 0.44);
+      x.textAlign = "center";
+      x.fillText(says.footer, W / 2, H - fh * 0.44);
     }
   }
   const canvasTex = (w, h) => {

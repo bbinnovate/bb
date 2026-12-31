@@ -37,7 +37,7 @@ export const quiet = <T extends { alt: string }>(i: T): T => ({
 
 // Fields that are settings rather than words on the page.
 const SETTING =
-  /^(_.*|slug|href|src|light|props|type|service|category|team|date|video|url|estimate|inputType|mode|id|price|w|h|seo|first|lead|phoneLink|jobsPhoneLink|visibility|icon|amount|dependentOn)$/;
+  /^(_.*|slug|href|src|light|props|type|service|category|team|date|video|url|estimate|inputType|mode|id|price|w|h|seo|first|lead|phoneLink|phone2Link|jobsPhoneLink|visibility|icon|amount|dependentOn)$/;
 const WORDS = /^(lead|estimate)$/; // a setting on some pages, a sentence on others
 export function mark<T>(id: string, data: T): T {
   const walk = (v: unknown, path: string): unknown => {

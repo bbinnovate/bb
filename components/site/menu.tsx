@@ -21,7 +21,7 @@ type Props = {
   logo: Pic;
   open: string;
   close: string;
-  contact: { email: string; phone: string; phoneLink: string };
+  contact: { email: string };
   className?: string;
 };
 
@@ -250,7 +250,6 @@ export default function Menu({
           </ul>
         </nav>
         <p className="mn-call">
-          <a href={`tel:${plain(contact.phoneLink)}`}>{contact.phone}</a>
           <a href={`mailto:${plain(contact.email)}`}>{contact.email}</a>
         </p>
         <Platform stops={stops} at={at} />

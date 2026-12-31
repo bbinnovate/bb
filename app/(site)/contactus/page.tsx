@@ -14,8 +14,14 @@ export default async function Contact() {
     d = t.details,
     c = page.site.contact,
     ways = [
-      [d.write, c.email, `mailto:${c.email}`],
-      [d.call, c.phone, `tel:${c.phoneLink}`],
+      { name: d.write, links: [[c.email, `mailto:${c.email}`]] },
+      {
+        name: d.call,
+        links: [
+          [c.phone, `tel:${c.phoneLink}`],
+          [c.phone2, `tel:${c.phone2Link}`],
+        ].filter(([label]) => label),
+      },
     ];
   return (
     <Page>
@@ -31,17 +37,19 @@ export default async function Contact() {
           <ContactForm t={page.forms} contact={c} />
         </div>
         <dl className="grid content-start gap-8 lg:border-l-3 lg:border-ink lg:pl-15">
-          {ways.map(([k, v, h]) => (
-            <div key={h}>
-              <dt className="font-semibold">{k}</dt>
-              <dd>
-                <a
-                  href={h}
-                  className="small-h break-words no-underline hover:underline"
-                >
-                  {v}
-                </a>
-              </dd>
+          {ways.map(({ name, links }) => (
+            <div key={links[0][1]}>
+              <dt className="font-semibold">{name}</dt>
+              {links.map(([label, href]) => (
+                <dd key={href} className="not-first-of-type:mt-2">
+                  <a
+                    href={href}
+                    className="small-h break-words no-underline hover:underline"
+                  >
+                    {label}
+                  </a>
+                </dd>
+              ))}
             </div>
           ))}
           <div>

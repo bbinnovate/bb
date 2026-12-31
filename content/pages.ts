@@ -34,8 +34,10 @@ export const PAGES = {
   site: {
     contact: {
       email: "hello@bombayblokes.com",
-      phone: "98330 37816",
-      phoneLink: "+919833037816",
+      phone: "98191 67856",
+      phoneLink: "+919819167856",
+      phone2: "99202 07985",
+      phone2Link: "+919920207985",
       jobsEmail: "careers@bombayblokes.com",
       jobsPhone: "77385 51454",
       jobsPhoneLink: "+917738551454",
@@ -66,8 +68,7 @@ export const PAGES = {
       link("Contact", "/contactus"),
     ],
     footer: {
-      contact:
-        "For projects, {email} or {phone}.\nFor jobs, {jobsEmail} or {jobsPhone}.",
+      contact: "For projects, {email}.\nFor jobs, {jobsEmail} or {jobsPhone}.",
       links: [
         link("Instagram", "https://www.instagram.com/bombay_blokes"),
         link(
